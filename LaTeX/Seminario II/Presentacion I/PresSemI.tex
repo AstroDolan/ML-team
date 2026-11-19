@@ -1,0 +1,278 @@
+\documentclass{beamer}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{tabularx}
+\usefonttheme[onlymath]{serif}
+\usepackage[spanish,provide=*]{babel}
+
+% other packages
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra, tcolorbox}
+\usepackage{graphicx,listings,stackengine}
+% Manejo robusto de nombres de archivo con espacios y rutas de imágenes
+\usepackage{grffile}
+%\graphicspath{{pic/}}
+
+
+\title[Modelamiento de Lahares mediante PINNs]{\large Modelamiento de Lahares mediante Redes Neuronales Informadas por la Física (PINNs): Aplicación
+al evento eruptivo de 2015 del volcán Villarica, Chile}
+
+\author[Dylan Jara]{
+    \textbf{\small Dylan Jara Carvajal} \\
+    \vspace{0.2cm}
+    {\scriptsize
+    \begin{tabular}{c c c}
+        Profesor Guía & Profesor Co-Guía & Profesor Informante \\
+        \textbf{Felipe Herrera} & \textbf{Johan Triana} & \textbf{Yuvineza Gomez-Leyton}
+    \end{tabular}
+    }
+}
+\institute[DMCC - USACH]{\small
+    Departamento de Matemática y Ciencia de la Computación\\
+    Universidad de Santiago de Chile
+}
+\date{\small\today}
+\usepackage{./Ritsumeikan}
+
+% ---------- Bibliografía con biblatex (backend bibtex: no requiere biber) ----------
+\usepackage{tikz}
+\usepackage[backend=bibtex,style=numeric,sorting=none,maxcitenames=1,mincitenames=1,
+            maxbibnames=1,minbibnames=1]{biblatex}
+\addbibresource{BibTesis.bib}
+
+% Formato "solo primera página": p. 347
+\DeclareFieldFormat{primerapagina}{p.~\mkfirstpage{#1}}
+
+% Formato corto, definido UNA sola vez: Autor, Journal, primera página, fecha
+\newbibmacro{cita:corta}{%
+  \printnames{labelname}%
+  \setunit{\addcomma\space}%
+  \iffieldundef{journaltitle}{\printfield{booktitle}}{\printfield{journaltitle}}%
+  \setunit{\addcomma\space}%
+  \printfield[primerapagina]{pages}%
+  \setunit{\addcomma\space}%
+  \printdate}
+
+% Recuadro de la esquina: usa el formato corto, una fuente por línea
+\DeclareCiteCommand{\citaesquina}{}{\usebibmacro{cita:corta}}{\par}{}
+
+% Bibliografía: cada tipo de entrada también usa el formato corto
+\newcommand{\drivercorto}[1]{%
+  \DeclareBibliographyDriver{#1}{\usebibmacro{cita:corta}\finentry}}
+\forcsvlist{\drivercorto}{article,book,inbook,incollection,inproceedings,misc,thesis,online,report}
+
+% Lista de referencias sin números [1], [2]
+\defbibenvironment{bibnonum}
+  {\list{}{\setlength{\leftmargin}{\bibhang}%
+           \setlength{\itemindent}{-\leftmargin}%
+           \setlength{\itemsep}{\bibitemsep}%
+           \setlength{\parsep}{\bibparsep}}}
+  {\endlist}
+  {\item}
+
+% \cite no imprime nada en el texto (ni [1] ni el espacio previo):
+% solo registra la clave para el recuadro de la esquina.
+\DeclareCiteCommand{\cite}{\unskip}{}{}{}
+
+% Cada \cite de la diapositiva guarda su clave; al dibujar el pie de página
+% se imprime un recuadro en la esquina inferior derecha y la lista se vacía.
+\makeatletter
+\gdef\esq@lista{}% lista etoolbox (para no repetir claves)
+\gdef\esq@csv{}%   las mismas claves separadas por comas (para \citaesquina)
+\AtEveryCitekey{%
+  \edef\esq@clave{\thefield{entrykey}}%
+  \xifinlist{\esq@clave}{\esq@lista}{}{%
+    \listxadd\esq@lista{\esq@clave}%
+    \ifdefempty{\esq@csv}%
+      {\xdef\esq@csv{\esq@clave}}%
+      {\xdef\esq@csv{\esq@csv,\esq@clave}}}}
+\addtobeamertemplate{footline}{%
+  \ifdefempty{\esq@csv}{}{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=south east, draw=ritsumeikan, fill=white, rounded corners=2pt,
+            inner sep=2pt, text width=4.8cm, align=left, font=\tiny]
+        at ([xshift=-2mm,yshift=7.5mm]current page.south east)
+        {\expandafter\citaesquina\expandafter{\esq@csv}};
+    \end{tikzpicture}%
+    \gdef\esq@lista{}\gdef\esq@csv{}}%
+}{}
+\makeatother
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{ccnuMainColor}{RGB}{57,64,73}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{halfgray}{gray}{0.55}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{ccnuMainColor},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+    \vspace*{-0.6cm}
+    \begin{figure}
+        \begin{center}
+                % Ajuste de tamaño más visible y uso de \graphicspath
+                \includegraphics[keepaspectratio, width=0.25\textwidth]{./Pics/Usach S1.png}
+
+        \end{center}
+    \end{figure}
+\end{frame}
+
+% Restaurar la tabla de contenidos y corregir el problema de 'Referencias32'
+\begin{frame}
+    \tableofcontents[sectionstyle=show, subsectionstyle=show/shaded/hide]
+\end{frame}
+
+%//////////////////////////////////////////////////////%
+\section{Introducción}
+\subsection{Lahares}
+\begin{frame}{Qué son los lahares?}
+    \begin{itemize}
+        \item Flujos de sedimentos volcánicos que se originan en volcanes potencialmente activos se llaman lahares \cite{Vallance2024}.
+    \end{itemize}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=6cm]{.//Pics//lahar.png}
+        \caption{Lahar en la Montaña Saint Helens después de la erupción del 19 de marzo de 1982.\cite{article}}
+    \end{figure}
+\end{frame}
+
+
+\subsection{Physics-Informed Neural Networks (PINNs)}
+\begin{frame}{Qué son las PINNs?}
+    \begin{figure}
+        \centering
+        \includegraphics[width=10cm]{Pics/graficapinn.jpeg}
+        \caption{Componentes, ventajas y desafíos de las PINNs.}
+    \end{figure}
+\end{frame}
+
+%/////////////////////////////////////////////%
+%/////////////////////////////////////////////%
+
+\section{Objetivo general y motivación}
+\begin{frame}
+    \begin{block}{Objetivo general}
+        \small Desarrollar un modelo de lahares basado en Redes Neuronales Informadas por la Física (PINNs), aplicado al evento eruptivo de 2015 del volcán Villarica, Chile, incorporando ecuaciones acopladas de flujo somero, concentración sólida y presión de poros.
+    \end{block}
+    \begin{enumerate}
+        \item \scriptsize Formular un sistema acoplado de Ecuaciones Diferenciales Parciales (PDEs) que modelen la morfodinámica de un lahar, incorporando conservación de masa, momento, concentración sólida y presión de poros.
+        \item \scriptsize Construir una Red Neuronal Informada por la Física, basada en un sistema de ecuaciones diferenciales y parámetros geológicos, con la finalidad de predecir el comportamiento real de un flujo de sedimento. 
+        \item \scriptsize Diagnosticar patologías de desvanecimiento y decaimiento de los gradientes e incorporar técnicas de estabilización y optimización avanzadas para mejorar la convergencia del modelo.
+        \item \scriptsize Predecir la morfodinámica de manera realista y acorde a la física para exportar un mapa de peligro volcánico que entregue datos de evacuación según el riesgo calculado por la red neuronal.
+    \end{enumerate}
+\end{frame}
+
+
+%/////////////////////////////////////////////%
+%/////////////////////////////////////////////%
+
+
+\begin{frame}{Cauces del evento eruptivo del 2015}
+    \begin{figure}
+        \centering
+        \includegraphics[width=8cm]{Pics/VolcanVillarrica.png}
+        \caption{Cauces del evento eruptivo del 2015 en el Volcán Villarrica}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Datos de campo de la literatura}
+    \scriptsize
+    \renewcommand{\arraystretch}{1.05}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X l@{}}
+    \toprule
+    \textbf{Magnitud} & \textbf{Valor} & \textbf{Método / observación} & \textbf{Fuente} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textbf{Correntoso}} \\
+    Volumen     & $3\times10^{5}$ m$^3$     & Mínimo; nieve/hielo & Vera et al. (2017) \cite{unknownvera} \\
+    Volumen     & $0{,}9\times10^{5}$ m$^3$ & Depósitos                                     & \textit{Origen, transporte\ldots}$^{a}$ \\
+    Velocidad   & 12,36--20,45 m/s          & Secciones P2--P5                              & Flores (2015), p.\,86\cite{flores2018erupcion} \\
+    Caudal máx. & 414--6\,139 m$^3$/s       & secciones P3--P10    & Flores (2015), p.\,86\cite{flores2018erupcion}\\
+    \midrule
+    \multicolumn{4}{@{}l}{\textbf{Pedregoso}} \\
+    Volumen       & $4\times10^{5}$ m$^3$     & Mínimo; nieve/hielo & Vera et al. (2017) \\
+    Volumen & $1{,}9\times10^{5}$ m$^3$ & Pedregoso + Turbio                   & \textit{Origen, transporte\ldots}$^{a}$ \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textbf{Turbio}} \\
+    Velocidad & 38 m/s (promedio)          & Pulso inicial, infrasonido & Johnson y Palma (2015) \cite{johnson2015lahar}\\
+    Velocidad & $\leq$ 38 m/s              & Cerca de la fuente                               & Vera et al. (2017) \\
+    Duración  & $\approx$ 2,5 h; $>$ 20 km & Duración y alcance                     & Johnson y Palma (2015) \\
+    \bottomrule
+    \end{tabularx}
+
+    \vspace{0.4em}
+\end{frame}
+
+%/////////////////////////////////////////////%
+%/////////////////////////////////////////////%
+\section{Modelo físico y metodología}
+\subsection{Variables y parámetros}
+\begin{frame}{Variables y parámetros}
+    \centering
+    \begin{figure}
+        \includegraphics[width=11cm]{Pics/graficaeqs.jpeg}
+        \caption{Sistema de ecuaciones diferenciales parciales acopladas.}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Red neuronal}
+    \begin{figure}
+        \centering
+        \includegraphics[width=11cm]{Pics/grafica1.jpeg}
+        \caption{Ejemplo de solución numérica del sistema de PDEs.}
+    \end{figure}
+\end{frame}
+
+
+%/////////////////////////////////////////////%
+%/////////////////////////////////////////////%
+
+
+\section{Topografía}
+\begin{frame}{DEM ALOS PALSAR 12.5M}
+    \begin{figure}
+        \centering
+        \includegraphics[width=11cm]{Pics/DEMALOSPres.png}
+        \caption{Modelo de Elevación Digital (DEM) ALOS PALSAR 12.5M del Volcán Villarrica}
+    \end{figure}
+\end{frame}
+
+
+
+%/////////////////////////////////////////////%
+%/////////////////////////////////////////////%
+
+\section{Resultados preliminares}
+\begin{frame}
+    \begin{figure}
+        \includegraphics[width=11.5cm]{Pics/result.png}
+        \centering
+        \caption{Prediccion preliminar del lahar con una PINN $5x256$}
+    \end{figure}
+\end{frame}
+
+
+
+\begin{frame}[allowframebreaks]{Referencias}
+    \tiny
+    \nocite{*} % Muestra todas las referencias de tu archivo BibTesis.bib
+    \printbibliography[heading=none,env=bibnonum]
+\end{frame}
+
+\end{document}
