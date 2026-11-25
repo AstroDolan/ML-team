@@ -1,0 +1,155 @@
+{
+  "run": "paso9_cuadratura",
+  "cambio": "CUAD_ALEATORIA = True (cuadratura aleatoria en vol_total, cv_masa y cv_bloques)",
+  "aprobadas": 1,
+  "total": 8,
+  "metricas": {
+    "balance_global": {
+      "valor": 0.06884826024770696,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor a t = 240 s (1.069)"
+    },
+    "discos": {
+      "valor": 0.11151069677277203,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor: R = 3.5 km a t = 440 s"
+    },
+    "bloques_auditoria": {
+      "valor": 0.7896106099973731,
+      "umbral": 0.02,
+      "ok": false,
+      "nota": "+79.0 % V0 en x = +0.1, y = +0.7 km a t = 9000 s"
+    },
+    "huecos_km": {
+      "valor": 7.0,
+      "umbral": 0.5,
+      "ok": false,
+      "nota": "Pedregoso: 7.0 km (alcance 11.9 km), Pedregoso->Turbio: 7.0 km (alcance 11.9 km), Correntoso: 1.4 km (alcance 6.7 km), Turbio: 0.0 km (alcance 0.0 km)"
+    },
+    "secciones": {
+      "valor": 0.3333333333333333,
+      "umbral": 1.0,
+      "ok": false,
+      "nota": "Correntoso 1.0e+05, Pedregoso 0.0e+00 (fuera), Turbio 0.0e+00 (fuera)"
+    },
+    "cinematica": {
+      "valor": 1.4926830647454978,
+      "umbral": 0.5,
+      "ok": false,
+      "nota": "19 instantes antes de que salga 1 % de V0"
+    },
+    "masa_aislada": {
+      "valor": 0.02633624688059474,
+      "umbral": 0.05,
+      "ok": true,
+      "nota": "máx a t = 1800 s"
+    },
+    "salida_rastreada": {
+      "valor": 0.0,
+      "umbral": 0.8,
+      "ok": false,
+      "nota": "salió 0.541 V0"
+    }
+  },
+  "info": {
+    "bloques_entrenamiento_peor": 0.06925339142537287,
+    "teletransporte_V0": 2.089704885220285,
+    "teletransporte_1km_V0": 2.8617158235682054,
+    "bloques_1km_peor": 0.4592376497973876,
+    "trampa_cuadratura": 0.01405941068259382,
+    "trampa_cuadratura_t": 80.0,
+    "traza": {
+      "Ped_14k5": {
+        "estaciones": 0.07142857142857142,
+        "entre": 0.04878048780487805,
+        "H": 0.5
+      },
+      "PedTur_16k": {
+        "estaciones": 0.0625,
+        "entre": 0.0425531914893617,
+        "H": 0.5
+      }
+    },
+    "compuertas_corridas": {
+      "Correntoso": {
+        "compuerta": 99803.1875,
+        "corridas": {
+          "-300": 263171.97495246737,
+          "-150": 166168.60643735802,
+          "150": 87305.78446495192,
+          "300": 53635.41096947959
+        }
+      },
+      "Pedregoso": {
+        "compuerta": 0.0,
+        "corridas": {
+          "-300": 0.0,
+          "-150": 0.0,
+          "150": 0.0,
+          "300": 0.0
+        }
+      },
+      "Turbio": {
+        "compuerta": 0.0,
+        "corridas": {
+          "-300": 0.0,
+          "-150": 0.0,
+          "150": 0.0,
+          "300": 0.0
+        }
+      }
+    },
+    "rutas": {
+      "Pedregoso": {
+        "alcance_km": 11.896486994551184,
+        "hueco_km": 7.0
+      },
+      "Pedregoso->Turbio": {
+        "alcance_km": 11.896486994551184,
+        "hueco_km": 7.0
+      },
+      "Correntoso": {
+        "alcance_km": 6.704772424389197,
+        "hueco_km": 1.4000000000000001
+      },
+      "Turbio": {
+        "alcance_km": 0.0,
+        "hueco_km": 0.0
+      }
+    },
+    "secciones": {
+      "Correntoso": 99806.2734375,
+      "Pedregoso": 0.0,
+      "Turbio": 0.0
+    },
+    "salida_por_borde_V0": {
+      "S": 0.440772084790086,
+      "N": 0.00866146457245621,
+      "O": 0.005766514548009011,
+      "E": 0.0832105476133691
+    },
+    "salida_como_pelicula": 0.1585751586518599,
+    "masa_final_V0": 0.4342929550099055,
+    "pelicula_max_V0": 0.19202181955181083,
+    "frente_max_m": 5282.518338822876,
+    "velocidad": {
+      "Correntoso": {
+        "mojado": 0.03479381443298969,
+        "us_mediana": 0.6753479242324829,
+        "en_rango": 0.018518518518518517
+      },
+      "Pedregoso": {
+        "mojado": 0.012187299550994226,
+        "us_mediana": 1.801323413848877,
+        "en_rango": 0.0
+      },
+      "Turbio": {
+        "mojado": 0.0,
+        "us_mediana": null,
+        "en_rango": null
+      }
+    }
+  }
+}
