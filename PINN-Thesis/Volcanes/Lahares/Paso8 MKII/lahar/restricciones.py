@@ -86,11 +86,25 @@ class Volumen:
     - True (paso 9): en cada paso, cada instante y cada celda, un punto al azar dentro de la celda; cada punto de
       caudal se mueve al azar dentro de su tramo (bordes y caras) o de su arco (discos). Estimador sin sesgo que
       la red no puede aprender. Se integra h - h0 en los MISMOS puntos (V(t) - V(0)), así el error de muestreo
-      de la condición inicial no entra: reposo da 0 exacto. Discos con indicador r < R (sin máscara suave)."""
+      de la condición inicial no entra: reposo da 0 exacto. Discos con indicador r < R (sin máscara suave).
+
+    Con la cola de la fuente (FUENTE_PULSO < 1, paso 15) entra masa en el anillo durante [0, Tmax]: la referencia de cada
+    región pasa de V_R(0) a V_R(0) G(t) (V_R(0) = int_R h_total dA, G = fracción inyectada hasta t) y, con la cuadratura
+    al azar, se integra h - h_fuente(t) en los mismos puntos: una fuente que acumula en el lugar sin moverse da 0 exacto.
+
+    Fuente por cauces (etapa 2): la mancha de cada cabecera (sigma ~150 m) es más chica que una celda de VOL_DX, y un punto
+    al azar por celda la mediría con un error del orden de su volumen. Por eso, en la vecindad de cada cabecera (radio
+    4 sigma) los puntos de las celdas no cuentan y la integral se hace con una subcuadratura densa (ND_R x ND_A puntos
+    estratificados en área, nuevos en cada paso); las referencias V(0), discos y bloques son integrales exactas de h_total.
+
+    Base de transporte (paso 18): se integra h - h_b en los puntos de volumen y h u.n - q_b.n en los de caudal (h_b, q_b: la base,
+    lo inyectado bajando por los cauces) y las referencias pasan a 0. La base cumple h_b,t + div q_b = tasa exacto, así que la
+    restricción vale lo mismo que antes, pero la base da 0 EXACTO (sin ruido de cuadratura) en vez de la masa quieta."""
 
     def __init__(self, topo, fuente, lambdas, verbose=True):
         c = self.cfg = topo.cfg
         self.topo, self.fuente = topo, fuente
+        self.base = getattr(fuente, "base", None)
         self.aleatoria = bool(c.CUAD_ALEATORIA)
         self.nombres = ["vol_total", "cv_masa", "cv_bloques"]
         self.on = {k: lambdas[k] > 0 for k in self.nombres}
@@ -105,8 +119,22 @@ class Volumen:
         XVg, YVg = np.meshgrid(xv, yv)
         self.XV, self.YV = _c32(XVg), _c32(YVg)
         self.npv = nxv * nyv
-        h0 = np.asarray(fuente.h0(self.XV, self.YV)).ravel()
+        h0 = np.asarray(fuente.h_total(self.XV, self.YV)).ravel()      # todo lo que entrega la fuente (= h0 sin cola)
         self.V0 = float(h0.sum() * self.dA)
+        self.densa = fuente.tipo == "cauces"
+        self.npv_tot = self.npv
+        if self.densa:
+            if not self.aleatoria:
+                raise ValueError("FUENTE_FORMA = 'cauces' necesita CUAD_ALEATORIA = True")
+            self.ND_R, self.ND_A = 6, 12                             # anillos de igual área x sectores, por cabecera
+            cab = np.array([(x_, y_) for x_, y_, _ in fuente.CAB.values()])
+            self.HX, self.HY = (tf.constant(cab[None, :, k, None, None].astype(np.float32)) for k in range(2))
+            self.NH = len(cab)
+            self.npd = self.NH * self.ND_R * self.ND_A
+            self.npv_tot = self.npv + self.npd
+            self.dA_d = float(np.pi * fuente.R_VEC ** 2 / (self.ND_R * self.ND_A))
+            fx_, fy_, fw_ = fuente.puntos_np()                         # integrales exactas de h_total
+            self.V0 = float((fw_ * topo.dentro(fx_, fy_)).sum())
         # frontera: S, N, O, E con normal exterior y largo
         bx = np.r_[xv, xv, np.full(nyv, x0), np.full(nyv, x1)]
         by = np.r_[np.full(nxv, y0), np.full(nxv, y1), yv, yv]
@@ -132,6 +160,8 @@ class Volumen:
             mask = np.clip((np.asarray(c.CV_RADII)[None, :] - rv) / np.sqrt(self.dA) + 0.5, 0.0, 1.0)
             self.CV_MASK = tf.constant(mask.astype(np.float32))
             self.CV_V0 = tf.constant((h0 @ mask * self.dA).astype(np.float32))
+            if self.densa:
+                self.CV_V0 = tf.constant(np.array([(fw_ * (np.hypot(fx_, fy_) < R)).sum() for R in c.CV_RADII], np.float32))
         # bloques
         self.npi = 0
         if self.on["cv_bloques"]:
@@ -143,6 +173,8 @@ class Volumen:
             M = P["mask"](XVg.ravel(), YVg.ravel())
             self.CVB_MASK = tf.constant(M.astype(np.float32))
             self.CVB_V0 = tf.constant((h0 @ M * self.dA).astype(np.float32))
+            if self.densa:
+                self.CVB_V0 = tf.constant(np.bincount(P["blk"](fx_, fy_), weights=fw_, minlength=self.NB).astype(np.float32))
             self.CVB_DT = tf.constant(P["D"].T.astype(np.float32))          # (internos + borde, NB)
         self.nq = self.npb + self.npc + self.npi
         self.QX, self.QY = _c32(np.concatenate(px)), _c32(np.concatenate(py))
@@ -150,6 +182,9 @@ class Volumen:
         if self.aleatoria:
             self._preparar_aleatoria(*(np.concatenate(a) for a in (px, py, pnx, pny, pds)))
         if verbose:
+            if self.densa:
+                print(f"Conservación con la fuente por cauces: {self.npd} puntos densos por instante a < {fuente.R_VEC:.0f} m de "
+                      f"las cabeceras ({self.ND_R} x {self.ND_A} por cabecera); V0, discos y bloques con integrales exactas")
             print(f"Conservación: {nxv} x {nyv} celdas de {dxv:.0f} m | V0 = {self.V0:.3e} m3 "
                   f"(fuente {fuente.VOLUMEN:.3e}, {100 * (self.V0 / fuente.VOLUMEN - 1):+.2f} %) | "
                   f"{self.nt} instantes de volumen, {self.nf} de caudal | "
@@ -210,7 +245,7 @@ class Volumen:
     def muestrear(self, T):
         ts, tfa, ic = self.tiempos(T)
         nt, nf = self.nt, self.nf
-        t = tf.concat([_rep(ts, self.npv, nt), _rep(tfa, self.nq, nf)], axis=0)
+        t = tf.concat([_rep(ts, self.npv_tot, nt), _rep(tfa, self.nq, nf)], axis=0)
         if not self.aleatoria:
             x = tf.concat([tf.tile(self.XV, [nt, 1]), tf.tile(self.QX, [nf, 1])], axis=0)
             y = tf.concat([tf.tile(self.YV, [nt, 1]), tf.tile(self.QY, [nf, 1])], axis=0)
@@ -233,8 +268,35 @@ class Volumen:
             nxq = tf.concat([nxq[:, :a], sn, nxq[:, b:]], axis=1)
             nyq = tf.concat([nyq[:, :a], cs, nyq[:, b:]], axis=1)
         col = lambda a_: tf.reshape(a_, (-1, 1))
+        F = self.fuente
+        extra = {}
+        if self.densa:
+            # vecindad de cada cabecera: puntos estratificados en área (anillos de igual área x sectores), nuevos en cada
+            # paso; los puntos de las celdas que caen ahí no cuentan (peso 0)
+            sh = (nt, self.NH, self.ND_R, self.ND_A)
+            ir = tf.range(self.ND_R, dtype=tf.float32)[None, None, :, None]
+            ja = tf.range(self.ND_A, dtype=tf.float32)[None, None, None, :]
+            rr = F.R_VEC * tf.sqrt((ir + tf.random.uniform(sh)) / self.ND_R)
+            th = 2.0 * np.pi * (ja + tf.random.uniform(sh)) / self.ND_A
+            xd = tf.reshape(self.HX + rr * tf.cos(th), (nt, self.npd))
+            yd = tf.reshape(self.HY + rr * tf.sin(th), (nt, self.npd))
+            wc = self.dA * (1.0 - tf.reshape(F.vecindad(xv, yv), (nt, self.npv)))
+            extra["wv"] = tf.concat([wc, tf.fill((nt, self.npd), self.dA_d)], axis=1)          # (nt, npv + npd)
+            xv = col(tf.concat([tf.reshape(xv, (nt, self.npv)), xd], axis=1))
+            yv = col(tf.concat([tf.reshape(yv, (nt, self.npv)), yd], axis=1))
+            if self.on["cv_bloques"]:
+                P = self.part
+                bx = tf.clip_by_value(tf.floor((xd - self.topo.x_min) / self.cfg.CVB_DX), 0.0, P["nbx"] - 1.0)
+                by = tf.clip_by_value(tf.floor((yd - self.topo.y_min) / self.cfg.CVB_DY), 0.0, P["nby"] - 1.0)
+                extra["blk_d"] = tf.one_hot(tf.cast(by * P["nbx"] + bx, tf.int32), self.NB)       # (nt, npd, NB)
+        if self.base is not None:                       # paso 18: la base (h_b) y su caudal normal (q_b.n) en los mismos puntos
+            h_ref = self.base.campos(xv, yv, t[:nt * self.npv_tot])[0]
+            _, qbx, qby = self.base.campos(col(xq), col(yq), t[nt * self.npv_tot:])
+            extra["qbn"] = qbx * col(nxq) + qby * col(nyq)
+        else:
+            h_ref = F.h_fuente(xv, yv, t[:nt * self.npv_tot]) if F.cola else F.h0(xv, yv)   # lo inyectado hasta t en cada punto
         m = dict(x=tf.concat([xv, col(xq)], axis=0), y=tf.concat([yv, col(yq)], axis=0), t=t, ts=ts, tfa=tfa, ic=ic,
-                 h0=self.fuente.h0(xv, yv), nx=col(nxq), ny=col(nyq))
+                 h0=h_ref, nx=col(nxq), ny=col(nyq), **extra)
         if self.on["cv_masa"]:
             m["r"] = tf.sqrt(xv ** 2 + yv ** 2)
         return m
@@ -242,46 +304,71 @@ class Volumen:
     def balances(self, h, u, v, tfa, ic, nt, m=None):
         """Volúmenes y volumen salido acumulado en los instantes de control. h, u, v: grilla (nt*npv) + caudal (nf*nq).
         m: lo que devolvió muestrear() con CUAD_ALEATORIA (h0 y radio en los puntos de volumen, normales en los de
-        caudal). Con m los volúmenes son V(0) + sum (h - h0) dA en los mismos puntos."""
-        nv = nt * self.npv
+        caudal). Con m los volúmenes son V(0) + sum (h - h0) dA en los mismos puntos.
+        Con la cola de la fuente, h0 es h_fuente(t) y la referencia de cada región es V(0) G(t) (en out["ref"])."""
+        densa = self.densa and m is not None
+        npv = self.npv_tot if densa else self.npv
+        nv = nt * npv
         nf = int(tfa.shape[0])
-        H = tf.reshape(tf.nn.relu(h[:nv]), (nt, self.npv))
+        H = tf.reshape(tf.nn.relu(h[:nv]), (nt, npv))
         nx_, ny_, ds_ = self.QW
         if m is None:
             nx_, ny_ = tf.tile(nx_, [nf, 1]), tf.tile(ny_, [nf, 1])
         else:
             nx_, ny_ = m["nx"], m["ny"]
-            H = H - tf.reshape(m["h0"], (nt, self.npv))
-        q = tf.nn.relu(h[nv:]) * (u[nv:] * nx_ + v[nv:] * ny_) * tf.tile(ds_, [nf, 1])
+            H = H - tf.reshape(m["h0"], (nt, npv))
+        if densa:
+            HW = H * m["wv"]                                                     # volumen de cada punto (celdas y denso)
+        qn = tf.nn.relu(h[nv:]) * (u[nv:] * nx_ + v[nv:] * ny_)
+        if m is not None and "qbn" in m:
+            qn = qn - m["qbn"]                                                   # paso 18: caudal relativo a la base
+        q = qn * tf.tile(ds_, [nf, 1])
         Q = tf.reshape(q, (nf, self.nq))
         dtf = tfa[1:] - tfa[:-1]
 
         def cum(qq):
             w = tf.reshape(dtf, [-1] + [1] * (len(qq.shape) - 1))
             return tf.gather(tf.concat([tf.zeros_like(qq[:1]), tf.cumsum(0.5 * (qq[1:] + qq[:-1]) * w, axis=0)], 0), ic)
-        V = tf.reduce_sum(H, axis=1) * self.dA
-        out = dict(V=V if m is None else V + self.V0, sal=cum(tf.reduce_sum(Q[:, :self.npb], axis=1)))
+        V = tf.reduce_sum(HW, axis=1) if densa else tf.reduce_sum(H, axis=1) * self.dA
+        if self.fuente.cola or (m is not None and "qbn" in m):
+            if m is not None and "qbn" in m:
+                G = tf.zeros((nt,))                 # paso 18: todo es relativo a la base (que cumple el balance exacto)
+            else:
+                G = self.fuente.G(tf.gather(tfa, ic))                                   # (nt,) fracción inyectada
+            ref = dict(V=self.V0 * G, Vk=self.CV_V0[None, :] * G[:, None] if self.on["cv_masa"] else None,
+                       Vb=self.CVB_V0[None, :] * G[:, None] if self.on["cv_bloques"] else None)
+        else:
+            ref = dict(V=self.V0, Vk=self.CV_V0[None, :] if self.on["cv_masa"] else None,
+                       Vb=self.CVB_V0[None, :] if self.on["cv_bloques"] else None)
+        out = dict(V=V if m is None else V + ref["V"], sal=cum(tf.reduce_sum(Q[:, :self.npb], axis=1)), ref=ref)
         if self.on["cv_masa"]:
             Qk = tf.reduce_sum(tf.reshape(Q[:, self.npb:self.npb + self.npc], (nf, self.K, self.cfg.CV_NPTS)), axis=2)
             if m is None:
                 Vk = tf.matmul(H, self.CV_MASK) * self.dA
+            elif densa:
+                dentro = tf.cast(tf.reshape(m["r"], (nt, npv, 1)) < self.CV_R, tf.float32)
+                Vk = tf.einsum("tp,tpk->tk", HW, dentro) + ref["Vk"]
             else:
                 dentro = tf.cast(tf.reshape(m["r"], (nt, self.npv, 1)) < self.CV_R, tf.float32)
-                Vk = tf.einsum("tp,tpk->tk", H, dentro) * self.dA + self.CV_V0[None, :]
+                Vk = tf.einsum("tp,tpk->tk", H, dentro) * self.dA + ref["Vk"]
             out["Vk"], out["salk"] = Vk, cum(Qk)
         if self.on["cv_bloques"]:
             Qb = tf.matmul(tf.concat([Q[:, self.npb + self.npc:], Q[:, :self.npb]], axis=1), self.CVB_DT)
-            Vb = tf.matmul(H, self.CVB_MASK) * self.dA
-            out["Vb"], out["salb"] = (Vb if m is None else Vb + self.CVB_V0[None, :]), cum(Qb)
+            if densa:
+                Vb = tf.matmul(HW[:, :self.npv], self.CVB_MASK) + tf.einsum("tp,tpb->tb", HW[:, self.npv:], m["blk_d"])
+            else:
+                Vb = tf.matmul(H, self.CVB_MASK) * self.dA
+            out["Vb"], out["salb"] = (Vb if m is None else Vb + ref["Vb"]), cum(Qb)
         return out
 
     def perdida(self, F, m, T):
         b = self.balances(F[0], F[1], F[2], m["tfa"], m["ic"], self.nt, m if self.aleatoria else None)
         z = tf.constant(0.0)
-        L_tot = tf.reduce_mean(tf.square((b["V"] + b["sal"] - self.V0) / self.V0)) if self.on["vol_total"] else z
-        L_cv = (tf.reduce_mean(tf.square((b["Vk"] + b["salk"] - self.CV_V0[None, :]) / self.V0))
+        r = b["ref"]
+        L_tot = tf.reduce_mean(tf.square((b["V"] + b["sal"] - r["V"]) / self.V0)) if self.on["vol_total"] else z
+        L_cv = (tf.reduce_mean(tf.square((b["Vk"] + b["salk"] - r["Vk"]) / self.V0))
                 if self.on["cv_masa"] else z)
-        L_cvb = (tf.reduce_mean(tf.reduce_sum(tf.square((b["Vb"] + b["salb"] - self.CVB_V0[None, :]) / self.V0), axis=1))
+        L_cvb = (tf.reduce_mean(tf.reduce_sum(tf.square((b["Vb"] + b["salb"] - r["Vb"]) / self.V0), axis=1))
                  if self.on["cv_bloques"] else z)
         return tf.stack([L_tot, L_cv, L_cvb]), {}
 
@@ -346,11 +433,16 @@ class ControlAleatorio:
     Rangos por defecto (lado 250-1100 m, ventana 60-1200 s): con volúmenes de 2.2 km y ventanas de hasta 9000 s, 36
     puntos de volumen y 8 instantes de contorno no alcanzan y un transporte honesto daba |E| de hasta 0.2 V0. Con
     estos rangos el transporte honesto da L ~1e3 veces menos que las redes de los pasos 9 y 11. Desde 2.2 km mandan
-    los bloques fijos de cv_bloques."""
+    los bloques fijos de cv_bloques.
+    Con la cola de la fuente (paso 15) la masa que entra en la ventana no es creada: se resta
+    int_Omega h_total dA [G(t2) - G(t1)], con los mismos puntos del volumen.
+    Base de transporte (paso 18): E_k con h - h_b y h u - q_b en los mismos puntos (sin el término de la fuente, que ya está en la
+    base): la base da E_k = 0 exacto."""
 
     def __init__(self, topo, fuente, lambdas, verbose=True):
         c = self.cfg = topo.cfg
         self.topo, self.fuente = topo, fuente
+        self.base = getattr(fuente, "base", None)
         self.nombres = ["cv_aleatorio"]
         self.on = lambdas.get("cv_aleatorio", 0.0) > 0
         self.pool = None                                   # Contexto le pasa muestreo.WET_POOL
@@ -417,8 +509,19 @@ class ControlAleatorio:
         k_ = tf.range(nt, dtype=tf.float32)
         tf_ = t1[:, None] + tau[:, None] * (k_[None, :] + tf.random.uniform((K, nt))) / nt      # (K, nt)
         tf4 = tf.broadcast_to(tf_[:, :, None, None], (K, nt, 4, nf))
-        return dict(x=tf.concat([col(xv), col(xv), col(xf)], 0), y=tf.concat([col(yv), col(yv), col(yf)], 0),
-                    t=tf.concat([col(t1v), col(t2v), col(tf4)], 0), L=L, tau=tau)
+        m = dict(x=tf.concat([col(xv), col(xv), col(xf)], 0), y=tf.concat([col(yv), col(yv), col(yf)], 0),
+                 t=tf.concat([col(t1v), col(t2v), col(tf4)], 0), L=L, tau=tau)
+        if self.base is not None:                                              # paso 18: la base en los mismos puntos
+            nv = K * ns * ns
+            m["hb"] = self.base.campos(m["x"][:2 * nv], m["y"][:2 * nv], m["t"][:2 * nv])[0]
+            _, qbx, qby = self.base.campos(m["x"][2 * nv:], m["y"][2 * nv:], m["t"][2 * nv:])
+            nx = tf.constant([0.0, 1.0, 0.0, -1.0])[None, None, :, None]
+            ny = tf.constant([-1.0, 0.0, 1.0, 0.0])[None, None, :, None]
+            m["qbn"] = tf.reshape(qbx, (K, nt, 4, nf)) * nx + tf.reshape(qby, (K, nt, 4, nf)) * ny
+        elif self.fuente.cola:                                                 # masa inyectada en la ventana (K,)
+            ht = tf.reshape(self.fuente.h_total(col(xv), col(yv)), (K, ns * ns))
+            m["fuente"] = tf.reduce_sum(ht, axis=1) * tf.square(L / ns) * (self.fuente.G(t1 + tau) - self.fuente.G(t1))
+        return m
 
     def masa_creada(self, F, m):
         """E_k (K,): masa creada en cada volumen durante su ventana, en V0."""
@@ -426,15 +529,22 @@ class ControlAleatorio:
         h, u, v = F[0], F[1], F[2]
         nv = self.npv
         dA = tf.square(m["L"] / ns)                                            # (K,)
-        h1 = tf.reshape(tf.nn.relu(h[:nv]), (K, ns * ns))
-        h2 = tf.reshape(tf.nn.relu(h[nv:2 * nv]), (K, ns * ns))
+        hv = tf.nn.relu(h[:2 * nv])
+        if "hb" in m:
+            hv = hv - m["hb"]                                                  # paso 18: relativo a la base
+        h1 = tf.reshape(hv[:nv], (K, ns * ns))
+        h2 = tf.reshape(hv[nv:], (K, ns * ns))
         dV = tf.reduce_sum(h2 - h1, axis=1) * dA
+        if "fuente" in m:
+            dV = dV - m["fuente"]
         hb = tf.reshape(tf.nn.relu(h[2 * nv:]), (K, nt, 4, nf))
         ub = tf.reshape(u[2 * nv:], (K, nt, 4, nf))
         vb = tf.reshape(v[2 * nv:], (K, nt, 4, nf))
         nx = tf.constant([0.0, 1.0, 0.0, -1.0])[None, None, :, None]            # S, E, N, O exteriores
         ny = tf.constant([-1.0, 0.0, 1.0, 0.0])[None, None, :, None]
         q = hb * (ub * nx + vb * ny)                                           # (K, nt, 4, nf)
+        if "qbn" in m:
+            q = q - m["qbn"]
         ds = m["L"] / nf
         out = tf.reduce_sum(q, axis=[1, 2, 3]) * ds * m["tau"] / nt
         return (dV + out) / self.V0
@@ -730,7 +840,7 @@ class Alcance:
             st_pts, st_lfd = [], []
             for Ls in np.arange(a_, b_ + 1e-6, c.RUNOUT_TRAZA_DS):
                 i_s = int(np.clip(np.searchsorted(lfd, Ls), 0, len(xy) - 1))
-                p3 = xy[i_s] + np.array([-c.RUNOUT_TRAZA_HW, 0.0, c.RUNOUT_TRAZA_HW])[:, None] * topo.normal_at(xy, tt, i_s)[1]
+                p3 = xy[i_s] + np.linspace(-c.RUNOUT_TRAZA_HW, c.RUNOUT_TRAZA_HW, c.RUNOUT_TRAZA_N)[:, None] * topo.normal_at(xy, tt, i_s)[1]
                 if _estricto(topo, p3, c.RUNOUT_EDGE_M):
                     st_pts.append(p3)
                     st_lfd.append(float(lfd[i_s]))
@@ -748,7 +858,7 @@ class Alcance:
                 cadena=(xy, tt, lfd),
                 V=float(mk.get("V_min", c.RUNOUT_V_MIN) if llego else mk.get("V_tol", c.RUNOUT_V_TOL)),
                 H=float(mk.get("H_min", c.RUNOUT_H_MIN) if llego else mk.get("H_tol", c.RUNOUT_H_TOL)),
-                st_xy=np.array(st_pts).reshape(-1, 3, 2), st_lfd=np.array(st_lfd)))
+                st_xy=np.array(st_pts).reshape(-1, c.RUNOUT_TRAZA_N, 2), st_lfd=np.array(st_lfd)))
         self.nombres = [f"alc_{m['id']}" for m in self.marcas]
         self.activa = bool(self.marcas)
         if not self.activa:
@@ -822,13 +932,15 @@ class Alcance:
         self.START, self.COUNT = tf.constant(np.array(start, np.int32)), tf.constant(np.array(count, np.int32))
 
     def _estaciones_al_azar(self):
-        """(N_ST*3, 1) x, y de las estaciones de este paso: un punto del eje al azar por estación, 3 puntos a lo ancho."""
-        c, tp, HW = self.cfg, self.topo, self.cfg.RUNOUT_TRAZA_HW
+        """(N_ST*N, 1) x, y de las estaciones de este paso: un punto del eje al azar por estación, N = RUNOUT_TRAZA_N puntos a lo
+        ancho, corridos juntos al azar en +-media separación (con N = 3, +-HW/2 como antes)."""
+        c, tp, HW, N = self.cfg, self.topo, self.cfg.RUNOUT_TRAZA_HW, self.cfg.RUNOUT_TRAZA_N
         u = tf.random.uniform((self.N_ST,))
         k = tf.minimum(tf.cast(u * tf.cast(self.COUNT, tf.float32), tf.int32), self.COUNT - 1)
         pick = tf.gather(self.CAND, self.START + k)
         cxy, cn = tf.gather(self.XYALL, pick), tf.gather(self.NALL, pick)              # (N_ST, 2)
-        offs = tf.constant([[-HW, 0.0, HW]]) + tf.random.uniform((self.N_ST, 1), -0.5, 0.5) * HW
+        offs = (tf.constant(np.linspace(-HW, HW, N)[None, :].astype(np.float32))
+                + tf.random.uniform((self.N_ST, 1), -0.5, 0.5) * (2.0 * HW / (N - 1)))
         px = tf.clip_by_value(cxy[:, 0:1] + offs * cn[:, 0:1], tp.x_min + 1.0, tp.x_max - 1.0)
         py = tf.clip_by_value(cxy[:, 1:2] + offs * cn[:, 1:2], tp.y_min + 1.0, tp.y_max - 1.0)
         return tf.reshape(px, (-1, 1)), tf.reshape(py, (-1, 1))
@@ -848,7 +960,7 @@ class Alcance:
         t = [_rep(ts, npm, nq)]
         if self.N_ST:
             sx, sy = self._estaciones_al_azar() if self.aleatoria else (self.SX, self.SY)
-            x.append(tf.tile(sx, [nr, 1])); y.append(tf.tile(sy, [nr, 1])); t.append(_rep(tt, 3 * self.N_ST, nr))
+            x.append(tf.tile(sx, [nr, 1])); y.append(tf.tile(sy, [nr, 1])); t.append(_rep(tt, c.RUNOUT_TRAZA_N * self.N_ST, nr))
         return dict(x=tf.concat(x, 0), y=tf.concat(y, 0), t=tf.concat(t, 0), dt=T / nq, **extra)
 
     def caudal(self, F, nt, m=None):
@@ -864,7 +976,7 @@ class Alcance:
         beyond = (1.0 - self.IS_REACH) * tf.nn.relu(V - self.VREF) / self.VREF
         L = self.HAS_Q * (tf.square(reach) + tf.square(beyond))
         if self.N_ST:
-            hm = tf.reduce_max(tf.reshape(F[0][nq:], (c.RUNOUT_NT, self.N_ST, 3)), axis=[0, 2])
+            hm = tf.reduce_max(tf.reshape(F[0][nq:], (c.RUNOUT_NT, self.N_ST, c.RUNOUT_TRAZA_N)), axis=[0, 2])
             on = tf.cast(T >= c.RUNOUT_T_ON, tf.float32)
             d = (self.ST_IS_REACH * on * tf.nn.relu(self.ST_HREF - hm)
                  + (1.0 - self.ST_IS_REACH) * tf.nn.relu(hm - self.ST_HREF)) / self.ST_HREF
@@ -887,7 +999,7 @@ class Alcance:
         hm = np.zeros(sx.size)
         for tv in np.linspace(0.0, T, nt):
             hm = np.maximum(hm, red.evaluar_np(sx, sy, tv)[0])
-        hm = hm.reshape(-1, 3).max(axis=1)
+        hm = hm.reshape(-1, self.cfg.RUNOUT_TRAZA_N).max(axis=1)
         out, k0 = [], 0
         for m in self.marcas:
             n = len(m["st_lfd"])

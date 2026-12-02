@@ -1,0 +1,174 @@
+{
+  "S_ref": 0.05362003564164775,
+  "E_cr": 246966.68906150328,
+  "N_cr": 5632407.350623728,
+  "z_cr": 2839.9874933921656,
+  "H_SRC": 2.1220659078919377,
+  "SRC_VOLUME": 700000.0,
+  "V_PULSO": 0.0,
+  "V0": 700000.0,
+  "N_IN": 453,
+  "ZB_MEAN": 984.7797241210938,
+  "ZB_STD": 519.11181640625,
+  "VALLE_MEAN": 9.828800201416016,
+  "VALLE_STD": 1.39132821559906,
+  "SC_PDE": [
+    0.0011111111111111111,
+    0.05260125496445645,
+    0.05260125496445645,
+    7.222222222222222e-05,
+    19.62
+  ],
+  "sectores": [
+    [
+      331.5,
+      19.5
+    ],
+    [
+      35.5,
+      26.5
+    ],
+    [
+      113.5,
+      51.5
+    ]
+  ],
+  "cuencas": {
+    "Correntoso": {
+      "sectores": [
+        [
+          331.5,
+          19.5
+        ]
+      ],
+      "V": 1990530.2807094206
+    },
+    "Pedregoso": {
+      "sectores": [
+        [
+          35.5,
+          26.5
+        ]
+      ],
+      "V": 2774600.4254927314
+    },
+    "Turbio": {
+      "sectores": [
+        [
+          113.5,
+          51.5
+        ]
+      ],
+      "V": 5645185.37503751
+    }
+  },
+  "cabeceras": {
+    "Correntoso": [
+      -1330.7259364788256,
+      1737.3685340906384,
+      300000.0
+    ],
+    "Pedregoso": [
+      1977.3342296580602,
+      2759.1875970852343,
+      200000.0
+    ],
+    "Turbio": [
+      5451.780523459095,
+      1071.7359636923065,
+      200000.0
+    ]
+  },
+  "base_transporte": {
+    "Correntoso": {
+      "cadena": [
+        "Correntoso"
+      ],
+      "frente_lfd_m": 13396.230892462201,
+      "centro_final_lfd_m": 10000.055091718023,
+      "U_mediana": 2.5728270669376343,
+      "U_p90": 5.501750297520312,
+      "sale_del_dominio": 0.0
+    },
+    "Pedregoso": {
+      "cadena": [
+        "Pedregoso",
+        "Turbio"
+      ],
+      "frente_lfd_m": 12438.627589154497,
+      "centro_final_lfd_m": 9707.577302512089,
+      "U_mediana": 2.5090632281444414,
+      "U_p90": 5.616331474499589,
+      "sale_del_dominio": 0.0
+    },
+    "Turbio": {
+      "cadena": [
+        "Turbio"
+      ],
+      "frente_lfd_m": 16238.189940422224,
+      "centro_final_lfd_m": 14664.819673768805,
+      "U_mediana": 2.6346315782607235,
+      "U_p90": 4.760682052870277,
+      "sale_del_dominio": 0.0
+    }
+  },
+  "TERMS": [
+    "masa",
+    "mom_x",
+    "mom_y",
+    "C",
+    "p",
+    "BC",
+    "vol_total",
+    "cv_masa",
+    "cv_bloques",
+    "cv_aleatorio",
+    "vel_Correntoso",
+    "vel_Pedregoso",
+    "vel_Turbio",
+    "vol_Correntoso",
+    "vol_Pedregoso",
+    "vol_Turbio",
+    "alc_Ped_14k5",
+    "alc_PedTur_16k"
+  ],
+  "pesos": {
+    "masa": 10.0,
+    "mom_x": 5.0,
+    "mom_y": 5.0,
+    "C": 2.0,
+    "p": 2.0,
+    "BC": 1.0,
+    "vol_total": 1000.0,
+    "cv_masa": 1000.0,
+    "cv_bloques": 1000.0,
+    "cv_aleatorio": 1000.0,
+    "vel_Correntoso": 0.5,
+    "vel_Pedregoso": 0.5,
+    "vel_Turbio": 0.5,
+    "vol_Correntoso": 30.0,
+    "vol_Pedregoso": 30.0,
+    "vol_Turbio": 30.0,
+    "alc_Ped_14k5": 10.0,
+    "alc_PedTur_16k": 10.0
+  },
+  "n_hold": 1800,
+  "n_full": 4200,
+  "activas": [
+    "BC",
+    "vol_total",
+    "cv_masa",
+    "cv_bloques",
+    "cv_aleatorio",
+    "vel_Correntoso",
+    "vel_Pedregoso",
+    "vel_Turbio",
+    "vol_Correntoso",
+    "vol_Pedregoso",
+    "vol_Turbio",
+    "alc_Ped_14k5",
+    "alc_PedTur_16k"
+  ],
+  "lra": [],
+  "lra_desde": null
+}

@@ -34,6 +34,14 @@ def _caja(tp):
 def _fuente(a, ctx, to_utm=False):
     c, tp = ctx.cfg, ctx.topo
     T = tp.local_to_utm if to_utm else (lambda x, y: (x, y))
+    F = ctx.fuente
+    if F.tipo == "cauces":                                 # etapa 2: manchas en las cabeceras (círculo de 2 sigma)
+        th = np.linspace(0.0, 2.0 * np.pi, 121)
+        for k, (nm, (x0, y0, V)) in enumerate(F.CAB.items()):
+            a.plot(*T(x0 + 2.0 * F.SIG * np.cos(th), y0 + 2.0 * F.SIG * np.sin(th)), "m-", lw=1.6,
+                   label="fuente: cabeceras de los cauces" if k == 0 else None)
+            a.plot(*T(np.array([x0]), np.array([y0])), "m*", ms=10)
+        return
     th = np.linspace(0.0, 2.0 * np.pi, 241)
     for k, R in enumerate((c.SRC_R_IN, c.SRC_R_OUT)):
         a.plot(*T(R * np.sin(th), R * np.cos(th)), "m-", lw=1.6, label="anillo fuente" if k == 0 else None)
@@ -44,6 +52,29 @@ def _fuente(a, ctx, to_utm=False):
 
 
 # ============================================================================ antes de entrenar
+def fuente_temporal(ctx):
+    """Cuándo entrega la fuente su volumen (paso 15): caudal de la cola y volumen acumulado (pulso + cola)."""
+    c, F = ctx.cfg, ctx.fuente
+    t = np.linspace(0.0, c.Tmax, 1801)
+    fig, ax = plt.subplots(1, 2, figsize=(14, 4.2))
+    ax[0].plot(t, F.VOLUMEN * F.Gp_np(t), lw=2, color=SERIES[0],
+               label="cola: caudal que entra en el anillo" if F.tipo == "anillo" else "caudal que entra en las cabeceras")
+    ax[0].set_ylabel("Q [m³/s]"); ax[0].set_title("Caudal de la cola" + ("" if F.cola else " (sin cola: FUENTE_PULSO = 1)"), loc="left")
+    ax[1].plot(t, F.VOLUMEN * F.G_np(t), lw=2, color=SERIES[1], label="pulso + cola" if F.tipo == "anillo" else "entregado")
+    ax[1].axhline(F.VOLUMEN, ls=":", c="k", lw=1, label=f"V0 = {F.VOLUMEN:.2e} m³")
+    ax[1].set_ylabel("V [m³]"); ax[1].set_title(f"Volumen entregado: {100 * F.FP:.0f} % en t = 0 (pulso)", loc="left")
+    if F.tipo == "cauces":
+        ax[0].set_title("Caudal de la fuente (suma de los cauces): una descarga por avalancha mixta", loc="left")
+        ax[1].set_title("Volumen entregado: nada en t = 0 (etapa 2)", loc="left")
+        for a in ax:
+            for mu in np.unique(F.PMU):
+                a.axvline(mu, color="0.75", lw=0.8, ls=":")
+            a.set_xlim(0.0, min(c.Tmax, float(F.PMU.max()) + 6.0 * F.PSIG + 600.0))
+    for a in ax:
+        a.set_xlabel("t [s]"); a.legend(fontsize=8); _limpio(a)
+    plt.tight_layout(); _guardar(fig, ctx, "fuente_temporal.png"); plt.show()
+
+
 def mapa_dominio(ctx):
     """DEM con el dominio, rutas de máxima pendiente (amarillas: drenan a los cauces 2015), cauces y fuente."""
     tp = ctx.topo
@@ -204,24 +235,100 @@ def mapa_fuente(ctx):
     g = np.arange(-Lm, Lm + 1.0, 40.0, dtype=np.float32)
     GX, GY = np.meshgrid(g, g)
     import tensorflow as tf
-    hm = np.asarray(F.h0(tf.constant(GX.reshape(-1, 1)), tf.constant(GY.reshape(-1, 1)))).reshape(GX.shape)
+    hm = np.asarray(F.h_total(tf.constant(GX.reshape(-1, 1)), tf.constant(GY.reshape(-1, 1)))).reshape(GX.shape)
+    if F.tipo == "cauces":
+        Lm = max(Lm, max(np.hypot(x0, y0) for x0, y0, _ in F.CAB.values()) + 1500.0)
+        g = np.arange(-Lm, Lm + 1.0, 40.0, dtype=np.float32)
+        GX, GY = np.meshgrid(g, g)
+        hm = np.asarray(F.h_total(tf.constant(GX.reshape(-1, 1)), tf.constant(GY.reshape(-1, 1)))).reshape(GX.shape)
     sx, sy = (tp.xg_zb >= -Lm) & (tp.xg_zb <= Lm), (tp.yg_zb >= -Lm) & (tp.yg_zb <= Lm)
     fig, ax = plt.subplots(figsize=(8.5, 8))
     ax.contour(tp.xg_zb[sx], tp.yg_zb[sy], tp.zb_grid[np.ix_(sy, sx)], levels=np.arange(0, 3000, 100), colors="0.55", linewidths=0.4)
     im = ax.imshow(np.ma.masked_less(hm, 0.01), origin="lower", extent=[-Lm, Lm, -Lm, Lm], cmap="viridis", alpha=0.85)
-    fig.colorbar(im, ax=ax, label="espesor de la fuente [m]", shrink=0.8)
+    fig.colorbar(im, ax=ax, label="espesor total que entrega la fuente [m]", shrink=0.8)
     rl = c.SRC_R_OUT + 250.0
-    for k, nm in enumerate(tp.RIVERS):
-        s = F.LABEL == k
-        ax.scatter(rl * np.sin(np.radians(F.az[s])), rl * np.cos(np.radians(F.az[s])), s=6, color=SERIES[k], label=f"drena al {nm}")
-    s = F.LABEL < 0
-    ax.scatter(rl * np.sin(np.radians(F.az[s])), rl * np.cos(np.radians(F.az[s])), s=4, color="0.6", label="no drena a un cauce 2015")
+    if F.tipo == "anillo":
+        for k, nm in enumerate(tp.RIVERS):
+            s = F.LABEL == k
+            ax.scatter(rl * np.sin(np.radians(F.az[s])), rl * np.cos(np.radians(F.az[s])), s=6, color=SERIES[k], label=f"drena al {nm}")
+        s = F.LABEL < 0
+        ax.scatter(rl * np.sin(np.radians(F.az[s])), rl * np.cos(np.radians(F.az[s])), s=4, color="0.6", label="no drena a un cauce 2015")
+    else:
+        _fuente(ax, ctx)
     tp.draw_rivers(ax, labels=False, lw=2.0)
     ax.plot(0, 0, "k^", ms=8)
     ax.set_xlim(-Lm, Lm); ax.set_ylim(-Lm, Lm); ax.set_aspect("equal"); ax.set_xlabel(XLAB); ax.set_ylabel(YLAB)
-    ax.set_title(f"Fuente: H = {F.H_SRC:.2f} m, V = {F.VOLUMEN:.2e} m3 (puntos: cauce al que drena cada rumbo)", loc="left", fontsize=10)
+    if F.tipo == "cauces":
+        ax.set_title("Fuente por cauces (etapa 2), sin volumen inicial: " + ", ".join(f"{nm} {V:.1e} m3" for nm, (_, _, V) in F.CAB.items())
+                     + f"\nmanchas de sigma = {F.SIG:.0f} m en las cabeceras; cuándo entra: fuente_temporal", loc="left", fontsize=10)
+    else:
+        ax.set_title(f"Fuente: H = {F.H_SRC:.2f} m, V = {F.VOLUMEN:.2e} m3 (puntos: cauce al que drena cada rumbo)"
+                     + (f"\n{100 * F.FP:.0f} % como pulso en t = 0 y {100 * (1 - F.FP):.0f} % como cola (fuente_temporal)" if F.cola else ""),
+                     loc="left", fontsize=10)
     ax.legend(fontsize=8, loc="lower left")
     plt.tight_layout(); _guardar(fig, ctx, "fuente.png"); plt.show()
+
+
+def base_transporte(ctx, tiempos=(300.0, 900.0, 1800.0, 4800.0)):
+    """Base de transporte (paso 18): por dónde y cuándo baja lo inyectado si la red no corrige nada.
+    Izquierda: h de la base en algunos instantes sobre el DEM, con las rutas. Derecha arriba: distancia (LFD) de cada submancha
+    en el tiempo (grosor según su masa). Derecha abajo: fondo del cauce a lo largo de cada ruta y dónde termina la masa."""
+    import tensorflow as tf
+    B = getattr(ctx, "base", None)
+    if B is None:
+        print("Sin base de transporte (BASE_TRANSPORTE = False)")
+        return
+    c, tp = ctx.cfg, ctx.topo
+    G = 50.0
+    xs = np.arange(tp.x_min + G / 2, tp.x_max, G, dtype=np.float32)
+    ys = np.arange(tp.y_min + G / 2, tp.y_max, G, dtype=np.float32)
+    GX, GY = np.meshgrid(xs, ys)
+    col = lambda a_: tf.constant(np.asarray(a_, np.float32).reshape(-1, 1))
+    fig = plt.figure(figsize=(16, 8.5))
+    ax0 = fig.add_axes([0.03, 0.08, 0.47, 0.84])
+    ax1 = fig.add_axes([0.56, 0.56, 0.42, 0.36])
+    ax2 = fig.add_axes([0.56, 0.08, 0.42, 0.36])
+    ax0.contour(tp.xg_zb, tp.yg_zb, tp.zb_grid, levels=np.arange(0, 3000, 100), colors="0.75", linewidths=0.3)
+    for k, t_ in enumerate(tiempos):
+        hb = B.campos(col(GX), col(GY), tf.fill((GX.size, 1), float(t_)))[0].numpy().reshape(GX.shape)
+        if (hb > 0.05).any():
+            ax0.contourf(GX, GY, np.ma.masked_less(hb, 0.05), levels=[0.05, 0.3, 1.0, 100.0], colors=[SERIES[k]] * 3,
+                         alpha=0.35 + 0.15 * np.arange(3) / 2)
+            ax0.contour(GX, GY, hb, levels=[0.05], colors=[SERIES[k]], linewidths=0.8)
+        ax0.plot([], [], "s", color=SERIES[k], label=f"t = {t_:.0f} s: V = {hb.sum() * G * G:.2e} m³")
+    for nm, R in B.rutas.items():
+        ax0.plot(R["X"], R["Y"], "-", color="k", lw=0.6, alpha=0.6)
+    _fuente(ax0, ctx)
+    ax0.plot(*_caja(tp), "k-", lw=0.8)
+    ax0.plot(0, 0, "k^", ms=8)
+    ax0.set_aspect("equal"); ax0.set_xlabel(XLAB); ax0.set_ylabel(YLAB); ax0.legend(fontsize=8, loc="lower left")
+    ax0.set_title("Base de transporte: h_b (bordes en 5 cm; tonos: 5-30 cm, 0.3-1 m, > 1 m)", loc="left", fontsize=10)
+    for j, (nm, R) in enumerate(B.rutas.items()):
+        ks = np.flatnonzero(B.cau == nm)
+        w_ = B.Wk[ks] / B.Wk[ks].max()
+        for i_, k in enumerate(ks):
+            if w_[i_] > 0.01:
+                ax1.plot(B.tq, (R["lfd0"] + B.DTAB_np[k]) / 1e3, "-", color=SERIES[j], lw=0.3 + 1.5 * w_[i_], alpha=0.6,
+                         label=f"{nm} ({'->'.join(R['cadena'])})" if i_ == int(np.argmax(w_)) else None)
+        ax1.axhline((R["lfd0"] + R["s_dominio"]) / 1e3, color=SERIES[j], ls=":", lw=1)
+        sdep = R["lfd0"] + B.DTAB_np[ks][:, -1]
+        Df = np.arange(0.0, R["s"][-1], 25.0)
+        sl_, sn_ = B.sigma_np(sdep - R["lfd0"]), B.sigma_n_np(sdep - R["lfd0"])     # a lo largo y a lo ancho (paso 23)
+        hax = (B.Wk[ks][None, :] / (2 * np.pi * sl_ * sn_)
+               * np.exp(-0.5 * (Df[:, None] + R["lfd0"] - sdep[None, :]) ** 2 / sl_ ** 2)).sum(1)
+        ax2.plot((R["lfd0"] + R["s"]) / 1e3, R["z"], "-", color=SERIES[j], lw=1.2, label=f"fondo del {nm}")
+        zt = np.interp(Df, R["s"], R["z"])
+        ax2.fill_between((R["lfd0"] + Df) / 1e3, zt, zt + 50.0 * hax, color=SERIES[j], alpha=0.5,
+                         label=f"depósito final x 50 (centro {R['centro'] / 1e3:.1f} km, frente {R['frente'] / 1e3:.1f} km)")
+    for mk in c.RUNOUT_MARKS:
+        if mk.get("activo", True):
+            ax1.axhline(mk["lfd"] / 1e3, color="0.4", ls="--", lw=0.8)
+            ax1.text(B.tq[-1], mk["lfd"] / 1e3, f" {mk['id']}", fontsize=7, va="bottom", ha="right", color="0.3")
+    ax1.set_xlabel("t [s]"); ax1.set_ylabel("LFD [km]"); ax1.legend(fontsize=8, loc="lower right"); _limpio(ax1)
+    ax1.set_title("Submanchas: distancia desde el cráter (grosor = masa; punteada: borde del dominio)", loc="left", fontsize=10)
+    ax2.set_xlabel("LFD [km]"); ax2.set_ylabel("z [m]"); ax2.legend(fontsize=8); _limpio(ax2)
+    ax2.set_title("Fondo del cauce (mínimo de la sección, sin pozos) y depósito de la base a Tmax", loc="left", fontsize=10)
+    _guardar(fig, ctx, "base_transporte.png"); plt.show()
 
 
 def secciones(ctx):
@@ -366,8 +473,11 @@ def condicion_inicial(ctx):
     lam = p / np.maximum(c.rho_m * c.g * h, 1e-9)
     tan = np.hypot(*tp.grad_np(X, Y))
     mu = np.asarray(ctx.fis.mu_eff(*(tf.constant(a.reshape(-1, 1)) for a in (C, p, h)))).reshape(X.shape)
-    print(f"lambda (h > 0.1 m): {lam[wet].min():.3f}-{lam[wet].max():.3f} | móvil (mu_eff < tan theta): "
-          f"{100 * (mu[wet] < tan[wet]).mean():.1f} % (mu_eff mediano {np.median(mu[wet]):.3f} vs tan {np.median(tan[wet]):.3f})")
+    if wet.any():
+        print(f"lambda (h > 0.1 m): {lam[wet].min():.3f}-{lam[wet].max():.3f} | móvil (mu_eff < tan theta): "
+              f"{100 * (mu[wet] < tan[wet]).mean():.1f} % (mu_eff mediano {np.median(mu[wet]):.3f} vs tan {np.median(tan[wet]):.3f})")
+    else:
+        print("Dominio seco en t = 0 (fuente por cauces, etapa 2): la masa entra con la fuente")
     fig, axes = plt.subplots(2, 4, figsize=(22, 10))
     for a, (Z, title) in zip(axes.ravel(), [(ht, "IC: h [m]"), (h, "PINN: h(t=0) [m]"), (np.abs(ht - h), "|h_IC - h_PINN| [m]"),
                                             (tp.zb_np(X, Y), "z_b [m]"), (Ct, "IC: C"), (C, "PINN: C(t=0)"),
@@ -393,14 +503,22 @@ def temporal(ctx, ev):
     fig, axes = plt.subplots(1, 5, figsize=(27, 4))
     axes[0].plot(t, ev["Rc"], "-", label="centroide R_c"); axes[0].plot(t, ev["frente"], "--", label=f"frente (h > {ev['H_BODY']:.2f} m)")
     axes[0].set_title("Distancia al cráter [m]")
-    axes[1].plot(t, ev["dRc"], "-", label="dR_c/dt"); axes[1].plot(t, ev["Ur"], "--", label="U_r"); axes[1].plot(t, ev["u_cuerpo"], ":", label="|u| máx cuerpo")
+    cola = bool(np.any(ev.get("Uf", 0.0)))
+    axes[1].plot(t, ev["dRc"], "-", label="dR_c/dt")
+    axes[1].plot(t, ev["Ur"] + ev.get("Uf", 0.0), "--", label="U_r + U_fuente" if cola else "U_r")
+    axes[1].plot(t, ev["u_cuerpo"], ":", label="|u| máx cuerpo")
     axes[1].set_title("Velocidades [m/s] (las dos primeras deben coincidir)")
     tc = ev["chk"]["t"]
     axes[2].plot(tc, ev["chk"]["lam"], "o-", label="lambda medio"); axes[2].axhline(c.lambda_0, ls="--", c="r", label=f"IC {c.lambda_0}")
     axes[2].axhline(1.0, ls=":", c="k", label="litostático"); axes[2].axhline(c.rho_f / c.rho_m, ls="-.", c="b", label="hidrostático")
     b2 = axes[2].twinx(); b2.plot(tc, ev["chk"]["movil"], "g^-"); b2.set_ylim(0, 105); b2.set_ylabel("% móvil", color="g")
     axes[2].set_title("lambda y movilidad")
-    axes[3].plot(t, ev["V"] / V0, "-", label="en el dominio"); axes[3].plot(t, ev["balance"], "--", label="dominio + salida")
+    axes[3].plot(t, ev["V"] / V0, "-", label="en el dominio")
+    if "G" in ev and np.any(ev["G"] < 1.0):
+        axes[3].plot(t, ev["G"], "-.", c="0.4", label="inyectado por la fuente")
+        axes[3].plot(t, ev["balance"], "--", label="(dominio + salida) / inyectado")
+    else:
+        axes[3].plot(t, ev["balance"], "--", label="dominio + salida")
     axes[3].axhline(1.0, ls=":", c="r"); axes[3].set_title("Conservación de masa (/V0)")
     for j, n in enumerate(names):
         axes[4].plot(t, sect[:, j], lw=1.5, label=n)
@@ -546,10 +664,14 @@ def donde_esta_la_masa(ctx, ev):
 
 
 def animacion(ctx, n_frames=60, mostrar=True):
-    """GIF de h, |u|, C y lambda con niveles fijos."""
+    """GIF de h, |u|, C y lambda con niveles fijos. Grilla de ~50 m: con la de 137 m (n = 161) las submanchas de 50 m de la base
+    de transporte (paso 18) caían entre dos puntos y el lahar casi no se veía. Con la base angosta (paso 23, sigma 20 m a lo
+    ancho) la grilla es de ~25 m."""
     import matplotlib.animation as animation
     c, tp = ctx.cfg, ctx.topo
-    X, Y = _grilla(ctx)
+    B = getattr(ctx, "base", None)
+    paso = 25.0 if (B is not None and getattr(B, "ANISO", False)) else 50.0
+    X, Y = _grilla(ctx, n=int(np.ceil(max(tp.Lx, tp.Ly) / paso)) + 1)
     zb = tp.zb_np(X, Y)
     H = min(8.0, max(4.0, 2.5 * ctx.fuente.H_SRC))
     lv = dict(h=np.linspace(0.0, H, 41), u=np.linspace(0.0, 20.0, 41), C=np.linspace(0.2, c.Cmax, 41), lam=np.linspace(0.0, 1.5, 41))
@@ -570,7 +692,7 @@ def animacion(ctx, n_frames=60, mostrar=True):
         axes[1, 1].set_title("lambda = p/(rho g h)")
         for a in axes.ravel():
             a.contour(X, Y, zb, levels=15, colors="k", linewidths=0.4, alpha=0.5)
-            tp.draw_rivers(a, labels=False, lw=1.4)
+            tp.draw_rivers(a, labels=False, fondo=True)
             a.set_xlim(tp.x_min, tp.x_max); a.set_ylim(tp.y_min, tp.y_max); a.set_aspect("equal")
     ani = animation.FuncAnimation(fig, update, frames=n_frames, interval=100)
     path = os.path.join(c.dir, "animacion.gif")
@@ -584,7 +706,8 @@ def animacion(ctx, n_frames=60, mostrar=True):
 
 
 def mapa_inundacion(ctx, ev):
-    """h y |u| máximos en [0, Tmax] (grilla de 100 m de evaluar) sobre el relieve, en UTM."""
+    """h y |u| máximos en [0, Tmax] (grilla de 100 m de evaluar) sobre el relieve, en UTM. La escala de h se corta en el
+    percentil 99 de lo inundado: los depósitos apilados de la base (hasta ~18 m en el paso 20) dejaban todo el resto en un solo color."""
     tp = ctx.topo
     hill = LightSource(azdeg=315, altdeg=45).hillshade(tp.dem, dx=tp.dem_res, dy=tp.dem_res)
     EG, NG = tp.local_to_utm(ev["X"], ev["Y"])
@@ -592,19 +715,151 @@ def mapa_inundacion(ctx, ev):
     fig, axes = plt.subplots(1, 2, figsize=(18, 8.5))
     for a, Z, lab, cmap in [(axes[0], ev["hmax"], "h máx [m]", "viridis"), (axes[1], ev["umax"], "|u| máx [m/s]", "magma")]:
         a.imshow(hill, cmap="gray", extent=tp.ext_dem)
-        pc = a.pcolormesh(EG, NG, np.ma.masked_where(ev["hmax"] < 0.1, Z), cmap=cmap, shading="auto", alpha=0.85)
+        inund = ev["hmax"] >= 0.1
+        vmax = float(np.percentile(Z[inund], 99)) if inund.any() else None
+        pc = a.pcolormesh(EG, NG, np.ma.masked_where(~inund, Z), cmap=cmap, shading="auto", alpha=0.9, vmax=vmax, zorder=3)
         a.plot(cE, cN, "r-", lw=1)
-        tp.draw_rivers(a, to_utm=True, labels=False, lw=1.6); _fuente(a, ctx, to_utm=True)
+        tp.draw_rivers(a, to_utm=True, labels=False, fondo=True); _fuente(a, ctx, to_utm=True)
         a.plot(tp.E_cr, tp.N_cr, "k^", ms=8)
         a.set_xlim(max(cE.min() - 1000, tp.ext_dem[0]), min(cE.max() + 1000, tp.ext_dem[1]))
         a.set_ylim(max(cN.min() - 1000, tp.ext_dem[2]), min(cN.max() + 1000, tp.ext_dem[3]))
         a.set_aspect("equal"); a.tick_params(axis="x", labelrotation=30)
-        a.set_title(f"{lab} en [0, {ctx.cfg.Tmax:.0f}] s (h > 0.1 m)"); plt.colorbar(pc, ax=a, label=lab)
+        a.set_title(f"{lab} en [0, {ctx.cfg.Tmax:.0f}] s (h > 0.1 m; escala hasta el percentil 99, máx {float(Z[inund].max()) if inund.any() else 0:.1f})")
+        plt.colorbar(pc, ax=a, label=lab, extend="max")
     plt.tight_layout(); _guardar(fig, ctx, "inundacion.png"); plt.show()
 
 
-def gif_3d(ctx, res=30.0, res_3d=100.0, margen=1500.0, n_frames=40, n_snaps=6, vert_exag=1.5, elev=35.0, desde=20.0, mostrar=True):
-    """Instantáneas sobre el DEM y GIF con mapa + vista 3D (desde el rumbo 'desde', 20 = NNE)."""
+def banderas_volumen(ctx, ev, dkm=0.5):
+    """Banderas de volumen por cauce (paso 22, solo diagnóstico). Izquierda: h al final por zona de cauce, con una bandera donde
+    termina cada una (h > 0.1 m). Centro: volumen de cada zona en el tiempo (punteado: lo inyectado en las que tienen cabecera).
+    Derecha: depósito final por tramo de dkm km de LFD, con las banderas y las marcas de alcance."""
+    from .evaluacion import banderas, H_LAHAR
+    if "zonas" not in ev:
+        print("Sin zonas de cauce (solo con la fuente por cauces)")
+        return
+    c, tp = ctx.cfg, ctx.topo
+    Z, X, Y = ev["zonas"], ev["X"], ev["Y"]
+    band, grupos = banderas(ctx, ev)
+    hf = ev["h_fin"]
+    zona = Z["zona"].reshape(hf.shape)
+    fig, ax = plt.subplots(1, 3, figsize=(20, 7.2), gridspec_kw=dict(width_ratios=[1.1, 1.0, 1.2]))
+    a = ax[0]
+    a.contour(tp.xg_zb, tp.yg_zb, tp.zb_grid, levels=np.arange(0, 3000, 100), colors="0.75", linewidths=0.3)
+    tp.draw_rivers(a, labels=False, fondo=True)
+    for j, nm in enumerate(Z["nombres"]):
+        col = SERIES[j % len(SERIES)]
+        sel = (zona == j) & (hf > H_LAHAR)
+        if sel.any():
+            a.scatter(X[sel], Y[sel], s=4 + 10 * np.clip(hf[sel] / 2.0, 0, 1), color=col, alpha=0.8, lw=0, label=nm)
+            k = np.flatnonzero(sel.ravel())[int(np.argmax(Z["lfd"][sel.ravel()]))]
+            xb, yb = X.ravel()[k], Y.ravel()[k]
+            a.plot([xb, xb], [yb, yb + 900], "-", color="k", lw=1.2)
+            a.plot(xb, yb + 900, ">", color=col, ms=11, mec="k")
+            a.text(xb + 250, yb + 900, f"{band[nm]['km_parada']:.1f} km", fontsize=8, va="center",
+                   bbox=dict(fc="w", ec=col, lw=0.8, boxstyle="round,pad=0.2"))
+    a.plot(*_caja(tp), "k-", lw=0.8); a.plot(0, 0, "k^", ms=8)
+    a.set_aspect("equal"); a.set_xlabel(XLAB); a.set_ylabel(YLAB); a.legend(fontsize=8, loc="lower left", markerscale=3)
+    a.set_title(f"h al final (t = {ev['t'][-1]:.0f} s, h > {H_LAHAR:.1f} m) por zona de cauce y dónde termina", loc="left", fontsize=10)
+    a = ax[1]
+    for j, nm in enumerate(Z["nombres"]):
+        col = SERIES[j % len(SERIES)]
+        a.plot(ev["t"], ev["V_zona"][:, j], "-", color=col, lw=1.8, label=f"{nm}: {band[nm]['V_final']:.2e} m³ al final")
+        if nm in Z["iny"]:
+            a.plot(ev["t"], Z["iny"][nm] * ctx.fuente.G_np(ev["t"]), ":", color=col, lw=1.2)
+        tf_ = band[nm]["t_fin_movimiento"]
+        if np.isfinite(tf_):
+            a.axvline(tf_, color=col, lw=0.8, ls="--", alpha=0.6)
+    a.set_xlabel("t [s]"); a.set_ylabel("volumen en la zona [m³]"); a.legend(fontsize=8, loc="center right"); _limpio(a)
+    a.set_title("Volumen por zona (punteado: inyectado en su cabecera; vertical: deja de moverse)", loc="left", fontsize=10)
+    txt = "\n".join(f"{g}: {b['V_final']:.2e} de {b['V_inyectado']:.2e} m³ ({100 * b['V_final'] / b['V_inyectado']:.0f} %)"
+                    for g, b in grupos.items())
+    a.text(0.98, 0.03, txt, transform=a.transAxes, va="bottom", ha="right", fontsize=8, bbox=dict(fc="w", ec="0.6", lw=0.6))
+    a = ax[2]
+    bins = np.arange(0.0, np.nanmax(Z["lfd"]) / 1e3 + dkm, dkm)
+    cell = float(ev["cell"])
+    for j, nm in enumerate(Z["nombres"]):
+        col = SERIES[j % len(SERIES)]
+        sel = zona.ravel() == j
+        if not sel.any():
+            continue
+        Vb, _ = np.histogram(Z["lfd"][sel] / 1e3, bins=bins, weights=hf.ravel()[sel] * cell)
+        a.step(bins[:-1], Vb, where="post", color=col, lw=1.6, label=nm)
+        if np.isfinite(band[nm]["km_parada"]):
+            a.axvline(band[nm]["km_parada"], color=col, lw=1.0, ls="--")
+    for mk in c.RUNOUT_MARKS:
+        if mk.get("activo", True):
+            a.axvline(mk["lfd"] / 1e3, color="0.3", lw=0.8, ls=":")
+            a.text(mk["lfd"] / 1e3, a.get_ylim()[1] if a.get_ylim()[1] > 0 else 1.0, f" {mk['id']}", fontsize=7, rotation=90, va="top")
+    a.set_xlabel("LFD [km]"); a.set_ylabel(f"depósito final por tramo de {dkm:g} km [m³]"); a.legend(fontsize=8); _limpio(a)
+    a.set_title("Depósito final a lo largo de cada cauce (punteadas: marcas de alcance; trazos: banderas)", loc="left", fontsize=10)
+    plt.tight_layout(); _guardar(fig, ctx, "banderas_volumen.png"); plt.show()
+
+
+def espesor_vera(ctx, sec=None, solo_base=False):
+    """Paso 23: secciones transversales cada 500 m de cada ruta de la base (evaluacion.secciones_espesor) contra Vera (2018).
+    Paneles: espesor máximo, área máxima, caudal máximo, ancho mojado (h > 0.1 m) y depósito final, contra la distancia al cráter.
+    Línea llena: la red; trazos: la base sola. Gris: el intervalo medido por Vera; puntos: secciones con distancia conocida.
+    solo_base=True: solo la base (antes de entrenar)."""
+    from .evaluacion import VERA_2018, secciones_espesor
+    sec = secciones_espesor(ctx, solo_base=solo_base) if sec is None else sec
+    V = VERA_2018
+    fig, ax = plt.subplots(2, 3, figsize=(18, 10))
+    ax = ax.ravel()
+    pan = [("h_max", "espesor máximo [m]", V["marcas"], "marcas de altura máx."),
+           ("A_max", "área máxima de la sección [m²]", (min(r[3] for r in V["secciones"]), max(r[3] for r in V["secciones"])), "áreas"),
+           ("Q_max", "caudal máximo [m³/s]", (min(r[4] for r in V["secciones"]), max(r[4] for r in V["secciones"])), "caudales"),
+           ("ancho", "ancho mojado (h > 0.1 m) en el área máx. [m]", V["ancho"], "ancho de los canales"),
+           ("h_fin", "espesor máximo al final [m]", (min(d[3] for d in V["depositos"]), max(d[4] for d in V["depositos"])), "depósitos"),
+           ("U_Qmax", "velocidad en el caudal máx. (Q/A) [m/s]", V["velocidad"], "velocidades")]
+    nombres = list(sec)
+    for a, (k, lab, rango, txt) in zip(ax, pan):
+        f_ = lambda v: f"{v:.0f}" if v >= 10 else f"{v:g}"
+        a.axhspan(*rango, color="0.85", zorder=0, label=f"Vera 2018: {txt} {f_(rango[0])}-{f_(rango[1])}")
+        for j, nm in enumerate(nombres):
+            S, col = sec[nm], SERIES[j % len(SERIES)]
+            et = f"{nm} ({'->'.join(S['cadena'])})"
+            if "red" in S:
+                a.plot(S["r"] / 1e3, S["red"][k], "-", color=col, lw=1.8, label=f"{et}: red")
+            a.plot(S["r"] / 1e3, S["base"][k], "--", color=col, lw=1.0, alpha=0.8, label=f"{et}: base" if "red" not in S else None)
+        a.set_xlabel("distancia al cráter [km]"); a.set_ylabel(lab); _limpio(a)
+    col_de = {nm: SERIES[j % len(SERIES)] for j, nm in enumerate(nombres)}
+    for (cau, pto, r, A, Q, W, mk) in V["secciones"]:
+        if r is None:
+            continue
+        cc = col_de.get(cau, "k")
+        ax[1].plot(r, A, "o", color=cc, mec="k", ms=7); ax[1].annotate(pto, (r, A), fontsize=8, xytext=(4, 4), textcoords="offset points")
+        ax[2].plot(r, Q, "o", color=cc, mec="k", ms=7); ax[2].annotate(pto, (r, Q), fontsize=8, xytext=(4, 4), textcoords="offset points")
+        if W is not None:
+            ax[3].plot(r, W, "o", color=cc, mec="k", ms=7); ax[3].annotate(pto, (r, W), fontsize=8, xytext=(4, 4), textcoords="offset points")
+            ax[0].plot(r, A / W, "s", color=cc, mec="k", ms=7)
+            ax[0].annotate(f"{pto}: área/ancho", (r, A / W), fontsize=8, xytext=(4, -10), textcoords="offset points")
+        if mk is not None:
+            ax[0].vlines(r, *mk, color=cc, lw=3, alpha=0.7)
+    for (cau, pto, r, h0, h1) in V["depositos"]:
+        if r is not None:
+            ax[4].vlines(r, h0, h1 + 0.02, color=col_de.get(cau, "k"), lw=4, alpha=0.8)
+            ax[4].annotate(pto, (r, h1), fontsize=8, xytext=(4, 2), textcoords="offset points")
+    ax[0].legend(fontsize=7, loc="upper right")
+    for a in ax[1:]:
+        h_, l_ = a.get_legend_handles_labels()
+        a.legend(h_[:1], l_[:1], fontsize=7, loc="upper right")
+    fig.suptitle(f"{ctx.cfg.RUN_NAME}: secciones cada 500 m contra Vera Rivadeneira (2018) — llena: red, trazos: base sola", fontsize=11)
+    plt.tight_layout(); _guardar(fig, ctx, "espesor_vera.png"); plt.show()
+    for nm, S in sec.items():
+        k_ = "red" if "red" in S else "base"
+        cerca = (S["r"] > 3000.0) & (S["r"] < 6000.0)
+        if cerca.any():
+            print(f"{nm:>11} ({k_}, 3-6 km del cráter): h máx {S[k_]['h_max'][cerca].max():.1f} m, área {np.median(S[k_]['A_max'][cerca]):.0f} m², "
+                  f"Q {np.median(S[k_]['Q_max'][cerca]):.0f} m³/s, ancho {np.median(S[k_]['ancho'][cerca]):.0f} m, "
+                  f"U {np.median(S[k_]['U_Qmax'][cerca]):.1f} m/s (medianas; h máx: el mayor)")
+    return sec
+
+
+def gif_3d(ctx, res=30.0, res_3d=100.0, margen=1500.0, n_frames=40, n_snaps=6, vert_exag=1.5, elev=35.0, desde=20.0, mostrar=True,
+           t_snaps=None):
+    """Instantáneas sobre el DEM y GIF con mapa + vista 3D (desde el rumbo 'desde', 20 = NNE).
+    t_snaps: instantes de las instantáneas. Por defecto, con la fuente por cauces, 300, 600, 1200, 2400, 4800 s y Tmax (cuando el
+    lahar está bajando); con el anillo, n_snaps instantes parejos en [0, Tmax]."""
     import matplotlib.animation as animation
     c, tp = ctx.cfg, ctx.topo
     H = min(8.0, max(4.0, 2.5 * ctx.fuente.H_SRC))
@@ -620,9 +875,13 @@ def gif_3d(ctx, res=30.0, res_3d=100.0, margen=1500.0, n_frames=40, n_snaps=6, v
         xl, yl = tp.utm_to_local(EE, NN)
         return EE, NN, zz, xl, yl, tp.dentro(xl, yl)
 
-    def h_on(g, tv):
+    def h_on(g, tv, sub=0.0):
+        """h en la grilla g. sub > 0: máximo de 3 x 3 submuestras separadas sub metros (la vista 3D usa celdas de 100 m y una
+        submancha de 50 m podía caer entre dos nodos)."""
         h = np.zeros(g[3].shape, np.float32)
-        h[g[5]] = ctx.red.evaluar_np(g[3][g[5]], g[4][g[5]], tv)[0]
+        offs = [(dx, dy) for dx in (-sub, 0.0, sub) for dy in (-sub, 0.0, sub)] if sub > 0 else [(0.0, 0.0)]
+        for dx, dy in offs:
+            h[g[5]] = np.maximum(h[g[5]], ctx.red.evaluar_np(g[3][g[5]] + dx, g[4][g[5]] + dy, tv)[0])
         return h
 
     def rgb(zz, r):
@@ -641,10 +900,13 @@ def gif_3d(ctx, res=30.0, res_3d=100.0, margen=1500.0, n_frames=40, n_snaps=6, v
     def draw(ax, h, tv):
         ax.imshow(blend(b2, h), extent=ext, interpolation="bilinear")
         ax.contour(g2[0], g2[1], g2[2], levels=np.arange(0, 3000, 100), colors="k", linewidths=0.25, alpha=0.4)
-        ax.plot(cE, cN, "w--", lw=1); tp.draw_rivers(ax, to_utm=True, labels=False, lw=1.2); ax.plot(tp.E_cr, tp.N_cr, "k^", ms=8)
+        ax.plot(cE, cN, "w--", lw=1); tp.draw_rivers(ax, to_utm=True, labels=False, fondo=True); ax.plot(tp.E_cr, tp.N_cr, "k^", ms=8)
         ax.set_xlim(ext[:2]); ax.set_ylim(ext[2:]); ax.set_title(f"t = {tv:.0f} s", fontsize=11); ax.set_xticks([]); ax.set_yticks([])
-    fig, axes = plt.subplots(1, n_snaps, figsize=(3.2 * n_snaps, 5.2))
-    for a, tv in zip(axes, np.linspace(0.0, c.Tmax, n_snaps)):
+    if t_snaps is None:
+        t_snaps = [300.0, 600.0, 1200.0, 2400.0, 4800.0, c.Tmax] if ctx.fuente.tipo == "cauces" else np.linspace(0.0, c.Tmax, n_snaps)
+    n_snaps = len(t_snaps)
+    fig, axes = plt.subplots(1, n_snaps, figsize=(4.2 * n_snaps, 6.0))
+    for a, tv in zip(axes, t_snaps):
         draw(a, h_on(g2, tv), tv)
     fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), ax=axes, shrink=0.8, label="h [m]", pad=0.01)
     _guardar(fig, ctx, "instantaneas_dem.png"); plt.show()
@@ -659,7 +921,7 @@ def gif_3d(ctx, res=30.0, res_3d=100.0, margen=1500.0, n_frames=40, n_snaps=6, v
 
     def update(k):
         ax_m.clear(); draw(ax_m, h_on(g2, tv_[k]), tv_[k])
-        surf.set_facecolor(blend(b3, h_on(g3, tv_[k]))[:-1, :-1].reshape(-1, 4))
+        surf.set_facecolor(blend(b3, h_on(g3, tv_[k], sub=res_3d / 3.0))[:-1, :-1].reshape(-1, 4))
         title.set_text(f"Vista 3D (x{vert_exag:g}) — t = {tv_[k]:.0f} s")
         return []
     fig.suptitle(f"{c.RUN_NAME} — lahar sobre el DEM ALOS PALSAR"); plt.tight_layout()

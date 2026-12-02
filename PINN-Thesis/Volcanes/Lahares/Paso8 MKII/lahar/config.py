@@ -24,8 +24,13 @@ BASE = dict(
     CRATER_LON=None, CRATER_LAT=None,   # None: el cráter es el máximo del DEM suavizado
     DOM_X_MIN=-12_000.0, DOM_X_MAX=10_000.0,
     DOM_Y_MIN=-7_000.0, DOM_Y_MAX=15_000.0,
-    ZB_SMOOTH_M=50.0,                   # [m] sigma del suavizado gaussiano del DEM
-    ZB_GRID_M=25.0,                     # [m] grilla de z_b que interpola la PINN
+    ZB_SMOOTH_M=50.0,                   # [m] sigma del suavizado gaussiano del DEM que ve la PINN (z_b y su gradiente)
+    ZB_GRID_M=25.0,                     # [m] grilla de z_b que interpola la PINN (~ZB_SMOOTH_M/2: error del gradiente ~3-8 %)
+    GEOM_SMOOTH_M=None,                 # [m] sigma del DEM de la GEOMETRÍA: cráter, ejes de los cauces, rutas de máxima pendiente,
+                                        #   S_ref, secciones y el indicador de valle. None = ZB_SMOOTH_M (pasos <= 22). Paso 23: 50 m
+                                        #   con ZB_SMOOTH_M = 20 m, para que la PINN vea las paredes de los cauces (en el DEM crudo
+                                        #   miden 25-90 m de ancho; con 50 m quedaban 1.5-3 veces más anchos) sin mover nada más
+    VALLE_GRID_M=None,                  # [m] grilla del indicador de valle (se guarda a la mitad). None = ZB_GRID_M
     N_RUTAS=72,                         # rutas de máxima pendiente desde el anillo (S_ref y figuras)
     Tmax=9000.0,                        # [s]
 
@@ -35,6 +40,67 @@ BASE = dict(
     SRC_KEEP="espesor",                 # "espesor": H del anillo completo | "volumen": SRC_VOLUME_RING en los sectores
     SRC_SECTOR_EDGE_DEG=5.0,
     C_SRC_BG=0.35, C_SRC_PEAK=0.25,
+    # duración de la fuente (paso 15): el volumen de la fuente entra como pulso en t = 0 + cola en el tiempo, con la MISMA
+    # forma (anillo de sectores). Cola: tasa constante hasta FUENTE_MESETA_S y después exp(-(t - MESETA)/FUENTE_TAU_S);
+    # entra entera en [0, Tmax]. Calibrado con volúmenes finitos (mismas EDP): 0.5 / 3600 / 3000 da Q pico del Pedregoso
+    # 3.7e3 m3/s (literatura 2941-7780) y el 90 % del volumen por las compuertas entre 4700 y 7500 s
+    FUENTE_PULSO=1.0,                   # fracción del volumen en t = 0. 1.0 = todo instantáneo (pasos <= 14)
+    FUENTE_MESETA_S=3600.0,             # [s] la cola entra a tasa constante hasta aquí
+    FUENTE_TAU_S=3000.0,                # [s] y después decae con este tiempo característico
+    # etapa 2 (paso 15): generación progresiva por los cauces, sin volumen inicial. Evidencia: Vera Rivadeneira (2018),
+    # memoria de título UdeC: los lahares se formaron con el agua de fusión de las avalanchas mixtas (43 800 m3), una
+    # descarga por avalancha; horas de las avalanchas en su Tabla 5.1 (webcam OVDAS); volúmenes por valle en sec. 5.4.2
+    FUENTE_FORMA="anillo",              # "anillo": h0 en el anillo de sectores (+ cola si FUENTE_PULSO < 1), pasos <= 14
+                                        # "cauces": h(t = 0) = 0; cada cauce de FUENTE_CAUCES recibe su volumen en su cabecera
+                                        #   (primer punto del eje 2015 en el dominio) como mancha gaussiana, en pulsos
+    FUENTE_CAUCES={"Correntoso": 0.9e5, "Pedregoso": 1.9e5},   # [m3] Vera (2018): Correntoso 0.9e5, Pedregoso-Turbio bajo
+                                        #   1.9e5 (60 % sólidos). Turbio alto y Zanjón Seco: sin dato / fuera de los cauces
+    FUENTE_CAUCE_SIGMA_M=150.0,         # [m] radio (sigma) de la mancha: ancho de los depósitos de avalancha, 140-560 m
+    FUENTE_CABECERA_S={},               # [m] por cauce: la cabecera (y la ruta de la base) parte esta distancia aguas abajo del
+                                        #   primer punto de su eje en el dominio. Paso 21: {"Turbio": 2200.0}: los primeros ~2-3 km
+                                        #   del eje 2015 del Turbio son un tramo recto que cruza una loma (sube ~110 m, sin valle)
+    FUENTE_PULSOS_T=[0.0, 30.0, 350.0, 910.0, 910.0, 2470.0, 3030.0, 3030.0],   # [s] desde 03:08:36 HL: avalanchas
+                                        #   mixtas 5-12 de la Tabla 5.1 de Vera (2018)
+    FUENTE_PULSOS_W=[0.4, 0.4, 0.2 / 6, 0.2 / 6, 0.2 / 6, 0.2 / 6, 0.2 / 6, 0.2 / 6],   # fracción del volumen por pulso.
+                                        #   SUPUESTO (sin dato por avalancha): 80 % en las 2 grandes de 03:08-03:09; con
+                                        #   volúmenes finitos da Q pico Pedregoso ~950 m3/s (Vera 2018: 717-3006); iguales: ~200
+    FUENTE_RETARDO_S=100.0,             # [s] viaje de la avalancha (52-59 km/h, ~1.5 km) hasta la cabecera
+    FUENTE_PULSO_SIG_S=40.0,            # [s] duración (sigma) de cada descarga
+    # base de transporte (paso 18, lahar/transporte.py): la base del ansatz deja de ser la fuente acumulándose en la cabecera y
+    # pasa a ser lo inyectado BAJANDO por los cauces (submanchas gaussianas con la velocidad de Voellmy de su propio espesor).
+    # Es el cero exacto de las restricciones integrales (antes lo era la masa quieta) y la red la corrige. Solo con "cauces"
+    BASE_TRANSPORTE=False,
+    TR_RUTAS={"Correntoso": ["Correntoso"], "Pedregoso": ["Pedregoso", "Turbio"]},   # ejes por los que baja cada cabecera
+    TR_SIG_CAUCE=50.0,                  # [m] sigma de cada submancha dentro del cauce. SUPUESTO: fija su espesor, y con eso su
+                                        #   velocidad y alcance (manchas de 150 m: alcance ~5-7 km; alargadas 200-400 m a lo
+                                        #   largo del cauce: el Correntoso se detiene en ~6.6 km en vez de ~13.7 km)
+    TR_SIG_ANCHO=None,                  # [m] sigma de cada submancha A LO ANCHO del cauce (paso 23); a lo largo sigue TR_SIG_CAUCE.
+                                        #   None = TR_SIG_CAUCE (gaussianas redondas, pasos 18-22). Paso 22 medido (Vera 2018): área de
+                                        #   la sección y caudal del orden de los de terreno, pero 210-330 m de ancho mojado contra 19-67 m
+                                        #   -> 1.0-1.9 m de espesor contra marcas de 2-7.4 m. Con 20 m el ancho efectivo (área/h máx =
+                                        #   2.5 sigma) es 50 m. Necesita TR_TALWEG (si no, la mancha angosta queda en la ladera)
+    TR_TALWEG=False,                    # True (paso 23): la ruta de la base se corre al fondo del cauce del DEM de la PINN: camino de
+                                        #   menor cota a +-TR_TALWEG_M del eje con giro lateral penalizado (programación dinámica)
+    TR_TALWEG_M=100.0,                  # [m] cuánto se puede correr la ruta a cada lado del eje 2015
+    TR_TALWEG_PEN=0.02,                 # [m de cota / m^2] costo de correrse lateralmente entre nodos de la ruta (25 m): 10 m = 2 m de cota
+    TR_L_CONV=500.0,                    # [m] recorrido en que pasa de sigma de la fuente (150 m) a TR_SIG_CAUCE (y TR_SIG_ANCHO)
+    TR_K_SUB=16,                        # submanchas por hora de pulso (cubren +-TR_Z_MAX sigma del pulso gaussiano). Paso 22: 32
+    TR_PRESION=False,                   # True (paso 22): el punto material de cada submancha incluye la presión a lo largo de la ruta,
+                                        #   -g dh/ds (el término g grad h de la EDP de momento). Sin él cada pedazo va a la velocidad de
+                                        #   su propio espesor: los grupos gruesos se adelantan, las colas se detienen y el lahar queda en
+                                        #   pedazos con depósitos apilados (hasta ~11 m). Con él (y TR_K_SUB = 32) el cuerpo se estira
+    TR_Z_MAX=2.75,
+    TR_SECCION_M=100.0,                 # [m] fondo del cauce = mínimo de z en +-TR_SECCION_M de la sección (sin pozos)
+    TR_SUAVE_M=500.0,                   # [m] suavizado del perfil del fondo antes de la pendiente
+    TR_PROLONGA_M=3000.0,               # [m] la ruta sigue recta fuera del dominio (lo que llega al borde sale)
+    TR_R_MASK_SIG=6.0,                  # la base se calcula solo a menos de TR_R_MASK_SIG sigma de alguna ruta (memoria)
+    TR_C_MAT=0.60,                      # concentración del material inyectado (= C_SRC_BG + C_SRC_PEAK, la del centro de la
+                                        #   fuente): uniforme, así C_t + u.grad C = 0 se cumple también con la base moviéndose
+    TR_CIERRE_FIJO=False,               # True (paso 19, necesita BASE_TRANSPORTE): la red no puede bajar la fricción con C ni con p.
+                                        #   C = TR_C_MAT fija (sin erosión ni depósito un material uniforme conserva su C) y
+                                        #   lambda = p/(rho_m g h) en [rho_f/rho_m, lambda_eq,max(TR_C_MAT)] (máximo de p_eq del
+                                        #   cierre, ~0.70). En el paso 18 la red bajó C de 0.6 a 0.03 y subió lambda a 1 en el flujo
+                                        #   (mu_eff 0.074 -> 0.015): era gratis en las EDP de C y p y no tocaba las integrales
     SRC_BASIN_RADII=[800.0, 1200.0, 1600.0],
     SRC_BASIN_NAZ=360,
     SRC_BASIN_TRACE_M=25_000.0,
@@ -60,6 +126,15 @@ BASE = dict(
     tau_p=120.0, chi_p=0.35, lambda_0=0.60,
     xi_voellmy=500.0, h_dry=0.05, H_WET=0.01,
     u_star=1.0, C_star=0.05, eps_u=1e-3,
+    MU_ESTATICA=None,                   # paso 25: coeficiente de Coulomb en REPOSO (None = apagado, como hasta el paso 24). Con un número la
+                                        #   fricción de Coulomb es la de un contacto con reposo: un depósito quieto aguanta cualquier
+                                        #   empuje de hasta MU_ESTATICA g cos(theta) w (fisica.residuos_de). Antes la fricción valía 0 con
+                                        #   u = 0: el único equilibrio de un depósito era reptar a ~0.03 m/s (sqrt(eps_u)).
+                                        #   0.62 (1 - rho_f/rho_m) = 0.2756: 0.62 = fricción residual de depósitos volcánicos, entre ellos el
+                                        #   lahar de Mount St. Helens (Samuelson et al. 2008; 0.75-8 MPa, acá ~20-60 kPa), y presión
+                                        #   de poros hidrostática (supuesto). Solo cambia el reposo: ni mu_eff ni la base cambian
+    FRIC_GAMMA=10.0,                    # [1/s] con MU_ESTATICA: peso de la velocidad en la proyección; numérico, no cambia la ley
+    FRIC_UC=0.1,                        # [m/s] con MU_ESTATICA: el umbral pasa de MU_ESTATICA (|u| << FRIC_UC) a mu_eff (|u| >> FRIC_UC)
     Cmax=0.65,
     t_ramp=20.0,                        # [s] omega = 1 - exp(-t/t_ramp) en el ansatz
     h_scale=10.0, u_scale=10.0,         # escalas de salida de la red (p_scale = rho_m g h_scale)
@@ -126,7 +201,15 @@ BASE = dict(
     CVA_N=256,                          # volúmenes NUEVOS por paso
     CVA_L=[250.0, 1100.0],              # [m] lado: log-uniforme entre ambos. Desde 2.2 km mandan los bloques (cv_bloques)
     CVA_TAU=[60.0, 1200.0],             # [s] largo de la ventana [t1, t2]: log-uniforme (el máximo, a lo más T_cur)
-    CVA_NS=6, CVA_NF=6, CVA_NT=8,       # subceldas por lado (volumen), tramos por cara y instantes del contorno
+    CVA_NS=6, CVA_NF=6, CVA_NT=8,       # subceldas por lado (volumen), tramos por cara y instantes del contorno.
+                                        #   Bastan para el anillo (lento, de km). Con la fuente por cauces (manchas de 150 m,
+                                        #   pulsos de 40 s, ~10 m/s) un pulso cruza la cara entre dos de los 8 instantes: a lo
+                                        #   inyectado bajando (solución exacta) le cobraba 1.3 (0 a la fuente quieta) y el paso 16
+                                        #   no se movió. Paso 17: CVA_N=64, CVA_NT=64, CVA_NS=24 -> 0.018 (pruebas: "fuente por
+                                        #   cauces: control aleatorio, transporte"); 172 032 puntos por paso, ~9.7 GiB, 0.21 s/época
+                                        #   Paso 20 usó CVA_NF=12, CVA_NT=32 (los mismos puntos) por una medición con 4 sorteos que
+                                        #   daba 0.055; con 24 sorteos el ruido del transporte honesto es MAYOR (0.22 vs 0.14 con
+                                        #   6 x 64): tiene cola larga (el 1 % de los cuadrados aporta el 80 %). Paso 21 vuelve a 6 x 64
     CVA_MOJADO=0.5,                     # fracción centrada en el estrato mojado (x, y, t donde hay lahar)
     CVA_ESCALA=1.0e4,                   # L = ESCALA media_k E_k^2. Medido (CVA por defecto): transporte honesto 8e-4, redes de los
                                         #   pasos 9 y 11 ~0.3, teletransporte analítico ~10. Con lambda = 1000 pesa como cv_bloques
@@ -154,6 +237,10 @@ BASE = dict(
     RUNOUT_V_MIN=3.0e4, RUNOUT_V_TOL=5.0e3, RUNOUT_W=250.0,
     RUNOUT_H_MIN=0.5, RUNOUT_H_TOL=0.05,
     RUNOUT_TRAZA_L0=3000.0, RUNOUT_TRAZA_DS=250.0, RUNOUT_TRAZA_HW=125.0,
+    RUNOUT_TRAZA_N=3,                   # puntos a lo ancho de cada estación de la traza (en +-RUNOUT_TRAZA_HW; con CAUCES_ALEATORIOS,
+                                        #   corridos juntos al azar media separación). Paso 23: 11 (cada 25 m): con 3 (cada 125 m) un
+                                        #   flujo de ~50 m de ancho efectivo quedaba entre dos en ~40 % de los pasos y la pérdida de
+                                        #   alcance empujaba a ensancharlo; también los perfiles y huecos_km de la evaluación
     RUNOUT_NOPASO_L=1000.0, RUNOUT_T_ON=3600.0, RUNOUT_NT=48, RUNOUT_EDGE_M=150.0,
     RUNOUT_MARKS=[
         dict(id="Ped_14k5", ruta=["Pedregoso"], lfd=14500.0, tipo="llego", ancla=("Pedregoso", 15500.0),

@@ -1,7 +1,7 @@
 """Puntos de colocación de las EDP: lote NUEVO en cada paso, por estratos.
 
-  fuente   : h0 > SAMPLE_SRC_H máx(h0)
-  bordes   : |grad h0| > SAMPLE_EDGE_G máx         (gradientes iniciales de h, C y p)
+  fuente   : h_total > SAMPLE_SRC_H máx(h_total)     (h_total = todo lo que entrega la fuente; = h0 hasta el paso 14)
+  bordes   : |grad h_total| > SAMPLE_EDGE_G máx     (gradientes de h, C y p en el borde de la fuente)
   cauces   : corredor ±RIVER_HALF_WIDTH de los cauces 2015 y de las rutas de máxima pendiente, fuera de la fuente
   mojado   : pool de puntos (x, y, t) donde la red ACTUAL predice h > WET_H, con probabilidad ∝ min(h, WET_H_CAP);
              se rehace cada WET_EVERY épocas y cada punto lleva un jitter (sigue a la solución)
@@ -21,8 +21,8 @@ class Muestreo:
         self.topo, self.red, self.T_cur = topo, red, T_cur
         G = c.SAMPLE_GRID_M
         SX, SY = np.meshgrid(np.arange(topo.x_min + 0.5 * G, topo.x_max, G), np.arange(topo.y_min + 0.5 * G, topo.y_max, G))
-        h0 = np.asarray(fuente.h0(tf.constant(SX.reshape(-1, 1), tf.float32),
-                                  tf.constant(SY.reshape(-1, 1), tf.float32))).reshape(SX.shape)
+        h0 = np.asarray(fuente.h_total(tf.constant(SX.reshape(-1, 1), tf.float32),
+                                       tf.constant(SY.reshape(-1, 1), tf.float32))).reshape(SX.shape)
         gh = np.hypot(*np.gradient(h0, G))
         lines = [R["xy"] for R in topo.RIVERS.values()] + [q for q in topo.paths_xy if len(q)]
         riv = (cKDTree(np.concatenate(lines)).query(np.c_[SX.ravel(), SY.ravel()])[0] < c.RIVER_HALF_WIDTH).reshape(SX.shape)

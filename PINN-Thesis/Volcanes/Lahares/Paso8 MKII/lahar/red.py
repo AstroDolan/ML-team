@@ -14,7 +14,18 @@ Entrada (N_IN = 4 + 2*(3*FF_M_XY) + 2*(2*FF_M_T) = 452; 453 con VALLE_ENTRADA):
 Ansatz (última capa en cero: en la época 0 la red ES la condición inicial; en t = 0 lo es siempre):
   omega = 1 - exp(-t/t_ramp)
   h = softplus(softplus^-1(h0) + omega h_raw h_scale)                      h >= 0
+      con la fuente por cauces (etapa 2, paso 16) la base es h_fuente(x, y, t) = h_total G(t), lo inyectado hasta t, en vez
+      de h0 = 0: en t = 0 vale 0 y en la época 0 la red es la fuente acumulándose en el lugar (cumple la masa con su término
+      fuente). Con h0 = 0 de base, softplus(-16) tiene gradiente ~1e-7 y la red no puede encender la fuente: en 300 épocas
+      no generaba nada de volumen (la solución trivial). El anillo (pasos <= 15) sigue con h0
   u = omega u_raw u_scale,  v = omega v_raw u_scale
+  Base de transporte (paso 18, BASE_TRANSPORTE): h0 = h_b (lo inyectado BAJANDO por los cauces, lahar/transporte.py) y
+      u = q_b/h_b + omega u_raw u_scale: con la última capa en cero la red ES la base, que cumple la masa exacta y da cero en
+      todas las restricciones integrales. C0 = TR_C_MAT uniforme
+  Cierre fijo (paso 19, TR_CIERRE_FIJO): C = TR_C_MAT sin corrección (la salida C_raw no se usa) y
+      p = rho_m g h [lam_lo + (lam_hi - lam_lo) sigmoid(logit s1 + omega p_raw)],  lam_lo = rho_f/rho_m,
+      lam_hi = lam_lo + chi_p (1 - lam_lo) C/(C + C_star) = máximo de p_eq/(rho_m g h) del cierre (~0.70), s1 tal que lambda = lambda_0
+      en t = 0. En el paso 18 la red bajó C a 0.03 y subió lambda a 1 para quitarle fricción al flujo
   p = g h [rho_f + (rho_m - rho_f) sigmoid(logit s0 + omega p_raw)]         rho_f/rho_m < lambda < 1
   C = Cmax sigmoid(logit(C0/Cmax) + omega C_raw)
 """
@@ -47,6 +58,18 @@ class Red:
         self._log_den = float(np.log1p(c.Tmax / c.T_LOG0))
         s0 = (c.lambda_0 * c.rho_m - c.rho_f) / (c.rho_m - c.rho_f)
         self.P_LOGIT_S0 = float(np.log(s0 / (1.0 - s0)))
+        # paso 19 (TR_CIERRE_FIJO): C fija y lambda = p/(rho_m g h) en [rho_f/rho_m, lambda_eq,max]
+        self.CIERRE_FIJO = bool(c.TR_CIERRE_FIJO)
+        self.LAM_LO, self.LAM_HI = c.rho_f / c.rho_m, 1.0
+        if self.CIERRE_FIJO:
+            if fuente.base is None:
+                raise ValueError("TR_CIERRE_FIJO = True necesita BASE_TRANSPORTE = True (C fija = la del material de la base)")
+            Cm = float(fuente.base.C_MAT)
+            self.LAM_HI = self.LAM_LO + c.chi_p * (1.0 - self.LAM_LO) * Cm / (Cm + c.C_star)    # p_eq con |u| -> infinito
+            if not self.LAM_LO < c.lambda_0 < self.LAM_HI:
+                raise ValueError(f"lambda_0 = {c.lambda_0} tiene que estar en ({self.LAM_LO:.3f}, {self.LAM_HI:.3f}) con TR_CIERRE_FIJO")
+            s1 = (c.lambda_0 - self.LAM_LO) / (self.LAM_HI - self.LAM_LO)
+            self.P_LOGIT_S0 = float(np.log(s1 / (1.0 - s1)))
 
         inp = tf.keras.Input(shape=(self.N_IN,))
         z = inp
@@ -102,11 +125,20 @@ class Red:
         c, F = self.cfg, self.fuente
         raw = self.model(self.entrada(x, y, t))
         omega = 1.0 - tf.exp(-t / c.t_ramp)
-        h0 = F.h0(x, y)
+        ub = vb = 0.0
+        if F.base is not None:                                             # paso 18: lo inyectado bajando por los cauces
+            h0, qx, qy = F.base.campos(x, y, t)
+            ub, vb = qx / (h0 + 1e-6), qy / (h0 + 1e-6)                    # velocidad de la base (0 lejos de ella)
+        else:
+            h0 = F.h_fuente(x, y, t) if F.tipo == "cauces" else F.h0(x, y)  # base del ansatz: h0, o lo inyectado hasta t
         inv_sp_h0 = h0 + tf.math.log(tf.clip_by_value(1.0 - tf.exp(-h0), 1e-7, 1.0))
         h = tf.nn.softplus(inv_sp_h0 + omega * raw[:, 0:1] * c.h_scale)
-        u = omega * raw[:, 1:2] * c.u_scale
-        v = omega * raw[:, 2:3] * c.u_scale
+        u = ub + omega * raw[:, 1:2] * c.u_scale
+        v = vb + omega * raw[:, 2:3] * c.u_scale
+        if self.CIERRE_FIJO:                                               # paso 19: C y lambda no son perillas de fricción
+            C = F.base.C_MAT + 0.0 * h
+            lam = self.LAM_LO + (self.LAM_HI - self.LAM_LO) * tf.math.sigmoid(self.P_LOGIT_S0 + omega * raw[:, 4:5])
+            return h, u, v, C, c.rho_m * c.g * tf.nn.relu(h) * lam
         C0n = tf.clip_by_value(F.C0(x, y) / c.Cmax, 1e-7, 1.0 - 1e-7)
         C = c.Cmax * tf.math.sigmoid(tf.math.log(C0n / (1.0 - C0n)) + omega * raw[:, 3:4])
         p = c.g * tf.nn.relu(h) * (c.rho_f + (c.rho_m - c.rho_f) * tf.math.sigmoid(self.P_LOGIT_S0 + omega * raw[:, 4:5]))

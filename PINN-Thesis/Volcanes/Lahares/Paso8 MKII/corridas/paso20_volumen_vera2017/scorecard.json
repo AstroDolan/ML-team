@@ -1,0 +1,149 @@
+{
+  "run": "paso20_volumen_vera2017",
+  "cambio": "Volumen de Vera et al. (2017): Correntoso 3e5 y Pedregoso 4e5 m3 (V0 = 7e5) en la fuente y en el tope de las compuertas (antes 0.9e5 y 1.9e5, Vera 2018); contorno de cv_aleatorio con 12 puntos por cara y 32 instantes",
+  "aprobadas": 4,
+  "total": 8,
+  "metricas": {
+    "balance_global": {
+      "valor": 0.32213003667802353,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor a t = 670 s (1.322)"
+    },
+    "discos": {
+      "valor": 0.16433918481599985,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor: R = 3.5 km a t = 9000 s"
+    },
+    "bloques_auditoria": {
+      "valor": 0.13809153921834352,
+      "umbral": 0.02,
+      "ok": false,
+      "nota": "+13.8 % V0 en x = +4.5, y = +7.3 km a t = 570 s"
+    },
+    "huecos_km": {
+      "valor": 0.0,
+      "umbral": 0.5,
+      "ok": true,
+      "nota": "Pedregoso: 0.0 km (alcance 14.3 km), Pedregoso->Turbio: 0.0 km (alcance 14.8 km), Correntoso: 0.0 km (alcance 15.5 km), Turbio: 15.8 km (alcance 22.1 km) [sin fuente, no cuenta]"
+    },
+    "secciones": {
+      "valor": 0.5,
+      "umbral": 1.0,
+      "ok": false,
+      "nota": "Correntoso 2.8e+05, Pedregoso 4.0e+05 (fuera)"
+    },
+    "cinematica": {
+      "valor": 0.4159449024716109,
+      "umbral": 0.5,
+      "ok": true,
+      "nota": "1789 instantes antes de que salga 1 % de V0"
+    },
+    "masa_aislada": {
+      "valor": 0.028012974330357144,
+      "umbral": 0.05,
+      "ok": true,
+      "nota": "máx a t = 870 s"
+    },
+    "salida_rastreada": {
+      "valor": null,
+      "umbral": 0.8,
+      "ok": true,
+      "nota": "salió 0.000 V0 (< 1 %: no aplica)"
+    }
+  },
+  "info": {
+    "bloques_entrenamiento_peor": 0.13809153921834352,
+    "teletransporte_V0": 0.16855835304865222,
+    "teletransporte_1km_V0": 0.6100463278574998,
+    "bloques_1km_peor": 0.18396637713031336,
+    "trampa_cuadratura": 0.7769083928571429,
+    "trampa_cuadratura_t": 1570.0,
+    "traza": {
+      "Ped_14k5": {
+        "estaciones": 0.8571428571428571,
+        "entre": 0.8292682926829268,
+        "H": 0.5
+      },
+      "PedTur_16k": {
+        "estaciones": 0.875,
+        "entre": 0.851063829787234,
+        "H": 0.5
+      }
+    },
+    "compuertas_corridas": {
+      "Correntoso": {
+        "compuerta": 357328.03125,
+        "corridas": {
+          "-300": 347212.22312768706,
+          "-150": 219160.75987818875,
+          "150": 254847.3473768631,
+          "300": 331855.1344358257
+        }
+      },
+      "Pedregoso": {
+        "compuerta": 381655.8125,
+        "corridas": {
+          "-300": 412842.03010248276,
+          "-150": 393664.1589635309,
+          "150": 423877.7635684952,
+          "300": 446147.3739171652
+        }
+      }
+    },
+    "rutas": {
+      "Pedregoso": {
+        "alcance_km": 14.312715828738439,
+        "hueco_km": 0.0
+      },
+      "Pedregoso->Turbio": {
+        "alcance_km": 14.797773664526552,
+        "hueco_km": 0.0
+      },
+      "Correntoso": {
+        "alcance_km": 15.508758067083717,
+        "hueco_km": 0.0
+      },
+      "Turbio": {
+        "alcance_km": 22.130058305279533,
+        "hueco_km": 15.8,
+        "sin_fuente": true
+      }
+    },
+    "secciones": {
+      "Correntoso": 284857.84375,
+      "Pedregoso": 403054.3125
+    },
+    "salida_por_borde_V0": {
+      "S": 1.0331488175431247e-05,
+      "N": -2.6624692440510127e-06,
+      "O": 6.423227850219013e-07,
+      "E": 3.0986880159148146e-06
+    },
+    "salida_como_pelicula": 1.0,
+    "masa_final_V0": 1.0034440178571429,
+    "pelicula_max_V0": 0.12392880580357143,
+    "frente_max_m": 14712.069874766094,
+    "velocidad": {
+      "Correntoso": {
+        "mojado": 0.07345360824742268,
+        "us_mediana": 0.32232901453971863,
+        "en_rango": 0.16666666666666666
+      },
+      "Pedregoso": {
+        "mojado": 0.08274534958306606,
+        "us_mediana": 0.089699387550354,
+        "en_rango": 0.0
+      },
+      "Turbio": {
+        "mojado": 0.0,
+        "us_mediana": null,
+        "en_rango": null
+      }
+    },
+    "aparta_base": 0.5030396242306825,
+    "aparta_base_t": 125.0,
+    "aparta_base_final": 0.02755142729335244
+  }
+}

@@ -29,6 +29,7 @@ tf.function TF los corre en paralelo y cada uno guarda sus temporales: paso10_lr
 
 Cada corrida guarda en DIR_CORRIDAS/RUN_NAME/: config.json, derivados.json, perdidas.csv (una fila por época),
 causal.npz (w_i y L(t_i) cada CAUSAL_LOG_EVERY épocas) y pesos.npz (cada REPORT_EVERY épocas y al final).
+Con BASE_TRANSPORTE (paso 18) también base_transporte.npz: la tabla D_k(t) de la base, que cargar_corrida reutiliza.
 perdidas.csv también guarda la memoria de la GPU (MemoriaGPU): gpu_uso_MiB y gpu_pico_MiB (lo que usa TF) en
 cada época, y gpu_tarjeta_MiB (nvidia-smi: incluye lo que el asignador reservó y no devolvió) cada PRINT_EVERY.
 """
@@ -265,6 +266,8 @@ class Entrenamiento:
             raise FileExistsError(f"{d} ya tiene una corrida: cambia RUN_NAME o usa entrenar(ctx, sobrescribir=True)")
         os.makedirs(d, exist_ok=True)
         guardar_config(c, os.path.join(d, "config.json"))
+        if ctx.base is not None:                       # paso 18: D_k(t) de la base, para reconstruirla igual al cargar
+            ctx.base.guardar(os.path.join(d, "base_transporte.npz"))
         with open(os.path.join(d, "derivados.json"), "w", encoding="utf-8") as f:
             json.dump(dict(ctx.derivados(), TERMS=self.TERMS, pesos=self.pesos, n_hold=self.n_hold, n_full=self.n_full,
                            activas=[n for r in self.activas for n in r.nombres],

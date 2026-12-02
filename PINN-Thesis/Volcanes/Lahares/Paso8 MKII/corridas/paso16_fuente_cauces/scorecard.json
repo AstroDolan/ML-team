@@ -1,0 +1,145 @@
+{
+  "run": "paso16_fuente_cauces",
+  "cambio": "Etapa 2: sin volumen inicial; la fuente entra por las cabeceras del Correntoso y del Pedregoso en pulsos, uno por avalancha mixta (Vera 2018), y las compuertas usan los volúmenes de la misma memoria",
+  "aprobadas": 4,
+  "total": 8,
+  "metricas": {
+    "balance_global": {
+      "valor": 0.14594225230893387,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor a t = 480 s (0.854)"
+    },
+    "discos": {
+      "valor": 0.4158550885463632,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor: R = 3.5 km a t = 9000 s"
+    },
+    "bloques_auditoria": {
+      "valor": 0.10062238019532108,
+      "umbral": 0.02,
+      "ok": false,
+      "nota": "-10.1 % V0 en x = -2.1, y = +0.7 km a t = 200 s"
+    },
+    "huecos_km": {
+      "valor": 0.0,
+      "umbral": 0.5,
+      "ok": true,
+      "nota": "Pedregoso: 0.0 km (alcance 4.1 km), Pedregoso->Turbio: 0.0 km (alcance 4.1 km), Correntoso: 0.0 km (alcance 0.0 km), Turbio: 0.0 km (alcance 0.0 km)"
+    },
+    "secciones": {
+      "valor": 1.0,
+      "umbral": 1.0,
+      "ok": true,
+      "nota": "Correntoso 0.0e+00, Pedregoso 0.0e+00"
+    },
+    "cinematica": {
+      "valor": 0.17991404448452292,
+      "umbral": 0.5,
+      "ok": true,
+      "nota": "249 instantes antes de que salga 1 % de V0"
+    },
+    "masa_aislada": {
+      "valor": 0.2500750279017857,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "máx a t = 8700 s"
+    },
+    "salida_rastreada": {
+      "valor": null,
+      "umbral": 0.8,
+      "ok": true,
+      "nota": "salió 0.001 V0 (< 1 %: no aplica)"
+    }
+  },
+  "info": {
+    "bloques_entrenamiento_peor": 0.10062238019532108,
+    "teletransporte_V0": 0.16365951626590974,
+    "teletransporte_1km_V0": 0.3370719813064959,
+    "bloques_1km_peor": 0.2329082876917836,
+    "trampa_cuadratura": 0.41378448660714284,
+    "trampa_cuadratura_t": 300.0,
+    "traza": {
+      "Ped_14k5": {
+        "estaciones": 0.047619047619047616,
+        "entre": 0.04878048780487805,
+        "H": 0.5
+      },
+      "PedTur_16k": {
+        "estaciones": 0.041666666666666664,
+        "entre": 0.0425531914893617,
+        "H": 0.5
+      }
+    },
+    "compuertas_corridas": {
+      "Correntoso": {
+        "compuerta": 0.0,
+        "corridas": {
+          "-300": 0.0,
+          "-150": 0.0,
+          "150": 0.0,
+          "300": 0.0
+        }
+      },
+      "Pedregoso": {
+        "compuerta": 0.0,
+        "corridas": {
+          "-300": 0.0,
+          "-150": 0.0,
+          "150": 0.0,
+          "300": 0.0
+        }
+      }
+    },
+    "rutas": {
+      "Pedregoso": {
+        "alcance_km": 4.116826107063942,
+        "hueco_km": 0.0
+      },
+      "Pedregoso->Turbio": {
+        "alcance_km": 4.116826107063942,
+        "hueco_km": 0.0
+      },
+      "Correntoso": {
+        "alcance_km": 0.0,
+        "hueco_km": 0.0
+      },
+      "Turbio": {
+        "alcance_km": 0.0,
+        "hueco_km": 0.0
+      }
+    },
+    "secciones": {
+      "Correntoso": 0.0,
+      "Pedregoso": 0.0
+    },
+    "salida_por_borde_V0": {
+      "S": -5.599858373193851e-05,
+      "N": 0.000376589608397141,
+      "O": 0.00015735441991903307,
+      "E": -3.7809816818471547e-06
+    },
+    "salida_como_pelicula": 1.0,
+    "masa_final_V0": 0.9802774553571428,
+    "pelicula_max_V0": 0.20222352120535714,
+    "frente_max_m": 4035.4677547962146,
+    "velocidad": {
+      "Correntoso": {
+        "mojado": 0.022551546391752577,
+        "us_mediana": 0.05233423039317131,
+        "en_rango": 0.0
+      },
+      "Pedregoso": {
+        "mojado": 0.03784477228992944,
+        "us_mediana": 0.058488987386226654,
+        "en_rango": 0.0
+      },
+      "Turbio": {
+        "mojado": 0.0,
+        "us_mediana": null,
+        "en_rango": null
+      }
+    }
+  }
+}

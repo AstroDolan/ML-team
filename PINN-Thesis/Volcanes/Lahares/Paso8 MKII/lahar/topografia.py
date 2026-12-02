@@ -1,7 +1,8 @@
 """Topografía fija z_b(x, y) desde el DEM ALOS PALSAR y cauces del evento 2015.
 
 Marco local: TRASLACIÓN pura de UTM 19S con origen en el cráter (x = Este - E_cr, y = Norte - N_cr) [m].
-z_b y su gradiente se precalculan en una grilla regular (ZB_GRID_M) desde el DEM suavizado (ZB_SMOOTH_M) y
+Dos DEM (paso 23): el de la PINN (ZB_SMOOTH_M) y el de la geometría (GEOM_SMOOTH_M: cráter, ejes, rutas, S_ref, secciones,
+valle; None = el mismo). z_b y su gradiente se precalculan en una grilla regular (ZB_GRID_M) desde el DEM de la PINN y
 se interpolan bilinealmente en TensorFlow. El gradiente se INTERPOLA desde la grilla del gradiente (no se
 deriva la interpolación, que sería constante por celda): así g dz_b/dx es continuo.
 
@@ -59,21 +60,30 @@ class Topografia:
             raise ValueError(f"Se espera un ráster norte-arriba con píxeles cuadrados (transform = {tr}).")
         self.dem, self.dem_tr, self.dem_crs = dem_, tr, crs
         self.dem_res = res = tr.a
-        self.dem_s = gaussian_filter(dem_, c.ZB_SMOOTH_M / res, mode="nearest")
+        self.dem_s = gaussian_filter(dem_, c.ZB_SMOOTH_M / res, mode="nearest")            # el DEM que ve la PINN
         self.dzdE = np.gradient(self.dem_s, res, axis=1)
         self.dzdN = -np.gradient(self.dem_s, res, axis=0)          # las filas crecen hacia el sur
+        # paso 23: DEM de la geometría (cráter, ejes, rutas de máxima pendiente, S_ref, secciones, valle). Con GEOM_SMOOTH_M = None
+        # es el mismo DEM de la PINN (pasos <= 22); con otro valor, todo eso queda igual aunque la PINN vea un DEM más fino
+        gs = c.GEOM_SMOOTH_M if c.GEOM_SMOOTH_M is not None else c.ZB_SMOOTH_M
+        if gs == c.ZB_SMOOTH_M:
+            self.dem_g, self.dgdE, self.dgdN = self.dem_s, self.dzdE, self.dzdN
+        else:
+            self.dem_g = gaussian_filter(dem_, gs / res, mode="nearest")
+            self.dgdE = np.gradient(self.dem_g, res, axis=1)
+            self.dgdN = -np.gradient(self.dem_g, res, axis=0)
         self.ext_dem = (tr.c, tr.c + dem_.shape[1] * res, tr.f - dem_.shape[0] * res, tr.f)
         self._ll_to_utm = ll_to_utm or _transformador("EPSG:4326", crs)
         self._utm_to_ll = utm_to_ll if (utm_to_ll is not None or dem is not None) else _transformador(crs, "EPSG:4326")
 
         # ---- cráter = origen ----
-        r_top, c_top = np.unravel_index(np.argmax(self.dem_s), dem_.shape)
+        r_top, c_top = np.unravel_index(np.argmax(self.dem_g), dem_.shape)
         if c.CRATER_LON is None:
             self.E_cr, self.N_cr = float(tr.c + (c_top + 0.5) * res), float(tr.f - (r_top + 0.5) * res)
         else:
             E, N = self._ll_to_utm(c.CRATER_LON, c.CRATER_LAT)
             self.E_cr, self.N_cr = float(E), float(N)
-        self.z_cr = float(self.dem_sample(self.dem_s, self.E_cr, self.N_cr))
+        self.z_cr = float(self.dem_sample(self.dem_g, self.E_cr, self.N_cr))
 
         # ---- grillas de z_b y su gradiente (con margen) ----
         m = 2 * c.ZB_GRID_M
@@ -124,7 +134,7 @@ class Topografia:
             verts = np.column_stack(self.utm_to_local(*self._ll_to_utm(lon, lat)))
             raw = _resample(verts, c.RIVER_DS)[0]
             P_, snap = (self._snap_thalweg(raw) if c.RIVER_SNAP_M > 0 else (raw, np.nan))
-            z = self.dem_sample(self.dem_s, *self.local_to_utm(P_[:, 0], P_[:, 1]))
+            z = self.dem_sample(self.dem_g, *self.local_to_utm(P_[:, 0], P_[:, 1]))
             zf = z[np.isfinite(z)]
             if zf.size >= 2 and zf[0] < zf[-1]:          # de aguas arriba a aguas abajo
                 P_, z, verts, raw = P_[::-1], z[::-1], verts[::-1], raw[::-1]
@@ -169,32 +179,39 @@ class Topografia:
         return map_coordinates(A, [r.ravel(), cc.ravel()], order=1, mode="constant", cval=np.nan).reshape(E.shape)
 
     def zb_np(self, x, y):
-        return self.dem_sample(self.dem_s, *self.local_to_utm(x, y))
+        """z del DEM de la geometría (GEOM_SMOOTH_M; = el de la PINN si es None): ejes, secciones y figuras."""
+        return self.dem_sample(self.dem_g, *self.local_to_utm(x, y))
 
     def grad_np(self, x, y):
+        """Gradiente del DEM de la geometría (S_ref, secciones, rutas de máxima pendiente)."""
         E, N = self.local_to_utm(x, y)
-        return self.dem_sample(self.dzdE, E, N), self.dem_sample(self.dzdN, E, N)
+        return self.dem_sample(self.dgdE, E, N), self.dem_sample(self.dgdN, E, N)
 
     # ------------------------------------------------------------------ indicador de valle (paso 14)
     def _preparar_valle(self):
-        """ln(área aportante [m2]) suavizado y su gradiente. Se calcula en todo el DEM en una grilla de ZB_GRID_M
-        alineada con la de z_b, y se guarda (spline cúbico, ya suavizado) en una grilla de ZB_GRID_M/2 sobre la de z_b."""
+        """ln(área aportante [m2]) suavizado y su gradiente. Se calcula en todo el DEM de la geometría en una grilla de
+        VALLE_GRID_M (None = ZB_GRID_M) con origen en el de z_b menos 2 celdas, y se guarda (spline cúbico, ya suavizado) en una
+        grilla de la mitad sobre el dominio. Paso 23: con su propia grilla y su propio DEM no cambia al afinar el de la PINN."""
         import time
-        c, G, t0 = self.cfg, self.cfg.ZB_GRID_M, time.time()
+        c, t0 = self.cfg, time.time()
+        G = float(c.VALLE_GRID_M if c.VALLE_GRID_M is not None else c.ZB_GRID_M)
+        gx0, gy0 = self.x_min - 2 * G, self.y_min - 2 * G
+        gnx = len(np.arange(gx0, self.x_max + 2 * G + 0.5 * G, G))
+        gny = len(np.arange(gy0, self.y_max + 2 * G + 0.5 * G, G))
         x0, y0 = self.utm_to_local(self.ext_dem[0], self.ext_dem[2])
         x1, y1 = self.utm_to_local(self.ext_dem[1], self.ext_dem[3])
         m = self.dem_res                                  # un píxel del borde del DEM fuera (ahí dem_sample da NaN)
-        i0, i1 = int(np.ceil((x0 + m - self._gx0) / G)), int(np.floor((x1 - m - self._gx0) / G))
-        j0, j1 = int(np.ceil((y0 + m - self._gy0) / G)), int(np.floor((y1 - m - self._gy0) / G))
-        xg, yg = self._gx0 + G * np.arange(i0, i1 + 1), self._gy0 + G * np.arange(j0, j1 + 1)
-        Z = self.dem_sample(self.dem_s, *self.local_to_utm(*np.meshgrid(xg, yg)))
+        i0, i1 = int(np.ceil((x0 + m - gx0) / G)), int(np.floor((x1 - m - gx0) / G))
+        j0, j1 = int(np.ceil((y0 + m - gy0) / G)), int(np.floor((y1 - m - gy0) / G))
+        xg, yg = gx0 + G * np.arange(i0, i1 + 1), gy0 + G * np.arange(j0, j1 + 1)
+        Z = self.dem_sample(self.dem_g, *self.local_to_utm(*np.meshgrid(xg, yg)))
         if np.isnan(Z).any():
             raise ValueError("Indicador de valle: la grilla del DEM completo tiene NaN.")
         A = area_aportante_mfd(rellenar_pozos(Z), c.VALLE_MFD_P)
         L = gaussian_filter(np.log(A * G * G), c.VALLE_SMOOTH_M / G, mode="nearest")
         Gf = 0.5 * G
-        self.xg_valle = self._gx0 + Gf * np.arange(2 * self._gnx - 1)
-        self.yg_valle = self._gy0 + Gf * np.arange(2 * self._gny - 1)
+        self.xg_valle = gx0 + Gf * np.arange(2 * gnx - 1)
+        self.yg_valle = gy0 + Gf * np.arange(2 * gny - 1)
         XF, YF = np.meshgrid(self.xg_valle, self.yg_valle)
         self.valle_grid = map_coordinates(L, [(YF - yg[0]) / G, (XF - xg[0]) / G], order=3)
         self.valley_grid, self.vallex_grid = np.gradient(self.valle_grid, Gf)     # filas = y, columnas = x (crecientes)
@@ -248,7 +265,7 @@ class Topografia:
         alive = np.ones(E.shape, dtype=bool)
         P = [np.stack([E, N], axis=-1)]
         for _ in range(int(L / ds)):
-            gE, gN = self.dem_sample(self.dzdE, E, N), self.dem_sample(self.dzdN, E, N)
+            gE, gN = self.dem_sample(self.dgdE, E, N), self.dem_sample(self.dgdN, E, N)
             gn = np.hypot(gE, gN)
             alive &= np.isfinite(gn) & (gn >= 1e-3)
             if not alive.any():
@@ -310,11 +327,17 @@ class Topografia:
         tv = tv / np.hypot(*tv)
         return tv, np.array([-tv[1], tv[0]])
 
-    def draw_rivers(self, a, to_utm=False, labels=True, lw=2.4, verts=False):
+    def draw_rivers(self, a, to_utm=False, labels=True, lw=2.4, verts=False, fondo=False):
+        """Ejes 2015. fondo=True (mapas con el lahar encima): línea fina, semitransparente y debajo de los datos. Con el borde
+        negro de 4 pt, en un mapa de 22 km la línea mide ~400 m y tapaba la franja del lahar (~100-200 m de ancho, paso 20)."""
         import matplotlib.patheffects as pe
         T = self.local_to_utm if to_utm else (lambda x, y: (x, y))
         PE = [pe.Stroke(linewidth=4.0, foreground="k"), pe.Normal()]
         for k, (name, R) in enumerate(self.RIVERS.items()):
+            if fondo:
+                a.plot(*T(R["xy"][:, 0], R["xy"][:, 1]), "--", color="0.35", lw=0.5, alpha=0.6, zorder=1,
+                       label="cauces 2015" if (k == 0 and labels) else None)
+                continue
             a.plot(*T(R["xy"][:, 0], R["xy"][:, 1]), "-", color=RIVER_COLOR, lw=lw, path_effects=PE, zorder=6,
                    label="cauces 2015" if (k == 0 and labels) else None)
             if verts:
@@ -329,7 +352,9 @@ class Topografia:
         c = self.cfg
         print(f"DEM: {self.dem.shape[0]} x {self.dem.shape[1]} px de {self.dem_res:.1f} m | cráter E={self.E_cr:.0f} "
               f"N={self.N_cr:.0f}, z={self.z_cr:.0f} m | dominio {self.Lx / 1e3:.1f} x {self.Ly / 1e3:.1f} km")
-        print(f"z_b {np.nanmin(self.zb_grid):.0f}-{np.nanmax(self.zb_grid):.0f} m | S_ref = {self.S_ref:.3f} | "
+        gs = c.GEOM_SMOOTH_M if c.GEOM_SMOOTH_M is not None else c.ZB_SMOOTH_M
+        print(f"z_b {np.nanmin(self.zb_grid):.0f}-{np.nanmax(self.zb_grid):.0f} m (DEM de la PINN: sigma {c.ZB_SMOOTH_M:.0f} m, grilla "
+              f"{c.ZB_GRID_M:.1f} m; geometría: sigma {gs:.0f} m) | S_ref = {self.S_ref:.3f} | "
               f"{c.N_RUTAS} rutas, {len(self.exit_groups)} salidas distintas")
         for name, R in self.RIVERS.items():
             ds = np.diff(R["s"], prepend=0.0)

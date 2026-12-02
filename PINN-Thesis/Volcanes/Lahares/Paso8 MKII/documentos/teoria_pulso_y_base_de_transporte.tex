@@ -1,0 +1,663 @@
+% Teoría de la fuente pulsada por cauces (etapa 2) y de la base de transporte (paso 18)
+% PINN de los lahares del 3 de marzo de 2015, volcán Villarrica.
+% Compilar con: pdflatex teoria_pulso_y_base_de_transporte.tex  (dos veces, por las referencias cruzadas)
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{proposicion}{Proposición}
+\newtheorem{definicion}{Definición}
+\theoremstyle{remark}
+\newtheorem{observacion}{Observación}
+
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\x}{\vect{x}}
+\newcommand{\uu}{\vect{u}}
+\newcommand{\q}{\vect{q}}
+\newcommand{\nn}{\vect{n}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Phig}{\Phi}
+\newcommand{\Normal}{\mathcal{N}}
+
+\title{Fuente pulsada por cauces y base de transporte\\[2pt]
+\large Teoría e implementación en la PINN de los lahares del 3 de marzo de 2015, volcán Villarrica}
+\author{Documento de trabajo de la tesis (pasos 16 a 18 del código \texttt{lahar/})}
+\date{28 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este documento explica cómo se representa en la red neuronal informada por la física (PINN) la generación de los lahares
+del 3 de marzo de 2015 en el volcán Villarrica, y por qué fue necesario cambiar la forma en que la red parte de esa fuente.
+Primero se describe la \emph{fuente pulsada por cauces} (etapa~2): el volumen de cada lahar entra en la cabecera de su cauce
+como una mancha gaussiana, en pulsos que siguen las horas de las avalanchas mixtas observadas por Vera Rivadeneira (2018).
+Luego se muestra por qué, con esa fuente, la PINN no movía la masa: la fuente acumulándose en el lugar era a la vez la base
+del ansatz y el cero exacto de todas las restricciones integrales de conservación. Por último se presenta la \emph{base de
+transporte} (paso~18): lo inyectado se descompone en submanchas que bajan por los cauces con la velocidad de un punto material
+de Voellmy, construida de modo que cumple la ecuación de masa en forma exacta. La red corrige esa base, y las restricciones
+integrales se escriben respecto de ella. Se incluyen las demostraciones, los parámetros, los resultados del paso~18 y sus
+limitaciones.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================================================================
+\section{Contexto: el modelo y las etapas}
+%======================================================================================================================
+
+\subsection{Ecuaciones}
+El lahar se modela con aguas someras promediadas en la vertical sobre la topografía fija $z_b(x,y)$, con cinco campos:
+espesor $h$, velocidad $\uu=(u,v)$, concentración volumétrica de sólidos $C$ y presión de poros basal $p$:
+\begin{align}
+  &\partial_t h + \nabla\cdot(h\uu) = S(\x,t), \label{eq:masa}\\
+  &\partial_t \uu + (\uu\cdot\nabla)\uu + g\nabla(h+z_b)
+     + \mu_{\mathrm{eff}}\, g\cos\theta\, w(h)\,\frac{\uu}{|\uu|}
+     + \frac{g\,|\uu|\,\uu}{\xi\,(h+h_{\mathrm{dry}})} = 0, \label{eq:momento}\\
+  &\partial_t C + \uu\cdot\nabla C = 0, \label{eq:C}\\
+  &\partial_t p + \uu\cdot\nabla p = \frac{p_{\mathrm{eq}}-p}{\tau_p}, \label{eq:p}
+\end{align}
+con el cierre de fricción (Coulomb con presión de poros más el término turbulento de Voellmy)
+\begin{equation}
+  \mu_{\mathrm{eff}} = \mu_0\,\bigl[1+\alpha_C (C-C_0)\bigr]\exp\!\left(-\frac{\alpha_p\,p}{\rho_m g h + p_{\mathrm{ref}}}\right),
+  \qquad
+  p_{\mathrm{eq}} = \rho_f g h + \chi_p(\rho_m-\rho_f)\,g h\,\frac{C}{C+C_\ast}\,\frac{|\uu|}{|\uu|+u_\ast},
+  \label{eq:cierre}
+\end{equation}
+donde $w(h)=h/(h+H_{\mathrm{wet}})$ apaga la fricción de Coulomb en lo seco. $S$ es el término fuente de la ecuación de masa, el
+tema de este documento. Los valores de los parámetros están en la Tabla~\ref{tab:parametros}.
+
+\subsection{Etapas acordadas}
+\begin{enumerate}[label=\textbf{Etapa \arabic*.}, leftmargin=*]
+  \item Volumen inicial fijo en la fuente (pasos $\le 14$): $S=0$ y $h(\x,0)=h_0(\x)$.
+  \item Fuente dependiente del tiempo, sin volumen inicial: $h(\x,0)=0$ y la masa entra con $S(\x,t)$. El balance integral
+        ya no es ``volumen constante'' sino
+        \begin{equation}
+          \frac{\dd}{\dd t}\int_R h\dd A = \int_R S\dd A - \oint_{\partial R} h\,\uu\cdot\nn\dd s
+          \qquad\text{para toda región } R. \label{eq:balance}
+        \end{equation}
+  \item Erosión y depósito (cambio de masa y de $C$ en el camino). Aún no implementada.
+\end{enumerate}
+Este documento trata la etapa~2.
+
+%======================================================================================================================
+\section{La fuente pulsada por cauces (etapa 2)}
+%======================================================================================================================
+
+\subsection{Evidencia}
+Vera Rivadeneira (2018) reconstruye el origen de los lahares de 2015. Los puntos que usa la fuente son estos:
+\begin{itemize}
+  \item \textbf{Origen del agua.} La fuente de lava duró de las 03:09 a las 03:25~HL. Las \emph{avalanchas mixtas} (piroclastos y
+        hielo/nieve) fundieron unos $43\,800$~m$^3$ de agua, ``la principal, y tal vez única, fuente de agua''.
+  \item \textbf{Una descarga por avalancha.} Cada avalancha mixta generó una descarga de agua y, con ella, un pulso de lahar
+        (2--3 pulsos por valle).
+  \item \textbf{Horas.} Las avalanchas mixtas se registraron (webcam OVDAS, Tabla~5.1) a las 03:08:36 y 03:09:06 (las dos
+        grandes); 03:14:26; 03:23:46 (dos); 03:49:46; y 03:59:06 (dos).
+  \item \textbf{Volúmenes mínimos de lahar}, con 60~\% de sólidos: Correntoso $0{,}9\times10^5$~m$^3$, Pedregoso--Turbio bajo
+        $1{,}9\times10^5$~m$^3$ (Zanjón Seco $2{,}4\times10^5$~m$^3$, fuera del dominio).
+  \item \textbf{Caudales y velocidades.} Caudales máximos: Correntoso 661--5\,057, Pedregoso--Turbio 717--3\,006~m$^3$/s.
+        Velocidades: Correntoso 14--16~m/s, Pedregoso 12~m/s.
+\end{itemize}
+Johnson y Palma (2015) registran con infrasonido una señal de lahar de unas 2,5~h y un pulso inicial muy rápido (del orden de
+38~m/s entre 2 y 12~km del cráter).
+
+\subsection{Forma espacial: una mancha en la cabecera de cada cauce}
+Para cada cauce $c$ con fuente (Correntoso y Pedregoso), la cabecera $\x_c$ es el primer punto de su eje 2015 dentro del
+dominio. Todo el volumen $V_c$ que entrega ese cauce en $[0,T_{\max}]$ se distribuye como una gaussiana isótropa:
+\begin{equation}
+  h_{\mathrm{tot}}(\x) = \sum_c V_c\,\Normal_2(\x-\x_c;\sigma), \qquad
+  \Normal_2(\vect{r};\sigma)=\frac{1}{2\pi\sigma^2}\exp\!\left(-\frac{|\vect{r}|^2}{2\sigma^2}\right),
+  \label{eq:htot}
+\end{equation}
+con $\int h_{\mathrm{tot}}\dd A=\sum_c V_c=V_0$. Se usa $\sigma=150$~m, del orden del ancho de los depósitos de avalancha
+(140--560~m). El espesor máximo de la mancha es $V_c/(2\pi\sigma^2)$: 0,64~m para el Correntoso y 1,34~m para el Pedregoso.
+El círculo de radio $2\sigma$ contiene el $1-e^{-2}\approx 86$~\% del volumen.
+
+\subsection{Forma temporal: un pulso por avalancha}
+La fracción del volumen entregada hasta $t$ es $G(t)$, con $G(0)=0$ y $G(T_{\max})=1$. Cada avalancha $i$ aporta un pulso
+gaussiano centrado en su hora más un retardo $t_r$ (el viaje de la avalancha hasta la cabecera, $\sim 1{,}5$~km a 52--59~km/h):
+\begin{equation}
+  G'(t) = \frac{1}{I}\sum_i w_i\,\frac{1}{\sigma_t\sqrt{2\pi}}\exp\!\left(-\frac{(t-\mu_i)^2}{2\sigma_t^2}\right),\qquad
+  \mu_i = t_i + t_r,\qquad
+  I = \sum_i w_i\left[\Phig\!\left(\frac{T_{\max}-\mu_i}{\sigma_t}\right)-\Phig\!\left(\frac{-\mu_i}{\sigma_t}\right)\right],
+  \label{eq:Gp}
+\end{equation}
+donde $\Phig$ es la distribución normal estándar acumulada y $I$ normaliza para que $G(T_{\max})=1$. Integrando,
+\begin{equation}
+  G(t)=\frac{1}{I}\sum_i w_i\left[\Phig\!\left(\frac{t-\mu_i}{\sigma_t}\right)-\Phig\!\left(\frac{-\mu_i}{\sigma_t}\right)\right].
+  \label{eq:G}
+\end{equation}
+Las horas $t_i$ se miden desde las 03:08:36 (Tabla~\ref{tab:pulsos}). Los pesos $w_i$ son un \textbf{supuesto}: no hay dato
+de volumen por avalancha. Se dio 40~\% a cada una de las dos grandes y el 20~\% restante, por partes iguales, a las seis
+pequeñas. Con volúmenes finitos (mismas EDP) ese reparto da un caudal pico en el Pedregoso de unos 950~m$^3$/s, dentro del
+rango de Vera (717--3\,006~m$^3$/s); con pesos iguales el pico baja a unos 200~m$^3$/s.
+
+\begin{table}[ht]
+\centering
+\caption{Pulsos de la fuente: hora de la avalancha mixta (Vera Rivadeneira, 2018, Tabla 5.1), centro del pulso con
+$t_r=100$~s y peso supuesto. $\sigma_t=40$~s.}
+\label{tab:pulsos}
+\begin{tabular}{lrrr}
+\toprule
+Avalancha (hora local) & $t_i$ [s] & $\mu_i=t_i+t_r$ [s] & $w_i$ \\
+\midrule
+03:08:36 (grande) & 0 & 100 & 0,40 \\
+03:09:06 (grande) & 30 & 130 & 0,40 \\
+03:14:26 & 350 & 450 & 0,033 \\
+03:23:46 (dos) & 910 & 1\,010 & $2\times0{,}033$ \\
+03:49:46 & 2\,470 & 2\,570 & 0,033 \\
+03:59:06 (dos) & 3\,030 & 3\,130 & $2\times0{,}033$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Término fuente}
+La fuente entrega $h_{\mathrm{tot}}$ con el ritmo $G$, de modo que
+\begin{equation}
+  S(\x,t) = h_{\mathrm{tot}}(\x)\,G'(t), \qquad \int_0^t\!\!\int S\dd A\dd t' = V_0\,G(t).
+  \label{eq:S}
+\end{equation}
+Si nada se moviera, la solución de \eqref{eq:masa} con $\uu=0$ sería la fuente acumulándose en el lugar,
+\begin{equation}
+  h_{\mathrm{fuente}}(\x,t) = h_{\mathrm{tot}}(\x)\,G(t), \label{eq:hfuente}
+\end{equation}
+que cumple $\partial_t h_{\mathrm{fuente}} = S$ exactamente.
+
+\begin{figure}[ht]
+\centering
+\IfFileExists{../corridas/paso18_base_transporte/fuente_temporal.png}{%
+  \includegraphics[width=\textwidth]{../corridas/paso18_base_transporte/fuente_temporal.png}}{%
+  \fbox{\parbox{0.9\textwidth}{\centering Figura \texttt{corridas/paso18\_base\_transporte/fuente\_temporal.png}}}}
+\caption{Caudal $V_0\,G'(t)$ y volumen entregado $V_0\,G(t)$ de la fuente (paso~18: con el nacimiento de las submanchas de la
+Sección~\ref{sec:submanchas}).}
+\end{figure}
+
+%======================================================================================================================
+\section{Por qué la red no movía la masa (pasos 16 y 17)}
+\label{sec:asimetria}
+%======================================================================================================================
+
+\subsection{El ansatz con la fuente}
+La red entrega $(h_{\mathrm{raw}},u_{\mathrm{raw}},v_{\mathrm{raw}},C_{\mathrm{raw}},p_{\mathrm{raw}})$ y los campos se
+construyen con un ansatz duro. En los pasos~16 y~17 la base del espesor era lo inyectado hasta $t$:
+\begin{equation}
+  h = \operatorname{softplus}\!\bigl(\operatorname{softplus}^{-1}(h_{\mathrm{fuente}}) + \omega(t)\,h_{\mathrm{raw}}\,h_{\mathrm{scale}}\bigr),
+  \qquad \uu = \omega(t)\,\uu_{\mathrm{raw}}\,u_{\mathrm{scale}}, \qquad \omega(t)=1-e^{-t/t_{\mathrm{ramp}}}.
+\end{equation}
+Con la última capa en cero, la red \emph{es} la fuente acumulándose en el lugar, que cumple la masa con su término fuente.
+Hacía falta: con base $h=0$, $\operatorname{softplus}(-16)$ tiene gradiente $\sim10^{-7}$ y la red no generaba volumen.
+
+\subsection{Restricciones integrales}
+Además de los residuos puntuales de las EDP, la pérdida incluye la forma integral \eqref{eq:balance} en cuatro familias de
+regiones: el dominio (\texttt{vol\_total}), discos alrededor del cráter (\texttt{cv\_masa}), bloques de 2,2~km
+(\texttt{cv\_bloques}) y cuadrados al azar de 250--1\,100~m en ventanas al azar (\texttt{cv\_aleatorio}). Todas tienen
+$\lambda=1000$ y se normalizan por $V_0$. Para que la cuadratura de Monte Carlo no meta ruido, el volumen se integra como
+diferencia respecto de una referencia evaluada en los \emph{mismos} puntos aleatorios:
+\begin{equation}
+  E_R = \sum_{j\in R}\bigl(h(\x_j,t)-h_{\mathrm{ref}}(\x_j,t)\bigr)\,\Delta A_j
+        + \int_0^t\!\!\sum_{k\in\partial R} h\,\uu\cdot\nn\,\Delta s_k\dd t', \qquad
+  L_R = \left(\frac{E_R}{V_0}\right)^2, \label{eq:ER}
+\end{equation}
+con $h_{\mathrm{ref}}=h_{\mathrm{fuente}}$. Como $h_{\mathrm{fuente}}$ cumple \eqref{eq:balance} con $\uu=0$, $E_R$ es la masa
+creada en $R$.
+
+\subsection{La asimetría}
+La masa quieta en las cabeceras ($h=h_{\mathrm{fuente}}$, $\uu=0$) daba $E_R=0$ \emph{exacto} en todas las regiones y todos
+los sorteos: los mismos puntos se cancelan y no hay flujo. Cualquier transporte representado por la red, en cambio, tiene
+errores locales de conservación. La cuadratura los mide con ruido, y las restricciones los amplifican ($\lambda=1000$, $V_0$
+chico). La Tabla~\ref{tab:costos} muestra el costo de cada estado, con la misma función de pérdida del entrenamiento.
+
+\begin{table}[ht]
+\centering
+\caption{Pérdida total $\sum_k\lambda_k L_k$ de distintos estados (media de 6 lotes). ``Ajustada a VF'': red ajustada a la
+solución de volúmenes finitos de las mismas EDP.}
+\label{tab:costos}
+\begin{tabular}{lrr}
+\toprule
+Estado & $T_{\mathrm{cur}}=1\,300$~s & $T_{\mathrm{cur}}=9\,000$~s \\
+\midrule
+Masa quieta en las cabeceras (red entrenada del paso 16) & 2\,800 & 1\,440 \\
+Red ajustada a VF (transporta) & 18\,700 & 5\,440 \\
+Película delgada & 59\,400 & 6\,820 \\
+Masa borrada & 60\,000 & 7\,750 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Partiendo limpia de la solución de volúmenes finitos, la PINN la abandonó: primero se volvió una película de centímetros y
+después borró toda la masa. El problema no era la física de las EDP: el residuo de las EDP sobre la solución de volúmenes
+finitos (480--1\,100) es menor que sobre la masa quieta (6\,000--14\,000). El problema era \textbf{cuál estado es el cero de
+las restricciones integrales}.
+
+%======================================================================================================================
+\section{La base de transporte (paso 18)}
+%======================================================================================================================
+
+\subsection{Idea}
+Se cambia la base del ansatz y la referencia de las restricciones: ya no es la fuente quieta, sino lo inyectado
+\emph{bajando por los cauces}. Para que siga siendo un cero exacto, la base tiene que cumplir la ecuación de masa en forma
+exacta, con su propio término fuente. Se construye como una superposición de gaussianas que se trasladan y cambian de ancho:
+para esas gaussianas la ecuación de masa tiene solución cerrada (Proposición~\ref{prop:exacta}).
+
+\subsection{Rutas y perfil del fondo}
+\label{sec:rutas}
+\begin{itemize}
+  \item \textbf{Ruta.} Para cada cauce con fuente, la ruta es la cadena de ejes 2015 por la que baja: Correntoso solo, y
+        Pedregoso seguido del Turbio. Va desde la cabecera hasta el borde del dominio, se remuestrea cada $\Delta s=25$~m y se
+        prolonga 3~km en línea recta, para que lo que llega al borde pueda salir. La posición sobre la ruta a la distancia
+        recorrida $D$ es $\vect{P}(D)$, una interpolación lineal.
+  \item \textbf{Fondo del cauce.} Para la pendiente se usa el fondo, no el eje: $z_f(s)$ es el mínimo de la cota en $\pm100$~m
+        de la sección transversal. Luego se quitan los pozos ($z_f(s)\leftarrow\min_{s'\le s}z_f(s')$, el flujo llena las
+        depresiones), se suaviza con media móvil de 500~m y la pendiente es $S(s)=-\dd z_f/\dd s$. Con la cota del eje solo, el
+        Pedregoso se detenía en un resalto de 20~m a unos 7~km del cráter.
+\end{itemize}
+
+\subsection{Submanchas: discretización de la fuente}
+\label{sec:submanchas}
+Cada hora de pulso $\mu_i$ (las que coinciden se juntan, quedan 6) se reparte en $K=16$ submanchas por cauce, con nacimientos
+\begin{equation}
+  \tau_{ik} = \mu_i + \sigma_t z_k,\qquad z_k\in\{-2{,}75,\dots,2{,}75\}\ \text{equiespaciados},\qquad
+  W_{c,ik} = V_c\,w_i\,\frac{e^{-z_k^2/2}}{\sum_l e^{-z_l^2/2}}.
+\end{equation}
+En total son $6\times16\times2=192$ submanchas, que se indexan con un solo índice $k$. La masa de cada una crece suavemente
+alrededor de su nacimiento, con ancho $\delta=\sigma_t\Delta z/2\approx7{,}3$~s:
+\begin{equation}
+  m_k(t) = A_k\left[\Phig\!\left(\frac{t-\tau_k}{\delta}\right)-\Phig\!\left(\frac{-\tau_k}{\delta}\right)\right],\qquad
+  A_k = \frac{W_k}{1-\Phig(-\tau_k/\delta)}, \label{eq:mk}
+\end{equation}
+de modo que $m_k(0)=0$ exacto (no hay masa en $t=0$, como pide la etapa~2) y $m_k(\infty)=W_k$. La fracción entregada es
+$G_b(t)=\sum_k m_k(t)/V_0$, que aproxima \eqref{eq:G}: es la suma de los pulsos gaussianos de ancho
+$\sqrt{\sigma_t^2+\delta^2}$ muestreados en 16 nodos. La submancha queda en la cabecera mientras nace y sale
+$3\delta\approx22$~s después de $\tau_k$, cuando ya nació el 99,9~\% de su masa.
+
+\subsection{Cinemática: punto material de Voellmy autoconsistente}
+\label{sec:cinematica}
+Cada submancha recorre su ruta con distancia $D_k(t)$ y rapidez $U_k=\dot D_k$, según el modelo de punto material
+(Perla, Cheng y McClung, 1980). Usa la \emph{misma} fricción de la ecuación~\eqref{eq:momento} a lo largo de la ruta:
+\begin{equation}
+  \dot U_k = g\Bigl[S(D_k) - \mu_{\mathrm{eff}}(h_k)\cos\theta_k\Bigr] - \frac{g\,U_k^2}{\xi\,(h_k+h_{\mathrm{dry}})},
+  \qquad \dot D_k = U_k, \qquad \cos\theta_k = \frac{1}{\sqrt{1+S(D_k)^2}}, \label{eq:pcm}
+\end{equation}
+donde $\mu_{\mathrm{eff}}(h)$ es \eqref{eq:cierre} con $C=C_{\mathrm{mat}}=0{,}6$ y $p=\lambda_0\rho_m g h$
+($\lambda_0=0{,}6$). Lo que hace \emph{autoconsistente} el modelo es que $h_k$ no es un espesor de referencia fijo, sino el
+espesor que la propia base tiene en el centro de la submancha $k$, sumando todas las del mismo cauce:
+\begin{equation}
+  h_k(t) = \sum_j \frac{m_j(t)}{2\pi\sigma_j^2}\exp\!\left(-\frac{(D_k-D_j)^2}{2\sigma_j^2}\right).
+\end{equation}
+Así, una submancha profunda (o un grupo de submanchas juntas) va más rápido y llega más lejos que una delgada, como en una
+onda cinemática.
+\begin{itemize}
+  \item \textbf{Integración.} Paso de 1~s, semi-implícito en la fricción turbulenta:
+        \[ U^{n+1}=\max\!\left(\frac{U^n+\Delta t\,g\,[S-\mu_{\mathrm{eff}}\cos\theta]}{1+\Delta t\,g\,U^n/(\xi(h+h_{\mathrm{dry}}))},\,0\right),
+           \qquad D^{n+1}=D^n+\tfrac{\Delta t}{2}(U^n+U^{n+1}). \]
+  \item \textbf{Detención.} Una submancha se detiene donde la pendiente ya no supera a la fricción de Coulomb. Un grupo más
+        profundo que pase por encima puede volver a ponerla en marcha.
+  \item \textbf{Tabla.} El resultado se guarda como tabla $D_k(t)$ cada 2~s (archivo \texttt{base\_transporte.npz} de la
+        corrida).
+\end{itemize}
+
+\paragraph{Presión a lo largo de la ruta (paso 22).} En la ecuación~\eqref{eq:pcm} falta el término de presión $g\nabla h$ de
+\eqref{eq:momento}. Sin él, cada submancha va a la velocidad de su propio espesor: los grupos gruesos se adelantan, las colas
+delgadas se detienen y la masa queda en pedazos, apilada en los quiebres de pendiente (depósitos de hasta $\sim11$~m). Desde el
+paso~22 la cinemática incluye la derivada a lo largo de la ruta del espesor de la base,
+\begin{equation}
+  \dot U_k = g\Bigl[S(D_k) - \frac{\partial h_b}{\partial s}\Big|_{D_k} - \mu_{\mathrm{eff}}(h_k)\cos\theta_k\Bigr]
+              - \frac{g\,U_k^2}{\xi\,(h_k+h_{\mathrm{dry}})},\qquad
+  \frac{\partial h_b}{\partial s}\Big|_{D_k} = -\sum_j \frac{m_j\,(D_k-D_j)}{2\pi\sigma_j^4}\exp\!\left(-\frac{(D_k-D_j)^2}{2\sigma_j^2}\right),
+\end{equation}
+que empuja el frente de cada cuerpo y frena su cola, y lo estira. Con 32 submanchas por pulso (con 16 quedan demasiado separadas
+para que la presión actúe), el tramo mojado a los 900~s pasa de 31--34~\% a 76--93~\% y el depósito máximo de 5--11~m a
+0,8--1,7~m. El costo es un flujo más delgado y un alcance más corto (centro de masa final del Correntoso: 10,0~km en vez de 14,0~km).
+La exactitud de la masa no cambia: la Proposición~\ref{prop:exacta} vale para cualquier trayectoria $D_k(t)$.
+
+\begin{observacion}[Sensibilidad y reproducibilidad]
+Detenerse o volver a ponerse en marcha son umbrales. Perturbaciones de $10^{-5}$ en los pesos, o el redondeo a precisión
+simple, cambian cuáles submanchas quedan atrás: el centro de masa final del Correntoso varía entre 10,0 y 11,9~km y su frente
+entre 13,7 y 15,3~km. El Pedregoso es más estable: 12,8--13,6 y 14,3--14,7~km. El cálculo es determinista en una misma
+máquina, y la tabla se guarda con la corrida para que la red entrenada se evalúe siempre sobre la misma base.
+\end{observacion}
+
+\subsection{Ancho: la mancha se encauza}
+Al nacer, la submancha tiene el ancho de la fuente ($\sigma_0=150$~m). A medida que recorre la ruta se angosta hasta
+$\sigma_c=50$~m:
+\begin{equation}
+  \sigma_k(t) = \sigma_c + (\sigma_0-\sigma_c)\,e^{-D_k(t)/L},\qquad L=500~\mathrm{m}. \label{eq:sigma}
+\end{equation}
+El valor de $\sigma_c$ es un \textbf{supuesto} que fija el espesor de la base y, con él, su velocidad y su alcance. Con
+$\sigma=150$~m durante todo el recorrido, la base se detiene a 5--7~km. Con manchas alargadas a lo largo del cauce
+($\sigma_\parallel=200$--400~m) queda más delgada y el Correntoso se detiene a unos 6,6~km. Desde el paso~23 la mancha es
+una elipse, angosta a lo ancho del cauce (sección~\ref{sec:elipses}).
+
+\subsection{Campos de la base}
+Con el centro $\vect{c}_k(t)=\vect{P}(D_k(t))$ y su velocidad $\dot{\vect{c}}_k$, se definen
+\begin{align}
+  h_b(\x,t) &= \sum_k m_k(t)\,\Normal_2\bigl(\x-\vect{c}_k(t);\sigma_k(t)\bigr), \label{eq:hb}\\
+  \q_b(\x,t) &= \sum_k m_k(t)\,\Normal_2\bigl(\x-\vect{c}_k;\sigma_k\bigr)\left[\dot{\vect{c}}_k + \frac{\dot\sigma_k}{\sigma_k}\bigl(\x-\vect{c}_k\bigr)\right],
+  \label{eq:qb}\\
+  S_b(\x,t) &= \sum_k \dot m_k(t)\,\Normal_2\bigl(\x-\vect{c}_k;\sigma_k\bigr), \qquad
+  \dot m_k = \frac{A_k}{\delta\sqrt{2\pi}}\exp\!\left(-\frac{(t-\tau_k)^2}{2\delta^2}\right). \label{eq:Sb}
+\end{align}
+$S_b$ es el término fuente de la EDP de masa en el paso~18. Durante el nacimiento la submancha está en la cabecera con
+$\sigma=\sigma_0$, así que $S_b$ tiene la forma de $h_{\mathrm{tot}}$ y el ritmo $G_b'$ (salvo el 0,1~\% que nace después de
+la salida). La velocidad de la base es $\uu_b=\q_b/h_b$: el promedio, ponderado por masa, de los campos de velocidad de cada
+submancha.
+
+\subsection{Exactitud}
+
+\begin{proposicion}[La base cumple la masa en forma exacta]
+\label{prop:exacta}
+Sean $m(t)>0$, $\vect{c}(t)$ y $\sigma(t)>0$ funciones derivables, $f(\x,t)=m\,\Normal_2(\x-\vect{c};\sigma)$ y
+$\vect{a}(\x,t)=\dot{\vect{c}}+(\dot\sigma/\sigma)(\x-\vect{c})$. Entonces
+\begin{equation}
+  \partial_t f + \nabla\cdot(f\,\vect{a}) = \dot m\,\Normal_2(\x-\vect{c};\sigma) \qquad\text{en todo } (\x,t).
+\end{equation}
+En consecuencia, $\partial_t h_b + \nabla\cdot\q_b = S_b$ en todo punto, porque la ecuación es lineal en $(h,\q)$.
+\end{proposicion}
+
+\begin{proof}
+Sea $\vect{r}=\x-\vect{c}$ y $\rho=|\vect{r}|$. Como $f=\frac{m}{2\pi\sigma^2}e^{-\rho^2/(2\sigma^2)}$,
+\[
+  \frac{\partial_t f}{f} = \frac{\dot m}{m} - \frac{2\dot\sigma}{\sigma} + \frac{\rho^2\dot\sigma}{\sigma^3}
+      + \frac{\vect{r}\cdot\dot{\vect{c}}}{\sigma^2},
+\]
+donde el último término viene de $\partial_t\vect{r}=-\dot{\vect{c}}$. Además $\nabla f = -f\,\vect{r}/\sigma^2$ y
+$\nabla\cdot\vect{a}=2\dot\sigma/\sigma$ (en dos dimensiones). Entonces
+\[
+  \frac{\nabla\cdot(f\vect{a})}{f} = \frac{\nabla f\cdot\vect{a}}{f} + \nabla\cdot\vect{a}
+  = -\frac{\vect{r}\cdot\dot{\vect{c}}}{\sigma^2} - \frac{\rho^2\dot\sigma}{\sigma^3} + \frac{2\dot\sigma}{\sigma}.
+\]
+Al sumar, todo se cancela salvo $\dot m/m$, de modo que $\partial_t f+\nabla\cdot(f\vect{a})=\dot m\,f/m$.
+\end{proof}
+
+\begin{observacion}
+La prueba no usa ninguna propiedad de la trayectoria $D_k(t)$: la base cumple la masa sea cual sea la ley de velocidad. La
+física de la ecuación~\eqref{eq:pcm} solo decide \emph{por dónde y cuándo} va la masa; la conservación la garantiza la
+construcción. Con interpolación lineal de las tablas, $\dot{\vect{c}}$ y $\dot\sigma$ se calculan con la misma derivada que usa
+la diferenciación automática, así que la identidad se mantiene también en el código. Numéricamente, el residuo
+$|\partial_t h_b+\nabla\cdot\q_b-S_b|$ es $1{,}3\times10^{-5}$ veces la escala de la EDP de masa.
+\end{observacion}
+
+\subsection{Elipses angostas por el fondo del cauce (paso 23)}
+\label{sec:elipses}
+\paragraph{Motivo.} En el paso~22 entrenado, en secciones transversales cada 500~m, el área mojada (145--256~m$^2$ entre 3 y
+5~km del cráter) y el caudal máximo (1\,100--2\,800~m$^3$/s) eran del orden de los medidos por Vera Rivadeneira (2018): C4,
+298~m$^2$ y 5\,057~m$^3$/s; P2, 236~m$^2$ y 3\,007~m$^3$/s. Pero el ancho mojado era de 210--330~m, contra canales de
+19--67~m. Por eso el espesor máximo era de 1,0--1,9~m, contra marcas de 2--7,4~m (área/ancho en C4: 4,5~m). El volumen
+estaba; sobraba ancho. Con el espesor también se explica la velocidad. En la ecuación~\eqref{eq:pcm}, el régimen turbulento
+da $U\approx\sqrt{\xi h S}$. En C4 (pendiente 5,7$^\circ$, $\xi=500$~m\,s$^{-2}$) eso es 8,7~m/s con $h=1{,}5$~m (el modelo
+da 8,2) y 15~m/s con $h=4{,}5$~m (Vera: 16,95).
+
+\paragraph{Elipse orientada con la ruta.} La submancha deja de ser redonda: tiene $\sigma$ a lo largo de la ruta (la de
+\eqref{eq:sigma}) y $\sigma_n$ a lo ancho, que pasa de $\sigma_0$ a $\sigma_{n,c}=20$~m con la misma ley. Con $\vect{t}=(\cos
+\vartheta,\sin\vartheta)$ la tangente suavizada de la ruta en el centro, $\vect{n}=(-\sin\vartheta,\cos\vartheta)$ y
+$R(\vartheta)=[\vect{t}\ \vect{n}]$,
+\begin{equation}
+  \Sigma_k = R(\vartheta_k)\,\operatorname{diag}(\sigma_k^2,\sigma_{n,k}^2)\,R(\vartheta_k)^{\mathsf T},\qquad
+  f_k = m_k\,\Normal_2(\x-\vect{c}_k;\Sigma_k). \label{eq:elipse}
+\end{equation}
+El ángulo $\vartheta_k(t)$ se interpola entre los nodos de la ruta igual que la posición, de modo que gira a
+$\dot\vartheta_k=\Delta\vartheta\,\dot D_k/\Delta s$. Con $a=\vect{r}\cdot\vect{t}$ y $b=\vect{r}\cdot\vect{n}$ las
+coordenadas a lo largo y a lo ancho ($\vect{r}=\x-\vect{c}_k$), el campo de velocidad de la submancha es
+\begin{equation}
+  \vect{a}_k = \dot{\vect{c}}_k + \dot\vartheta_k\,J\vect{r} + \frac{\dot\sigma_k}{\sigma_k}\,a\,\vect{t}
+             + \frac{\dot\sigma_{n,k}}{\sigma_{n,k}}\,b\,\vect{n},\qquad J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}. \label{eq:aelipse}
+\end{equation}
+
+\begin{proposicion}[La elipse que gira también cumple la masa exacta]
+\label{prop:elipse}
+Sean $m(t)$, $\vect{c}(t)$ y $\Sigma(t)$ (simétrica, definida positiva) derivables, y $A(t)$ una matriz con
+$\dot\Sigma=A\Sigma+\Sigma A^{\mathsf T}$. Con $f=m\,\Normal_2(\x-\vect{c};\Sigma)$ y $\vect{a}=\dot{\vect{c}}+A(\x-\vect{c})$ vale
+$\partial_t f+\nabla\cdot(f\vect{a})=\dot m\,f/m$. La matriz de \eqref{eq:aelipse},
+$A=\dot\vartheta J+R\operatorname{diag}(\dot\sigma/\sigma,\dot\sigma_n/\sigma_n)R^{\mathsf T}$, cumple esa condición para
+$\Sigma$ de \eqref{eq:elipse}.
+\end{proposicion}
+
+\begin{proof}
+Con $\log f=\log m-\log 2\pi-\tfrac12\log\det\Sigma-\tfrac12\vect{r}^{\mathsf T}\Sigma^{-1}\vect{r}$,
+$\tfrac{\dd}{\dd t}\Sigma^{-1}=-\Sigma^{-1}\dot\Sigma\Sigma^{-1}$ y $\partial_t\vect{r}=-\dot{\vect{c}}$:
+\[
+  \frac{\partial_t f}{f}=\frac{\dot m}{m}-\tfrac12\operatorname{tr}(\Sigma^{-1}\dot\Sigma)
+     +\vect{r}^{\mathsf T}\Sigma^{-1}\dot{\vect{c}}+\tfrac12\,\vect{r}^{\mathsf T}\Sigma^{-1}\dot\Sigma\,\Sigma^{-1}\vect{r}.
+\]
+Como $\nabla f=-f\,\Sigma^{-1}\vect{r}$ y $\nabla\cdot\vect{a}=\operatorname{tr}A$,
+$\nabla\cdot(f\vect{a})/f=-\vect{r}^{\mathsf T}\Sigma^{-1}(\dot{\vect{c}}+A\vect{r})+\operatorname{tr}A$. Al sumar se cancela
+$\dot{\vect{c}}$. Con $\dot\Sigma=A\Sigma+\Sigma A^{\mathsf T}$ queda $\operatorname{tr}(\Sigma^{-1}\dot\Sigma)=2\operatorname{tr}A$ y
+$\tfrac12\vect{r}^{\mathsf T}\Sigma^{-1}\dot\Sigma\Sigma^{-1}\vect{r}=\vect{r}^{\mathsf T}\Sigma^{-1}A\vect{r}$, así que solo queda
+$\dot m/m$. Para la segunda parte, sea $D=\operatorname{diag}(\sigma^2,\sigma_n^2)$. Como $\dot R=\dot\vartheta JR$,
+$\dot\Sigma=\dot\vartheta(J\Sigma-\Sigma J)+R\dot DR^{\mathsf T}$. Por otro lado,
+$(\dot\vartheta J)\Sigma+\Sigma(\dot\vartheta J)^{\mathsf T}=\dot\vartheta(J\Sigma-\Sigma J)$, porque $J^{\mathsf T}=-J$, y
+$RGR^{\mathsf T}\Sigma+\Sigma RGR^{\mathsf T}=R(GD+DG)R^{\mathsf T}=R\dot DR^{\mathsf T}$ con
+$G=\operatorname{diag}(\dot\sigma/\sigma,\dot\sigma_n/\sigma_n)$.
+\end{proof}
+
+Con $\sigma_n=\sigma$ el giro no cambia la densidad: $J\vect{r}$ es tangente a los círculos. La rama redonda del código
+(pasos 18--22) omite ese término y da el mismo $h_b$. En el código, el residuo relativo es $1$--$3\times10^{-7}$, y $\int h_b$ en
+una grilla de 5~m da $6{,}9998\times10^5$~m$^3$ contra $7\times10^5$ nacidos (prueba ``base: volumen integrado''; la identidad
+local no ve la normalización, porque $c\,\Normal_2$ también la cumple). En la cinemática \eqref{eq:pcm}, el espesor de la base
+sobre el eje pasa a ser $\sum_j m_j\,e^{-(D_k-D_j)^2/2\sigma_j^2}/(2\pi\sigma_j\sigma_{n,j})$, 2,5 veces el del paso~22.
+
+\paragraph{La ruta por el fondo del cauce.} Una elipse de 20~m sobre el eje de los mapas de 2015 puede quedar en la ladera.
+La ruta se corre al fondo del cauce del DEM que ve la PINN:
+\begin{itemize}
+  \item En cada nodo (cada 25~m) se toma la sección a $\pm100$~m y, en cada punto, la profundidad del cauce local: el mínimo
+        entre el máximo a la izquierda y el máximo a la derecha en 50~m, menos la cota. Vale 0 en una ladera.
+  \item El camino maximiza la profundidad sumada, con un costo de 0,02~m por m$^2$ de corrimiento lateral entre nodos y
+        0,01~m por metro de distancia al eje. Se resuelve por programación dinámica. La cabecera no se mueve.
+  \item Ese DEM pasa a suavizarse con $\sigma=20$~m en una grilla de 10~m. Con 50~m, los cauces que en el DEM crudo miden
+        25--90~m quedaban 1,5--3 veces más anchos. El cráter, los ejes, las rutas de máxima pendiente, la pendiente de
+        referencia, las secciones y el indicador de valle siguen en el DEM de 50~m y no cambian.
+\end{itemize}
+\textbf{Límite del dato:} el DEM ALOS de 12,5~m proviene de datos de $\sim$30~m. A $\pm100$~m del eje muestra un cauce de
+$\geq2$~m de profundidad solo en el 40--52~\% de la ruta. La ruta corrida queda encajada en el 34--49~\% (sobre el eje, 22--30~\%).
+En el resto, el ancho de 20~m es un supuesto: representa un cauce que el DEM no resuelve y que Vera midió de 19--67~m.
+
+\paragraph{Base sola.} Entre 3 y 6~km del cráter, el espesor máximo es de 2,4--3,4~m y la velocidad en el caudal máximo de
+12--15~m/s. Los centros de masa finales quedan en 12,9 (Correntoso), 13,4 (Pedregoso$\to$Turbio) y 17,3~km (Turbio), contra
+10,0, 9,7 y 14,7~km en el paso~22. La base no deja depósito a lo largo del camino: cada submancha lleva su masa hasta donde se
+detiene. Vera mide 1,4--2,0~m a 4--5~km del cráter, y eso tendrá que hacerlo la red o un paso posterior.
+
+\subsection{La red como corrección de la base}
+El ansatz del paso~18 es
+\begin{align}
+  h &= \operatorname{softplus}\!\bigl(\operatorname{softplus}^{-1}(h_b) + \omega\,h_{\mathrm{raw}}\,h_{\mathrm{scale}}\bigr), &
+  \uu &= \frac{\q_b}{h_b+\varepsilon} + \omega\,\uu_{\mathrm{raw}}\,u_{\mathrm{scale}}, \nonumber\\
+  C &= C_{\max}\,\mathrm{sigmoid}\!\bigl(\operatorname{logit}(C_{\mathrm{mat}}/C_{\max}) + \omega\,C_{\mathrm{raw}}\bigr), &
+  p &= g\,h\,\bigl[\rho_f + (\rho_m-\rho_f)\,\mathrm{sigmoid}(s_0+\omega\,p_{\mathrm{raw}})\bigr],
+\end{align}
+con $\varepsilon=10^{-6}$~m. Con la última capa en cero, la red es exactamente la base: cumple la masa con su fuente y
+$h(\x,0)=0$. La concentración de la base es uniforme, $C_{\mathrm{mat}}=0{,}6$ (la del centro de la fuente original). Así
+$\partial_tC+\uu\cdot\nabla C=0$ se cumple también con la base moviéndose. Con $C_0(\x)$ variable, la EDP de $C$
+castigaría el transporte.
+
+\subsection{Restricciones integrales respecto de la base}
+En \eqref{eq:ER} la referencia pasa a ser la base, en volumen y en caudal:
+\begin{equation}
+  E_R^{b} = \sum_{j\in R}\bigl(h-h_b\bigr)(\x_j,t)\,\Delta A_j
+          + \int_0^t\!\!\sum_{k\in\partial R}\bigl(h\,\uu-\q_b\bigr)\cdot\nn\,\Delta s_k\dd t'. \label{eq:ERb}
+\end{equation}
+
+\begin{proposicion}[Equivalencia]
+En el continuo, $E_R^{b}=E_R^{S_b}$ para todo campo $(h,\uu)$ y toda región $R$. Aquí $E_R^{S_b}$ es la masa creada en $R$
+respecto de la fuente $S_b$:
+$E_R^{S_b}=\int_R h\dd A+\int_0^t\!\oint_{\partial R}h\uu\cdot\nn-\int_0^t\!\int_R S_b$.
+\end{proposicion}
+
+\begin{proof}
+$E_R^{b}=E_R^{S_b}-\bigl[\int_R h_b\dd A+\int_0^t\oint_{\partial R}\q_b\cdot\nn-\int_0^t\int_R S_b\bigr]$. El corchete es cero:
+basta integrar en $R\times[0,t]$ la identidad de la Proposición~\ref{prop:exacta} y usar el teorema de la divergencia junto con
+$h_b(\x,0)=0$.
+\end{proof}
+
+La restricción, por lo tanto, mide lo mismo que antes: la masa que la red crea o destruye. Lo que cambia es \emph{qué estado da
+cero sin ruido}. Con la red igual a la base, $E^{b}_R=0$ exacto para cualquier sorteo de puntos: el $10^{-10}$ de las pruebas
+es redondeo. La masa quieta en las cabeceras, en cambio, sigue conservando masa, pero ahora la cuadratura la mide con ruido.
+\textbf{El transporte pasó a ser el cero de las restricciones.}
+
+\subsection{Implementación}
+\begin{itemize}
+  \item \textbf{Máscara.} $h_b$, $\q_b$ y $S_b$ solo se calculan en los puntos a menos de $6\sigma_0=900$~m de alguna ruta;
+        más lejos, la gaussiana es menor que $10^{-8}$ de su máximo. Sin la máscara, una sola matriz de
+        $628\,000\times192$ llenaba los 16~GiB de la GPU.
+  \item \textbf{Costo.} 0,32~s por época (paso~17: 0,21~s) y un pico de GPU de unos 10,6~GiB.
+  \item \textbf{Evaluación (scorecard).} Con la base se evalúan instantes cada 5~s y los círculos de los discos llevan un
+        punto cada 20~m. Una submancha de 50~m que cruza una cara a 5--7~m/s pasa en unos 10~s: con la resolución anterior,
+        la base exacta reprobaba discos y bloques.
+  \item \textbf{Código.} \texttt{lahar/transporte.py} (clase \texttt{BaseTransporte}), activado con
+        \texttt{BASE\_TRANSPORTE=True}; parámetros \texttt{TR\_*} en \texttt{config.py}.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\IfFileExists{../corridas/paso18_base_transporte/base_transporte.png}{%
+  \includegraphics[width=\textwidth]{../corridas/paso18_base_transporte/base_transporte.png}}{%
+  \fbox{\parbox{0.9\textwidth}{\centering Figura \texttt{corridas/paso18\_base\_transporte/base\_transporte.png}}}}
+\caption{Base de transporte del paso~18. Izquierda: $h_b$ en cuatro instantes. Derecha arriba: distancia desde el cráter de
+cada submancha (el grosor indica su masa). Derecha abajo: fondo del cauce y depósito final de la base.}
+\end{figure}
+
+%======================================================================================================================
+\section{Resultados del paso 18}
+%======================================================================================================================
+
+\begin{table}[ht]
+\centering
+\caption{Paso 18 entrenado (6\,000 épocas) y la base sola.}
+\label{tab:resultados}
+\begin{tabular}{lll}
+\toprule
+Magnitud & Red entrenada & Base (red en cero) \\
+\midrule
+Masa final / $V_0$ & 1,004 & 1,000 \\
+Balance global (peor) & 1,092 a $t=1\,145$~s & 1,010 \\
+Frente máximo & 14,6~km & 14,3--15,3~km \\
+Masa a más de 8~km al final & $\approx0{,}85$ & 0,85 \\
+$\int|h-h_b|\dd A/\int h_b\dd A$ al final & 0,016 & 0 \\
+$|\uu|$ en lo mojado, fase de flujo (p50 / p90) & 3,3--6,3 / 6--9~m/s & 4--6,6 / 7--9,6~m/s \\
+$C$ en lo mojado, 600--1\,200~s (p50) & 0,03--0,05 & 0,60 \\
+$\lambda=p/(\rho_m g h)$ en lo mojado, 300--2\,400~s & $\approx1{,}0$ & 0,60 \\
+Scorecard & 4/8 & 7/8 \\
+Pérdida total (últimas 500 épocas) & $1{,}5\times10^3$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La masa baja por los dos cauces y se conserva. La red se aparta poco de la base, de modo que el recorrido y el alcance salen
+sobre todo del modelo cinemático de la Sección~\ref{sec:cinematica}. El nivel de pérdida ($\sim1{,}5\times10^3$) es el mismo de
+los pasos~16 y~17, donde la masa no se movía. El salto desde $\sim4\times10^2$ ocurrió en el paso~16, al pasar del anillo con
+$V_0=10^7$~m$^3$ a la fuente por cauces con $V_0=2{,}8\times10^5$~m$^3$: no se pueden comparar directamente.
+
+%======================================================================================================================
+\section{Limitaciones y trabajo pendiente}
+%======================================================================================================================
+\begin{enumerate}
+  \item \textbf{La red usa $C$ y $p$ para bajar la fricción.} En la fase de flujo, la red baja $C$ de 0,6 a 0,03--0,05 y sube
+        $\lambda$ hasta 1 (fluidización total). Eso reduce $\mu_{\mathrm{eff}}$ unas 5 veces (0,015 frente a 0,074).
+        \begin{itemize}
+          \item \emph{Por qué es barato.} Un $C$ uniforme más bajo no paga nada en la EDP de $C$, que solo ve gradientes, y la
+                relajación de $p$ es barata. Cambiar $h$ o $\uu$, en cambio, sí paga en las restricciones integrales respecto
+                de la base.
+          \item \emph{Por qué no es físico.} Sin erosión ni depósito (etapa~3), un material uniforme debería conservar su $C$.
+                $\lambda\approx1$ supera el $\lambda_{\mathrm{eq}}\le0{,}69$ que da \eqref{eq:cierre}.
+        \end{itemize}
+        En el paso~19 (\texttt{TR\_CIERRE\_FIJO}) la concentración queda fija, $C=C_{\mathrm{mat}}$, y $\lambda=p/(\rho_m g h)$
+        se acota al rango físico del cierre:
+        \begin{equation}
+          \lambda\in\Bigl[\frac{\rho_f}{\rho_m},\ \lambda_{\mathrm{eq,max}}\Bigr],\qquad
+          \lambda_{\mathrm{eq,max}} = \frac{\rho_f}{\rho_m}+\chi_p\Bigl(1-\frac{\rho_f}{\rho_m}\Bigr)\frac{C_{\mathrm{mat}}}{C_{\mathrm{mat}}+C_\ast}\approx0{,}70,
+        \end{equation}
+        que es el máximo de $p_{\mathrm{eq}}/(\rho_m g h)$ en \eqref{eq:cierre} cuando $|\uu|\to\infty$. Con $h=1$~m queda
+        $\mu_{\mathrm{eff}}\in[0{,}040;\,0{,}051]$, frente al 0,015 al que llegó la red del paso~18.
+  \item \textbf{Balance lateral.} El término que más pesa en el residuo de momento es la gravedad \emph{al través} del cauce:
+        2--3~m/s$^2$ RMS, de 40 a 60 veces la escala del residuo. Una mancha gaussiana se apoya en las laderas del cauce y su
+        superficie libre no queda horizontal de lado a lado ($g\nabla h\approx0{,}1$~m/s$^2$ frente a
+        $g\nabla z_b\approx2$--3~m/s$^2$). A lo largo del flujo, el empuje y la fricción sí quedan en el mismo orden.
+  \item \textbf{Depósitos quietos.} La fricción de Coulomb regularizada vale cero con $\uu=0$, así que un depósito en
+        pendiente deja la gravedad sin equilibrar: 1,2~m/s$^2$ de empuje frente a 0,2--0,5~m/s$^2$ de fricción.
+  \item \textbf{Velocidades y espesores bajos.}
+        \begin{itemize}
+          \item Velocidades típicas de 3--7~m/s frente a 12--16~m/s de Vera (2018). Con $\xi=500$~m/s$^2$ y espesores de
+                0,3--1,5~m, Voellmy no permite más.
+          \item Con los volúmenes mínimos de Vera et al.\ (2017) (Correntoso $3\times10^5$, Pedregoso $4\times10^5$~m$^3$) y
+                $\xi=1000$, la base sola llega a una mediana de 10~m/s y un p90 de 15,6~m/s a los 600~s, con espesores p90 de
+                1,5~m y máximos de 4--7~m.
+          \item Qué volumen usar es una decisión con los datos: los volúmenes de depósito de Vera (2018) o los de erosión
+                de Vera et al.\ (2017).
+          \item En el paso~20 se adoptan los volúmenes de Vera et al.\ (2017): $V_c=3\times10^5$ (Correntoso) y
+                $4\times10^5$~m$^3$ (Pedregoso), $V_0=7\times10^5$~m$^3$, con el tope de las compuertas igual al volumen de cada cauce.
+                Con la base sola, el caudal máximo en las compuertas pasa a 4\,804 y 5\,394~m$^3$/s, y el depósito final llega a
+                $\sim18$~m donde la base se detiene (todas las submanchas de un pulso frenan en el mismo quiebre de pendiente).
+          \item En el paso~21 también recibe fuente el Turbio alto: los $4\times10^5$~m$^3$ que Vera et al.\ (2017) reportan
+                para el Pedregoso junto con el Turbio se reparten en $2\times10^5$ y $2\times10^5$ (supuesto). Los primeros
+                $\sim$2--3~km del eje 2015 del Turbio cruzan una loma (la cota sube $\sim$110~m y no hay valle), así que su cabecera
+                se ubica 2,2~km aguas abajo del primer punto del eje (\texttt{FUENTE\_CABECERA\_S}), donde el fondo empieza a bajar.
+        \end{itemize}
+  \item \textbf{Duración.} La base deja de moverse cerca de los 7\,000~s: el último pulso es a 3\,130~s, más el viaje y las
+        re-movilizaciones. Para llegar a $\sim$9\,000~s (Johnson y Palma, 2015: unas 2,5~h) faltaría una cola de la fuente
+        (drenaje del agua de fusión) o flujos más lentos al final.
+  \item \textbf{Cuadratura del volumen.} Un punto al azar por celda de 275~m no resuelve manchas de 50~m. Cualquier diferencia
+        de la red con la base a esa escala se mide con mucho ruido, y eso también empuja a la red a quedarse cerca de la
+        base. Queda pendiente una subcuadratura densa a lo largo de las rutas.
+  \item \textbf{Interpretación.} Como la red se aparta solo un 2--5~\% de la base, el resultado debe presentarse como
+        \emph{modelo cinemático de Voellmy más corrección PINN}, y la métrica de apartamiento debe reportarse junto con los
+        resultados.
+\end{enumerate}
+
+%======================================================================================================================
+\section*{Parámetros}
+%======================================================================================================================
+\begin{table}[ht]
+\centering
+\caption{Parámetros del paso 18.}
+\label{tab:parametros}
+\begin{tabular}{llr}
+\toprule
+Símbolo & Descripción & Valor \\
+\midrule
+$V_c$ & volumen por cauce (Correntoso, Pedregoso) & $0{,}9\times10^5$, $1{,}9\times10^5$~m$^3$ \\
+$\x_c$ & cabeceras (desde el cráter) & $(-1331,1737)$, $(1977,2759)$~m \\
+$\sigma_0$ & radio de la mancha de la fuente & 150~m \\
+$t_r,\ \sigma_t$ & retardo y duración de cada pulso & 100~s, 40~s \\
+$K$ & submanchas por hora de pulso & 16 ($z\in[-2{,}75;2{,}75]$) \\
+$\delta$ & ancho del nacimiento de cada submancha & 7,3~s (sale $3\delta$ después) \\
+$\sigma_c,\ L$ & radio dentro del cauce y largo de encauzamiento & 50~m, 500~m \\
+--- & sección para el fondo, suavizado, prolongación & $\pm100$~m, 500~m, 3~km \\
+$C_{\mathrm{mat}}$ & concentración del material & 0,60 \\
+$\mu_0,\ \alpha_C,\ \alpha_p,\ C_0$ & fricción de Coulomb & 0,20; 1,2; 4,0; 0,45 \\
+$p_{\mathrm{ref}},\ \lambda_0,\ \tau_p,\ \chi_p$ & presión de poros & $10^4$~Pa; 0,60; 120~s; 0,35 \\
+$\xi,\ h_{\mathrm{dry}},\ H_{\mathrm{wet}}$ & Voellmy y regularización & 500~m/s$^2$; 0,05~m; 0,01~m \\
+$\rho_m,\ \rho_f,\ g$ & densidades y gravedad & 1\,800, 1\,000~kg/m$^3$; 9,81~m/s$^2$ \\
+$T_{\max}$ & duración simulada & 9\,000~s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================================================================
+\begin{thebibliography}{9}
+%======================================================================================================================
+\bibitem{iverson} Iverson, R. M. (1997). The physics of debris flows. \emph{Reviews of Geophysics}, 35(3), 245--296.
+\bibitem{jp} Johnson, J. B. y Palma, J. L. (2015). Lahar infrasound associated with Volcán Villarrica's 3 March 2015 eruption.
+  \emph{Geophysical Research Letters}, 42(15), 6324--6331.
+\bibitem{lagaris} Lagaris, I. E., Likas, A. y Fotiadis, D. I. (1998). Artificial neural networks for solving ordinary and
+  partial differential equations. \emph{IEEE Transactions on Neural Networks}, 9(5), 987--1000.
+\bibitem{perla} Perla, R., Cheng, T. T. y McClung, D. M. (1980). A two-parameter model of snow-avalanche motion.
+  \emph{Journal of Glaciology}, 26(94), 197--207.
+\bibitem{raissi} Raissi, M., Perdikaris, P. y Karniadakis, G. E. (2019). Physics-informed neural networks: a deep learning
+  framework for solving forward and inverse problems involving nonlinear partial differential equations. \emph{Journal of
+  Computational Physics}, 378, 686--707.
+\bibitem{vera17} Vera, F., Palma, J. L., Johnson, J. B. y Flores, N. (2017). Lahares generados por avalanchas mixtas durante la
+  erupción del 03 de marzo de 2015 en el Volcán Villarrica. Póster, 3GSEV.
+\bibitem{vera18} Vera Rivadeneira (2018). \emph{Origen, transporte y emplazamiento de lahares y avalanchas mixtas generadas en
+  la erupción del 03 de marzo de 2015 en el Volcán Villarrica}. Memoria de título, Universidad de Concepción (profesor
+  patrocinante J. L. Palma). [Completar nombre del autor.]
+\bibitem{voellmy} Voellmy, A. (1955). Über die Zerstörungskraft von Lawinen. \emph{Schweizerische Bauzeitung}, 73.
+\end{thebibliography}
+
+\end{document}
