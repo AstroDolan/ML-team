@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.10)  2 NOV 2026 13:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.10)  7 DEC 2026 23:10
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**main.tex
-(./main.tex
+**c:/Users/djara/OneDrive/Documents/ML-team/LaTeX/FormatoTesis/main.tex
+(c:/Users/djara/OneDrive/Documents/ML-team/LaTeX/FormatoTesis/main.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
 (./tesisUsach.cls
@@ -1815,7 +1815,7 @@ Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'spanish'.
-LaTeX Font Info:    Trying to load font information for T1+qhv on input line 18.
+LaTeX Font Info:    Trying to load font information for T1+qhv on input line 21.
  (c:/texlive/2026/texmf-dist/tex/latex/tex-gyre/t1qhv.fd
 File: t1qhv.fd 2009/09/25 v1.2 font definition file for T1/qhv
 )
@@ -1831,24 +1831,24 @@ LaTeX Info: Redefining \% on input line 22.
  (./Secciones/a1_Resumen.aux) (./Secciones/a2_Abstract.aux) (./Capitulos/00_Introduccion.aux) (./Capitulos/01_Capitulo1.aux) (./Capitulos/02_Capitulo2.aux) (./Capitulos/03_Capitulo3.aux) (./Capitulos/0a_Conclusiones.aux))
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
  (c:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count603
@@ -1868,9 +1868,9 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (c:/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-LaTeX Info: Redefining \. on input line 18.
-LaTeX Info: Redefining \% on input line 18.
-Package hyperref Info: Link coloring ON on input line 18.
+LaTeX Info: Redefining \. on input line 21.
+LaTeX Info: Redefining \% on input line 21.
+Package hyperref Info: Link coloring ON on input line 21.
  (./main.out) (./main.out)
 \@outlinefile=\write8
 \openout8 = `main.out'.
@@ -1921,28 +1921,28 @@ Couldn't patch \deferred@thm@head!
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 18.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 21.
 (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 18.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 21.
  (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-<./Figuras/logoUsach.png, id=242, 1037.8775pt x 1037.8775pt>
+<./Figuras/logoUsach.png, id=250, 1037.8775pt x 1037.8775pt>
 File: ./Figuras/logoUsach.png Graphic file (type png)
 <use ./Figuras/logoUsach.png>
-Package pdftex.def Info: ./Figuras/logoUsach.png  used on input line 18.
+Package pdftex.def Info: ./Figuras/logoUsach.png  used on input line 21.
 (pdftex.def)             Requested size: 85.01495pt x 85.01147pt.
 Package microtype Info: Patching varwidth to enable character protrusion.
 \MT@vwid@leftmargin=\dimen380
 \MT@vwid@rightmargin=\dimen381
-LaTeX Info: Redefining \microtypecontext on input line 18.
-Package microtype Info: Applying patch `item' on input line 18.
-Package microtype Info: Applying patch `toc' on input line 18.
-Package microtype Info: Applying patch `eqnum' on input line 18.
-Package microtype Info: Applying patch `verbatim' on input line 18.
-LaTeX Info: Redefining \microtypesetup on input line 18.
+LaTeX Info: Redefining \microtypecontext on input line 21.
+Package microtype Info: Applying patch `item' on input line 21.
+Package microtype Info: Applying patch `toc' on input line 21.
+Package microtype Info: Applying patch `eqnum' on input line 21.
+Package microtype Info: Applying patch `verbatim' on input line 21.
+LaTeX Info: Redefining \microtypesetup on input line 21.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1962,11 +1962,11 @@ Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verbat
 ) (c:/texlive/2026/texmf-dist/tex/latex/translations/translations-basic-dictionary-spanish.trsl
 File: translations-basic-dictionary-spanish.trsl (spanish translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `spanish'. on input line 18.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `spanish'. on input line 21.
  (c:/texlive/2026/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 18.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 21.
 Package biblatex Info: Trying to load language 'spanish'...
 Package biblatex Info: ... file 'spanish.lbx' found.
  (c:/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/spanish.lbx
@@ -1985,8 +1985,8 @@ Package biblatex Info: Automatic encoding selection.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main.bbl' found.
  (./main.bbl)
-Package biblatex Info: Reference section=0 on input line 18.
-Package biblatex Info: Reference segment=0 on input line 18.
+Package biblatex Info: Reference section=0 on input line 21.
+Package biblatex Info: Reference segment=0 on input line 21.
 
 Package pgfplots notification 'compat/show suggested version=true': document has been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
@@ -2000,12 +2000,12 @@ Package babel Info: Main language set to 'spanish'.
 \openout3 = `main.ist'.
 
 {c:/texlive/2026/texmf-dist/fonts/enc/dvips/tex-gyre/q-ec.enc} <./Figuras/logoUsach.png>]
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 24.
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 27.
  (c:/texlive/2026/texmf-dist/tex/latex/inconsolata/t1zi4.fd
 File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 12.0pt on input line 24.
+(Font)              scaled to size 12.0pt on input line 27.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
@@ -2057,6 +2057,11 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
+
+Overfull \hbox (18.34009pt too wide) in paragraph at lines 15--15
+ [][] [][][]\T1/qhv/m/n/12 (-20) Grupos de prue-bas de la im-ple-men-ta-ción, eje-cu-ta-das an-tes de ca-da en-tre-na-mien-to.[][] [][]  
+ []
+
 )
 \tf@lot=\write10
 \openout10 = `main.lot'.
@@ -2069,14 +2074,19 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
-)
-\tf@lof=\write11
-\openout11 = `main.lof'.
-
  [6
 
 
 ]
+Overfull \hbox (7.26959pt too wide) in paragraph at lines 21--21
+ \T1/qhv/m/n/12 (-20) con [[][]69[][]] (fran-jas gri-ses y pun-tos). Lí-neas con-ti-nuas: PINN; lí-neas seg-men-ta-das: 
+ []
+
+)
+\tf@lof=\write11
+\openout11 = `main.lof'.
+
+ [7]
 \openout2 = `Capitulos/00_Introduccion.aux'.
 
  (./Capitulos/00_Introduccion.tex
@@ -2109,7 +2119,7 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
  (./Capitulos/01_Capitulo1.tex
 Cap\'{\i }tulo 1.
-<./Figuras/esquema_neurona.jpeg, id=441, 1606.0pt x 1085.05376pt>
+<./Figuras/esquema_neurona.jpeg, id=519, 1606.0pt x 1085.05376pt>
 File: ./Figuras/esquema_neurona.jpeg Graphic file (type jpg)
 <use ./Figuras/esquema_neurona.jpeg>
 Package pdftex.def Info: ./Figuras/esquema_neurona.jpeg  used on input line 18.
@@ -2127,12 +2137,12 @@ pdfTeX warning (font expansion): font should be expanded before its first use
 
 
 ] [6 <./Figuras/esquema_neurona.jpeg>]
-<./Figuras/neurona.jpeg, id=465, 1606.0pt x 1136.245pt>
+<./Figuras/neurona.jpeg, id=541, 1606.0pt x 1136.245pt>
 File: ./Figuras/neurona.jpeg Graphic file (type jpg)
 <use ./Figuras/neurona.jpeg>
 Package pdftex.def Info: ./Figuras/neurona.jpeg  used on input line 72.
 (pdftex.def)             Requested size: 401.47125pt x 284.04321pt.
-<./Figuras/feedforward.jpeg, id=467, 1606.0pt x 986.68625pt>
+<./Figuras/feedforward.jpeg, id=543, 1606.0pt x 986.68625pt>
 File: ./Figuras/feedforward.jpeg Graphic file (type jpg)
 <use ./Figuras/feedforward.jpeg>
 Package pdftex.def Info: ./Figuras/feedforward.jpeg  used on input line 88.
@@ -2156,13 +2166,13 @@ Overfull \hbox (14.90857pt too wide) in paragraph at lines 113--114
  []
 
 [10]
-<./Figuras/relu.png, id=512, 505.89pt x 361.35pt>
+<./Figuras/relu.png, id=588, 505.89pt x 361.35pt>
 File: ./Figuras/relu.png Graphic file (type png)
 <use ./Figuras/relu.png>
 Package pdftex.def Info: ./Figuras/relu.png  used on input line 161.
 (pdftex.def)             Requested size: 377.85402pt x 269.89806pt.
  [11]
-<./Figuras/sigmoid.png, id=525, 505.89pt x 361.35pt>
+<./Figuras/sigmoid.png, id=600, 505.89pt x 361.35pt>
 File: ./Figuras/sigmoid.png Graphic file (type png)
 <use ./Figuras/sigmoid.png>
 Package pdftex.def Info: ./Figuras/sigmoid.png  used on input line 185.
@@ -2173,7 +2183,7 @@ Overfull \hbox (12.31952pt too wide) in paragraph at lines 242--244
  []
 
 [14] [15] [16]
-<./Figuras/pdeloss.jpeg, id=601, 1606.0pt x 1136.245pt>
+<./Figuras/pdeloss.jpeg, id=678, 1606.0pt x 1136.245pt>
 File: ./Figuras/pdeloss.jpeg Graphic file (type jpg)
 <use ./Figuras/pdeloss.jpeg>
 Package pdftex.def Info: ./Figuras/pdeloss.jpeg  used on input line 363.
@@ -2189,19 +2199,19 @@ Cap\'{\i }tulo 2.
 
 
 ]
-<figuras/esquema_volcan.jpeg, id=623, 1204.5pt x 1413.28pt>
+<figuras/esquema_volcan.jpeg, id=699, 1204.5pt x 1413.28pt>
 File: figuras/esquema_volcan.jpeg Graphic file (type jpg)
 <use figuras/esquema_volcan.jpeg>
 Package pdftex.def Info: figuras/esquema_volcan.jpeg  used on input line 25.
 (pdftex.def)             Requested size: 330.61957pt x 387.93079pt.
  [19 <./Figuras/esquema_volcan.jpeg>] [20]
-<figuras/esquemalahar.jpeg, id=652, 1606.0pt x 1169.36874pt>
+<figuras/esquemalahar.jpeg, id=727, 1606.0pt x 1169.36874pt>
 File: figuras/esquemalahar.jpeg Graphic file (type jpg)
 <use figuras/esquemalahar.jpeg>
 Package pdftex.def Info: figuras/esquemalahar.jpeg  used on input line 63.
 (pdftex.def)             Requested size: 377.85402pt x 275.12286pt.
  [21 <./Figuras/esquemalahar.jpeg>]
-<figuras/Volcanvillarrica.png, id=661, 844.95676pt x 597.432pt>
+<figuras/Volcanvillarrica.png, id=736, 844.95676pt x 597.432pt>
 File: figuras/Volcanvillarrica.png Graphic file (type png)
 <use figuras/Volcanvillarrica.png>
 Package pdftex.def Info: figuras/Volcanvillarrica.png  used on input line 77.
@@ -2233,31 +2243,112 @@ Cap\'{\i }tulo 3.
 
 
 
-]
-Overfull \hbox (22.98082pt too wide) in paragraph at lines 76--77
-[]\T1/qhv/b/n/12 (-20) Dilatancia: \T1/qhv/m/n/12 (-20) la mez-cla pue-de ex-pan-dir-se o con-traer-se se-gún el es-ta-do de em-pa-que-ta-mien-to
+] [26] [27]
+Overfull \hbox (2.4329pt too wide) in paragraph at lines 110--111
+\T1/qhv/m/n/12 (-20) con-ser-va-ción de la ma-sa, la con-ser-va-ción del mo-men-tum en las dos di-rec-cio-nes ho-ri-zon-ta-les,
+ []
+
+[28] [29] [30] [31] [32] [33]
+Overfull \hbox (5.02922pt too wide) detected at line 317
+[][][]\OML/cmm/m/it/12 h[] \OT1/cmr/m/n/12 = [] \OML/cmm/m/it/12 m[] \OMS/cmsy/m/n/12 N[]\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/bx/n/12 c[]\OT1/cmr/m/n/12 ; ^^F[])\OML/cmm/m/it/12 ;  \OT1/cmr/bx/n/12 q[] \OT1/cmr/m/n/12 = [] \OML/cmm/m/it/12 m[] \OMS/cmsy/m/n/12 N[]\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/bx/n/12 c[]\OT1/cmr/m/n/12 ; ^^F[]) \OT1/cmr/bx/n/12 a[]\OML/cmm/m/it/12 ;  S[] \OT1/cmr/m/n/12 = [] [] \OMS/cmsy/m/n/12 N[]\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/bx/n/12 c[]\OT1/cmr/m/n/12 ; ^^F[])\OML/cmm/m/it/12 ;
+ []
+
+[34]
+Overfull \hbox (13.73994pt too wide) in paragraph at lines 322--325
+\T1/qhv/m/n/12 (-20) de-ri-van-do di-rec-ta-men-te la gaus-sia-na. En con-se-cuen-cia, la ba-se con-ser-va la ma-sa exac-ta-men-te
+ []
+
+[35]
+Overfull \hbox (0.76552pt too wide) in paragraph at lines 362--403
+ [][] 
+ []
+
+[36] [37] [38]
+<./Figuras/mapa_dominio.png, id=959, 1226.3663pt x 606.51207pt>
+File: ./Figuras/mapa_dominio.png Graphic file (type png)
+<use ./Figuras/mapa_dominio.png>
+Package pdftex.def Info: ./Figuras/mapa_dominio.png  used on input line 468.
+(pdftex.def)             Requested size: 472.31573pt x 233.58653pt.
+ [39] [40 <./Figuras/mapa_dominio.png>] [41] [42]
+Overfull \hbox (0.77272pt too wide) in paragraph at lines 516--540
+ [][] 
+ []
+
+[43]
+<./Figuras/secciones_control.png, id=1025, 782.18378pt x 902.81908pt>
+File: ./Figuras/secciones_control.png Graphic file (type png)
+<use ./Figuras/secciones_control.png>
+Package pdftex.def Info: ./Figuras/secciones_control.png  used on input line 561.
+(pdftex.def)             Requested size: 401.47125pt x 463.39346pt.
+ [44] [45 <./Figuras/secciones_control.png>] [46]
+Overfull \hbox (8.7673pt too wide) in paragraph at lines 618--619
+[]\T1/qhv/m/n/12 (-20) la ele-va-ción del te-rreno $[]$ y el in-di-ca-dor de va-lle $[]$ (Sec-ción [][]3.3.2[][]), am-bos es-tan-da-ri-za-dos
+ []
+
+[47]
+Overfull \hbox (26.33673pt too wide) in paragraph at lines 625--626
+[] []\T1/qhv/b/n/12 (-20) Ca-rac-te-rís-ti-cas de Fou-rier.[] \T1/qhv/m/n/12 (-20) Las re-des neu-ro-na-les tien-den a apren-der pri-me-ro las com-po-nen-tes
  []
 
 
-Overfull \hbox (10.74072pt too wide) in paragraph at lines 92--93
-[]\T1/qhv/m/n/12 (-20) Componentes de las ve-lo-ci-da-des pro-me-dia-das en pro-fun-di-dad $\OML/cmm/m/it/12 u\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x; y; t\OT1/cmr/m/n/12 ) $ \T1/qhv/m/n/12 (-20) y $ \OML/cmm/m/it/12 v\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x; y; t\OT1/cmr/m/n/12 ) (\OML/cmm/m/it/12 m=s\OT1/cmr/m/n/12 )$ 
+Overfull \hbox (6.63734pt too wide) in paragraph at lines 634--635
+[] []\T1/qhv/b/n/12 (-20) Ca-pas ocul-tas y ac-ti-va-ción.[] \T1/qhv/m/n/12 (-20) Ca-da ca-pa ocul-ta apli-ca la trans-for-ma-ción de la Ecua-ción []
  []
 
-[26] [27] [28] [29]
+[48] [49] [50]
+Overfull \hbox (6.10942pt too wide) in paragraph at lines 715--717
+\T1/qhv/m/n/12 (-20) donde $\OML/cmm/m/it/12 e$ \T1/qhv/m/n/12 (-20) re-co-rre las cin-co ecua-cio-nes del sis-te-ma (ma-sa, las dos com-po-nen-tes del mo-men-tum,
+ []
 
-LaTeX Warning: Reference `eq:presion_poros' on page 30 undefined on input line 326.
+[51]
+Overfull \hbox (1.09991pt too wide) detected at line 728
+[][][]\OMS/cmsy/m/n/12 L[]\OT1/cmr/m/n/12 ([]) = [] [] \OML/cmm/m/it/12 w[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 h[]\OT1/cmr/m/n/12 ) [][](\OML/cmm/m/it/12 t[]; \OT1/cmr/bx/n/12 x[]\OT1/cmr/m/n/12 )[][]\OML/cmm/m/it/12 ;  w[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 h\OT1/cmr/m/n/12 ) = []
+ []
 
+[52] [53] [54]
+Overfull \hbox (14.09944pt too wide) in paragraph at lines 850--852
+\T1/qhv/m/n/12 (-20) va-rias es-ca-las o com-por-ta-mien-to caó-ti-co [[][]84[][]][][[][]86[][]]. El lahar reúne va-rias de es-tas ca-rac-te-rís-ti-cas
+ []
 
-LaTeX Warning: Reference `eq:presion_poros' on page 30 undefined on input line 335.
+[55] [56] [57] [58] [59] [60] [61] [62] [63] [64]
+<./Figuras/res_perdidas.png, id=1241, 1319.76138pt x 1148.53708pt>
+File: ./Figuras/res_perdidas.png Graphic file (type png)
+<use ./Figuras/res_perdidas.png>
+Package pdftex.def Info: ./Figuras/res_perdidas.png  used on input line 1023.
+(pdftex.def)             Requested size: 472.31573pt x 411.03703pt.
+<./Figuras/res_inundacion.png, id=1244, 1265.28093pt x 607.068pt>
+File: ./Figuras/res_inundacion.png Graphic file (type png)
+<use ./Figuras/res_inundacion.png>
+Package pdftex.def Info: ./Figuras/res_inundacion.png  used on input line 1037.
+(pdftex.def)             Requested size: 472.31573pt x 226.61247pt.
+ [65] [66 <./Figuras/res_perdidas.png>] [67 <./Figuras/res_inundacion.png>]
+<./Figuras/res_masa.png, id=1262, 1582.15707pt x 324.65907pt>
+File: ./Figuras/res_masa.png Graphic file (type png)
+<use ./Figuras/res_masa.png>
+Package pdftex.def Info: ./Figuras/res_masa.png  used on input line 1075.
+(pdftex.def)             Requested size: 472.31573pt x 96.91794pt.
+<./Figuras/res_hidrogramas.png, id=1267, 930.05931pt x 772.73308pt>
+File: ./Figuras/res_hidrogramas.png Graphic file (type png)
+<use ./Figuras/res_hidrogramas.png>
+Package pdftex.def Info: ./Figuras/res_hidrogramas.png  used on input line 1091.
+(pdftex.def)             Requested size: 425.08127pt x 353.17409pt.
+ [68 <./Figuras/res_masa.png>]
+<./Figuras/res_secciones_vera.png, id=1278, 1291.96523pt x 711.58154pt>
+File: ./Figuras/res_secciones_vera.png Graphic file (type png)
+<use ./Figuras/res_secciones_vera.png>
+Package pdftex.def Info: ./Figuras/res_secciones_vera.png  used on input line 1101.
+(pdftex.def)             Requested size: 472.31573pt x 260.14313pt.
+ [69 <./Figuras/res_hidrogramas.png>]
+Overfull \hbox (5.82486pt too wide) in paragraph at lines 1110--1111
+[] []\T1/qhv/b/n/12 (-20) Al-can-ce.[] \T1/qhv/m/n/12 (-20) En el Pe-dre-go-so, el flu-jo lle-ga a $\OT1/cmr/m/n/12 14[]3 []$ \T1/qhv/m/n/12 (-20) de dis-tan-cia de re-co-rri-do, en con-cor-dan-cia
+ []
 
-[30]
+[70 <./Figuras/res_secciones_vera.png>]
+Overfull \hbox (4.03525pt too wide) in paragraph at lines 1122--1123
+[]\T1/qhv/b/n/12 (-20) Algunas ob-ser-va-cio-nes son in-com-pa-ti-bles con el mo-de-lo ac-tual. \T1/qhv/m/n/12 (-20) Con la re-sis-ten-cia
+ []
 
-LaTeX Warning: Reference `eq:coef_aux' on page 31 undefined on input line 352.
-
-[31]) [32]
-Overfull \vbox (333.76878pt too high) has occurred while \output is active []
-
- [33]
+[71]) [72]
 \openout2 = `Capitulos/0a_Conclusiones.aux'.
 
  (./Capitulos/0a_Conclusiones.tex
@@ -2265,7 +2356,7 @@ Overfull \hbox (8.1357pt too wide) in paragraph at lines 13--13
 []\T1/qhv/m/n/12 (-20) En es-ta par-te ter-mi-nan las pá-gi-nas cen-tra-les. A con-ti-nua-ción, se pue-de agre-gar op-ta-ti-va-men-te,
  []
 
-) [34
+) [73
 
 
 
@@ -2277,96 +2368,116 @@ Package glossaries Warning: No \printglossary or \printglossaries found.
 This document will not have a glossary.
 
 No file main.gls.
-[35
+[74
 
 
 
 ]
-Overfull \hbox (13.73964pt too wide) in paragraph at lines 80--80
+Overfull \hbox (13.73964pt too wide) in paragraph at lines 83--83
 \T1/qhv/m/n/12 (-20) tech-ni-ques for au-to-no-mous dri-ving,^^T \T1/qhv/m/it/12 (-20) Jour-nal of field ro-bo-tics\T1/qhv/m/n/12 (-20) , vol. 37, n.[] 3, págs. 362[]386,
  []
 
 
-Overfull \hbox (9.45406pt too wide) in paragraph at lines 80--80
+Overfull \hbox (9.45406pt too wide) in paragraph at lines 83--83
 \T1/qhv/m/n/12 (-20) Ob-ser-va-tions, Theory and Nu-me-ri-cal Si-mu-la-tion of the Ocean Using Ma-chi-ne Lear-ning,^^T
  []
 
-[36
+[75
 
 ]
-Overfull \hbox (13.87672pt too wide) in paragraph at lines 80--80
+Overfull \hbox (13.87672pt too wide) in paragraph at lines 83--83
 \T1/qhv/m/n/12 (-20) di-rec-ción: [][]$\T1/zi4/m/n/12 https : / / www . sciencedirect . com / science / article / pii / S0021999118307125$[][] 
  []
 
 
-Overfull \hbox (18.01857pt too wide) in paragraph at lines 80--80
+Overfull \hbox (18.01857pt too wide) in paragraph at lines 83--83
 \T1/qhv/m/n/12 (-20) Un-man-ned Ae-rial Sys-tem (UAS) Mea-su-re-ments at Vol-cán Vi-lla-rri-ca, Chi-le,^^T \T1/qhv/m/it/12 (-20) Geo-che-mistry,
  []
 
-[37]
-Overfull \hbox (1.09435pt too wide) in paragraph at lines 80--80
+[76]
+Overfull \hbox (1.09435pt too wide) in paragraph at lines 83--83
 []\T1/qhv/m/n/12 (-20) C. Nwank-pa, W. Ijo-mah, A. Ga-cha-gan y S. Marshall, ^^S  Ac-ti-va-tion fun-ctions: Com-pa-ri-son
  []
 
-[38]
-Overfull \hbox (18.8319pt too wide) in paragraph at lines 80--80
+[77]
+Overfull \hbox (18.8319pt too wide) in paragraph at lines 83--83
 \T1/qhv/m/n/12 (-20) Patho-lo-gies in Physics-Informed Neu-ral Net-works,^^T \T1/qhv/m/it/12 (-20) SIAM Jour-nal on Scien-ti-fic Com-pu-ting\T1/qhv/m/n/12 (-20) ,
  []
 
 
-Overfull \hbox (35.82845pt too wide) in paragraph at lines 80--80
+Overfull \hbox (35.82845pt too wide) in paragraph at lines 83--83
 []\T1/qhv/m/n/12 (-20) D. E. Ru-melhart, G. E. Hin-ton y R. J. Wi-lliams, ^^S  Lear-ning re-pre-sen-ta-tions by back-propagating
  []
 
-[39]
-Overfull \hbox (10.27779pt too wide) in paragraph at lines 80--80
+[78]
+Overfull \hbox (10.27779pt too wide) in paragraph at lines 83--83
 []\T1/qhv/m/n/12 (-20) A. Grie-wank y A. Walther, \T1/qhv/m/it/12 (-20) Eva-lua-ting de-ri-va-ti-ves: prin-ci-ples and tech-ni-ques of al-go-rith-mic
  []
 
 
-Overfull \hbox (60.71202pt too wide) in paragraph at lines 80--80
+Overfull \hbox (60.71202pt too wide) in paragraph at lines 83--83
 \T1/qhv/m/n/12 (-20) ed., Se-cond Edi-tion, Ams-ter-dam: Aca-de-mic Press, 2015, págs. 587[]597, \T1/qhv/m/sc/12 (-20) isbn\T1/qhv/m/n/12 (-20) : 978-0-12-385938-9.
  []
 
 
-Overfull \hbox (8.17882pt too wide) in paragraph at lines 80--80
+Overfull \hbox (8.17882pt too wide) in paragraph at lines 83--83
 \T1/qhv/m/n/12 (-20) Ecua-dor: high-lights from stra-ti-graphy and ob-ser-va-tio-nal re-cords and re-la-ted downs-tream
  []
 
-[40]
-Overfull \hbox (1.75941pt too wide) in paragraph at lines 80--80
+[79]
+Overfull \hbox (1.75941pt too wide) in paragraph at lines 83--83
 []\T1/qhv/m/n/12 (-20) V. Neall, ^^S  Lahars as ma-jor geo-lo-gi-cal ha-zards,^^T \T1/qhv/m/it/12 (-20) Bu-lle-tin of the In-ter-na-tio-nal As-so-cia-tion
  []
 
 
-Overfull \hbox (15.26987pt too wide) in paragraph at lines 80--80
+Overfull \hbox (15.26987pt too wide) in paragraph at lines 83--83
 \T1/qhv/m/it/12 (-20) of En-gi-nee-ring Geology-Bulletin de l'Association In-ter-na-tio-na-le de Géo-lo-gie de l'Ingénieur\T1/qhv/m/n/12 (-20) ,
  []
 
 
-Overfull \hbox (35.38577pt too wide) in paragraph at lines 80--80
+Overfull \hbox (35.38577pt too wide) in paragraph at lines 83--83
 []\T1/qhv/m/n/12 (-20) D. Gau-din et al., ^^S  In-te-gra-ting puf-fing and ex-plo-sions in a ge-ne-ral sche-me for Strombolian-style
  []
 
 
-Overfull \hbox (5.85875pt too wide) in paragraph at lines 80--80
+Overfull \hbox (5.85875pt too wide) in paragraph at lines 83--83
 \T1/qhv/m/n/12 (-20) ac-ti-vity,^^T \T1/qhv/m/it/12 (-20) Jour-nal of Geophy-si-cal Re-search: So-lid Earth\T1/qhv/m/n/12 (-20) , vol. 122, n.[] 3, págs. 1860[]1875,
  []
 
-[41]
+[80]
 
 Package biblatex Warning: No driver for 'unknown'.
-(biblatex)                Using fallback driver on input line 80.
+(biblatex)                Using fallback driver on input line 83.
 
 
 Package biblatex Warning: No driver for 'unknown'.
-(biblatex)                Using fallback driver on input line 80.
+(biblatex)                Using fallback driver on input line 83.
 
+[81]
+LaTeX Font Info:    Trying to load font information for TS1+qhv on input line 83.
+ (c:/texlive/2026/texmf-dist/tex/latex/tex-gyre/ts1qhv.fd
+File: ts1qhv.fd 2009/09/25 v1.2 font definition file for TS1/qhv
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `qhv' (encoding: TS1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+Overfull \hbox (24.93233pt too wide) in paragraph at lines 83--83
+\T1/qhv/m/n/12 (-20) ca-rac-te-ri-za-ción del lahar del es-te-ro Co-rren-to-so y cuan-ti-fi-ca-ción de emi-sio-nes post-eruptivas
+ []
+
+[82{c:/texlive/2026/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc}]
+Overfull \hbox (11.92853pt too wide) in paragraph at lines 83--83
+[]\T1/qhv/m/n/12 (-20) S. Wang, S. San-ka-ran y P. Per-di-ka-ris, ^^S  Res-pec-ting cau-sa-lity for trai-ning physics-informed
+ []
+
+[83]
 
 Package caption Warning: Unused \captionsetup[lstlisting] on input line 685.
 See the caption package documentation for explanation.
 
-[42] (./main.aux
+[84] (./main.aux
 LaTeX Info: Redefining \. on input line 12.
 LaTeX Info: Redefining \% on input line 12.
 LaTeX Info: Redefining \. on input line 22.
@@ -2376,24 +2487,23 @@ LaTeX Info: Redefining \% on input line 22.
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: FAEDD8FBB1601C9AEB37F33F995F360E;11493.
+(rerunfilecheck)             Checksum: C0ACC8816473A96CC1D5085BF42FC2DD;11881.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 66467 strings out of 467050
- 1493826 string characters out of 5410543
- 2532627 words of memory out of 5000000
- 94402 multiletter control sequences out of 15000+600000
- 711244 words of font info for 215 fonts, out of 8000000 for 9000
+ 66887 strings out of 467050
+ 1503342 string characters out of 5410543
+ 2550564 words of memory out of 5000000
+ 94624 multiletter control sequences out of 15000+600000
+ 718790 words of font info for 255 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 122i,12n,131p,2489b,4569s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 122i,15n,131p,2550b,4571s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{Hfootnote.6} has been referenced but does not exist, replaced by a fixed one
+
 
 pdfTeX warning (dest): name{Hfootnote.5} has been referenced but does not exist, replaced by a fixed one
 
@@ -2409,11 +2519,11 @@ pdfTeX warning (dest): name{Hfootnote.2} has been referenced but does not exist,
 
 pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist, replaced by a fixed one
 
-<c:/texlive/2026/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qhvb.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qhvbi.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qhvr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qhvri.pfb>
-Output written on main.pdf (50 pages, 50304407 bytes).
+<c:/texlive/2026/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qhvb.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qhvbi.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qhvr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/tex-gyre/qhvri.pfb>
+Output written on main.pdf (93 pages, 56057429 bytes).
 PDF statistics:
- 1024 PDF objects out of 1200 (max. 8388607)
- 901 compressed objects within 10 object streams
- 245 named destinations out of 1000 (max. 500000)
- 46107 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 1594 PDF objects out of 1728 (max. 8388607)
+ 1404 compressed objects within 15 object streams
+ 361 named destinations out of 1000 (max. 500000)
+ 50254 words of extra memory for PDF output out of 51595 (max. 10000000)
 

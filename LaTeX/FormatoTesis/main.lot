@@ -5,4 +5,13 @@
 \contentsline {table}{\numberline {1.1}{\ignorespaces Resumen de funciones de activación comúnmente usadas en redes neuronales.}}{13}{table.caption.11}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Parámetros del modelo físico de flujo lahárico.}}{31}{table.caption.16}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Pulsos de la fuente. Horas de las avalanchas mixtas, medidas desde las 03:08:36 hora local, y peso asignado a cada pulso. Se usa $t_r = \SI {100}{\second }$ y $\sigma _t = \SI {40}{\second }$.}}{33}{table.caption.16}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Parámetros del modelo físico de flujo lahárico.}}{37}{table.caption.17}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Datos del evento del 3 de marzo de 2015 y su función en el modelo.}}{43}{table.caption.19}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Estratos de los puntos de colocación de cada lote ($N_r = 8192$).}}{46}{table.caption.21}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Configuración de la red.}}{49}{table.caption.22}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Pesos de los términos de la función de pérdida.}}{54}{table.caption.23}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Hiperparámetros del entrenamiento.}}{56}{table.caption.24}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Grupos de pruebas de la implementación, ejecutadas antes de cada entrenamiento.}}{60}{table.caption.25}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Métricas de evaluación de una corrida y su umbral de aprobación.}}{61}{table.caption.26}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces Métricas de evaluación de la configuración final.}}{67}{table.caption.29}%
