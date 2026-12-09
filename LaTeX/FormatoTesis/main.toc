@@ -26,37 +26,30 @@
 \contentsline {subsection}{\numberline {3.2.1}Supuestos del modelo}{26}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Variables de estado}{27}{subsection.3.2.2}%
 \contentsline {subsection}{\numberline {3.2.3}Sistema de ecuaciones gobernantes}{28}{subsection.3.2.3}%
-\contentsline {paragraph}{Conservación de la masa.}{28}{subsection.3.2.3}%
-\contentsline {paragraph}{Conservación del momentum.}{28}{equation.3.4}%
-\contentsline {paragraph}{Transporte de la concentración de sólidos.}{29}{equation.3.7}%
-\contentsline {paragraph}{Evolución de la presión de poros basal.}{29}{equation.3.8}%
 \contentsline {subsection}{\numberline {3.2.4}Relaciones de cierre}{29}{subsection.3.2.4}%
-\contentsline {paragraph}{Coeficiente de fricción efectivo.}{29}{subsection.3.2.4}%
-\contentsline {paragraph}{Presión de poros de equilibrio.}{30}{equation.3.10}%
-\contentsline {paragraph}{Inclinación local y zonas secas.}{30}{equation.3.12}%
-\contentsline {subsection}{\numberline {3.2.5}Fricción de Coulomb con reposo}{31}{subsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.5}Fricción de Coulomb con reposo}{30}{subsection.3.2.5}%
 \contentsline {subsection}{\numberline {3.2.6}Fuente: generación de los lahares}{32}{subsection.3.2.6}%
 \contentsline {paragraph}{Forma espacial.}{32}{subsection.3.2.6}%
-\contentsline {paragraph}{Forma temporal.}{33}{equation.3.19}%
+\contentsline {paragraph}{Forma temporal.}{32}{equation.3.19}%
 \contentsline {subsection}{\numberline {3.2.7}Solución base de transporte}{33}{subsection.3.2.7}%
 \contentsline {subsection}{\numberline {3.2.8}Condiciones iniciales y de frontera}{35}{subsection.3.2.8}%
 \contentsline {paragraph}{Condición inicial.}{35}{subsection.3.2.8}%
-\contentsline {paragraph}{Condición de frontera.}{36}{equation.3.26}%
+\contentsline {paragraph}{Condición de frontera.}{35}{equation.3.26}%
 \contentsline {subsection}{\numberline {3.2.9}Parámetros del modelo}{36}{subsection.3.2.9}%
 \contentsline {subsection}{\numberline {3.2.10}Formulación compacta y relación con la PINN}{36}{subsection.3.2.10}%
-\contentsline {subsection}{\numberline {3.2.11}Consideraciones para su resolución mediante PINNs}{38}{subsection.3.2.11}%
-\contentsline {section}{\numberline {3.3}Área de estudio y datos}{39}{section.3.3}%
+\contentsline {subsection}{\numberline {3.2.11}Consideraciones para su resolución mediante PINNs}{36}{subsection.3.2.11}%
+\contentsline {section}{\numberline {3.3}Área de estudio y datos}{38}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Dominio computacional}{39}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}Topografía}{39}{subsection.3.3.2}%
 \contentsline {paragraph}{Modelo de elevación digital.}{39}{subsection.3.3.2}%
 \contentsline {paragraph}{Preprocesamiento.}{41}{subsection.3.3.2}%
 \contentsline {paragraph}{Pendiente de referencia y líneas de máxima pendiente.}{41}{Item.14}%
 \contentsline {paragraph}{Indicador de valle.}{41}{Item.14}%
-\contentsline {paragraph}{Ejes de los cauces.}{42}{Item.14}%
+\contentsline {paragraph}{Ejes de los cauces.}{41}{Item.14}%
 \contentsline {paragraph}{Limitación del dato.}{42}{Item.14}%
 \contentsline {subsection}{\numberline {3.3.3}Datos observacionales del evento de 2015}{42}{subsection.3.3.3}%
 \contentsline {paragraph}{Velocidad.}{43}{table.caption.19}%
-\contentsline {paragraph}{Volumen por cauce.}{44}{table.caption.19}%
+\contentsline {paragraph}{Volumen por cauce.}{43}{table.caption.19}%
 \contentsline {paragraph}{Alcance.}{44}{equation.3.31}%
 \contentsline {subsection}{\numberline {3.3.4}Muestreo de puntos de entrenamiento}{44}{subsection.3.3.4}%
 \contentsline {paragraph}{Puntos de colocación.}{44}{subsection.3.3.4}%
@@ -67,41 +60,41 @@
 \contentsline {paragraph}{Entradas.}{47}{subsection.3.4.1}%
 \contentsline {paragraph}{Características de Fourier.}{48}{subsection.3.4.1}%
 \contentsline {paragraph}{Capas ocultas y activación.}{48}{equation.3.32}%
-\contentsline {paragraph}{Inicialización.}{49}{equation.3.33}%
+\contentsline {paragraph}{Inicialización.}{48}{equation.3.33}%
 \contentsline {subsection}{\numberline {3.4.2}Construcción de la salida}{49}{subsection.3.4.2}%
 \contentsline {paragraph}{Concentración fija.}{50}{equation.3.38}%
 \contentsline {subsection}{\numberline {3.4.3}Escalamiento de variables y residuos}{51}{subsection.3.4.3}%
 \contentsline {subsection}{\numberline {3.4.4}Función de pérdida}{51}{subsection.3.4.4}%
-\contentsline {paragraph}{Residuos de las ecuaciones.}{52}{equation.3.39}%
+\contentsline {paragraph}{Residuos de las ecuaciones.}{51}{equation.3.39}%
 \contentsline {paragraph}{Condición de frontera.}{52}{equation.3.40}%
 \contentsline {paragraph}{Conservación integral de la masa.}{52}{equation.3.41}%
-\contentsline {paragraph}{Observaciones.}{54}{equation.3.42}%
+\contentsline {paragraph}{Observaciones.}{53}{equation.3.42}%
 \contentsline {paragraph}{Elección de los pesos.}{54}{table.caption.23}%
 \contentsline {subsection}{\numberline {3.4.5}Entrenamiento}{55}{subsection.3.4.5}%
 \contentsline {paragraph}{Horizonte temporal creciente.}{55}{equation.3.45}%
-\contentsline {subsection}{\numberline {3.4.6}Métodos de robustez}{56}{subsection.3.4.6}%
+\contentsline {subsection}{\numberline {3.4.6}Métodos de robustez}{55}{subsection.3.4.6}%
 \contentsline {paragraph}{Pesos causales.}{56}{subsection.3.4.6}%
 \contentsline {paragraph}{Puntos y cuadraturas aleatorias.}{57}{equation.3.47}%
 \contentsline {paragraph}{Pesos adaptativos.}{57}{equation.3.47}%
 \contentsline {section}{\numberline {3.5}Estrategia de validación}{58}{section.3.5}%
 \contentsline {subsection}{\numberline {3.5.1}Verificación de la implementación}{58}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Métricas de evaluación}{59}{subsection.3.5.2}%
-\contentsline {paragraph}{Comparación con el evento de 2015.}{62}{equation.3.49}%
-\contentsline {subsection}{\numberline {3.5.3}Modelo de referencia}{62}{subsection.3.5.3}%
-\contentsline {paragraph}{Costo computacional.}{63}{subsection.3.5.3}%
-\contentsline {section}{\numberline {3.6}Entorno de implementación}{63}{section.3.6}%
-\contentsline {section}{\numberline {3.7}Resultados preliminares}{64}{section.3.7}%
+\contentsline {subsection}{\numberline {3.5.2}Métricas de evaluación}{60}{subsection.3.5.2}%
+\contentsline {paragraph}{Comparación con el evento de 2015.}{61}{equation.3.49}%
+\contentsline {subsection}{\numberline {3.5.3}Modelo de referencia}{61}{subsection.3.5.3}%
+\contentsline {paragraph}{Costo computacional.}{62}{subsection.3.5.3}%
+\contentsline {section}{\numberline {3.6}Entorno de implementación}{62}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Resultados preliminares}{63}{section.3.7}%
 \contentsline {subsection}{\numberline {3.7.1}Entrenamiento}{64}{subsection.3.7.1}%
-\contentsline {subsection}{\numberline {3.7.2}Verificación de la solución}{65}{subsection.3.7.2}%
-\contentsline {paragraph}{Conservación de la masa.}{68}{table.caption.29}%
-\contentsline {paragraph}{Apartamiento de la base.}{68}{figure.caption.30}%
+\contentsline {subsection}{\numberline {3.7.2}Verificación de la solución}{64}{subsection.3.7.2}%
+\contentsline {paragraph}{Conservación de la masa.}{66}{table.caption.29}%
+\contentsline {paragraph}{Apartamiento de la base.}{66}{figure.caption.30}%
 \contentsline {subsection}{\numberline {3.7.3}Comparación con el evento de 2015}{68}{subsection.3.7.3}%
 \contentsline {paragraph}{Caudal y volumen.}{68}{subsection.3.7.3}%
-\contentsline {paragraph}{Secciones de los cauces.}{69}{figure.caption.31}%
-\contentsline {paragraph}{Velocidad y duración.}{70}{figure.caption.32}%
+\contentsline {paragraph}{Secciones de los cauces.}{68}{figure.caption.31}%
+\contentsline {paragraph}{Velocidad y duración.}{68}{figure.caption.32}%
 \contentsline {paragraph}{Alcance.}{70}{figure.caption.32}%
-\contentsline {subsection}{\numberline {3.7.4}Discusión preliminar}{71}{subsection.3.7.4}%
-\contentsline {section}{\numberline {3.8}Trabajo futuro y plan de actividades}{72}{section.3.8}%
-\contentsline {chapter}{Conclusiones}{73}{chapter*.33}%
-\contentsline {chapter}{Glosario}{74}{chapter*.33}%
-\contentsline {chapter}{Referencias}{75}{chapter*.34}%
+\contentsline {subsection}{\numberline {3.7.4}Discusión preliminar}{70}{subsection.3.7.4}%
+\contentsline {section}{\numberline {3.8}Trabajo futuro y plan de actividades}{71}{section.3.8}%
+\contentsline {chapter}{Conclusiones}{72}{chapter*.33}%
+\contentsline {chapter}{Glosario}{73}{chapter*.33}%
+\contentsline {chapter}{Referencias}{74}{chapter*.34}%

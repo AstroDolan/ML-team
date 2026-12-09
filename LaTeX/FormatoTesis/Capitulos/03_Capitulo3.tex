@@ -66,13 +66,13 @@ resistencia turbulenta de tipo Voellmy \cite{voellmy1955zerstorungskraft}, de us
 El modelo se construye bajo los siguientes supuestos:
 
 \begin{enumerate}
-    \item \textbf{Aproximación de aguas someras:} el espesor del flujo es pequeño en comparación con su extensión horizontal. Las variables se promedian en la vertical, la presión se distribuye en forma hidrostática a lo largo de ella y el problema tridimensional se reduce a uno bidimensional en el plano $(x,y)$.
-    \item \textbf{Mezcla con una sola velocidad:} los granos sólidos y el fluido intersticial se desplazan con la misma velocidad promediada e n la vertical. La mezcla se representa con una densidad constante $\rho_m$, es decir, se desprecia la variación de la densidad con la concentración de sólidos.
-    \item \textbf{Topografía fija:} no se modelan la erosión ni el depósito de material del lecho. La elevación del terreno $z_b(x,y)$ no cambia en el tiempo y el volumen del flujo solo aumenta por el término fuente. La incorporación de la ecuación de Exner para la evolución del lecho queda como trabajo futuro (Sección~\ref{sec:trabajo_futuro}).
-    \item \textbf{Concentración uniforme del material:} como consecuencia del supuesto anterior, un material que no intercambia sedimentos con el lecho conserva su concentración. El material que ingresa por la fuente tiene una concentración uniforme $C_{\mathrm{mat}} = 0{,}60$, que es la misma fracción de sólidos usada por Vera y Palma en \cite{vera2017lahares} para estimar los volúmenes de los lahares.
-    \item \textbf{Presión de poros basal con relajación:} la presión del fluido $p$ es transportada por el flujo y tiende a un valor de equilibrio que depende del espesor, de la concentración y de la velocidad. Al estar el lahar saturado en agua, esa presión nunca es menor que la hidrostática del fluido intersticial\footnote{El fluido intersticial es el que separa los poros} \cite{iverson1997physics}.
-    \item \textbf{Resistencia basal:} la resistencia en la base se compone de una fricción de Coulomb, donde su coeficiente efectivo disminuye con la presión de poros, y de una resistencia turbulenta de tipo Voellmy. En reposo, la fricción de Coulomb resiste cualquier empuje inferior a un umbral estático (Sección~\ref{subsec:friccion_reposo}).
-    \item \textbf{Generación por fusión de nieve y hielo:} los lahares del evento de 2015 se originaron con el agua liberada por las avalanchas mixtas de piroclastos y hielo \cite{vera2018origen}. Por lo tanto, la masa no presenta movimiento en el instante cero $t=0$, y el material ingresa en las cabeceras de los cauces mediante un término fuente que actúa como pulso lahárico (Sección~\ref{subsec:fuente}).
+    \item Aproximación de aguas someras: el espesor del flujo es pequeño en comparación con su extensión horizontal. Las variables se promedian en la vertical, la presión se distribuye en forma hidrostática a lo largo de ella y el problema tridimensional se reduce a uno bidimensional en el plano $(x,y)$.
+    \item Mezcla con una sola velocidad: los granos sólidos y el fluido intersticial se desplazan con la misma velocidad promediada e n la vertical. La mezcla se representa con una densidad constante $\rho_m$, es decir, se desprecia la variación de la densidad con la concentración de sólidos.
+    \item Topografía fija: no se modelan la erosión ni el depósito de material del lecho. La elevación del terreno $z_b(x,y)$ no cambia en el tiempo y el volumen del flujo solo aumenta por el término fuente. La incorporación de la ecuación de Exner para la evolución del lecho queda como trabajo futuro (sección~\ref{sec:trabajo_futuro}).
+    \item Concentración uniforme del material: como consecuencia del supuesto anterior, un material que no intercambia sedimentos con el lecho conserva su concentración. El material que ingresa por la fuente tiene una concentración uniforme $C_{\mathrm{mat}} = 0{,}60$, que es la misma fracción de sólidos usada por Vera y Palma en \cite{vera2017lahares} para estimar los volúmenes de los lahares.
+    \item Presión de poros basal con relajación: la presión del fluido $p$ es transportada por el flujo y tiende a un valor de equilibrio que depende del espesor, de la concentración y de la velocidad. Al estar el lahar saturado en agua, esa presión nunca es menor que la hidrostática del fluido intersticial\footnote{El fluido intersticial es el que separa los poros} \cite{iverson1997physics}.
+    \item Resistencia basal: la resistencia en la base se compone de una fricción de Coulomb, donde su coeficiente efectivo disminuye con la presión de poros, y de una resistencia turbulenta de tipo Voellmy. En reposo, la fricción de Coulomb resiste cualquier empuje inferior a un umbral estático (sección~\ref{subsec:friccion_reposo}).
+    \item Generación por fusión de nieve y hielo: los lahares del evento de 2015 se originaron con el agua liberada por las avalanchas mixtas de piroclastos y hielo \cite{vera2018origen}. Por lo tanto, la masa no presenta movimiento en el instante cero $t=0$, y el material ingresa en las cabeceras de los cauces mediante un término fuente que actúa como pulso lahárico (Sección~\ref{subsec:fuente}).
     %\item \textbf{Flujo supercrítico en las fronteras:} el número de Froude $|\mathbf{u}|/\sqrt{gh}$ es mayor que uno en las fronteras del dominio. Por lo tanto, en una frontera de salida no se impone ninguna condición, y en una frontera de entrada se impone el estado exterior, que es seco.
 \end{enumerate}
 
@@ -93,9 +93,9 @@ Estas variables se agrupan en el vector de estado
     \label{eq:vector_estado}
 \end{equation}
 A diferencia de D-Claw que usa las variables conservativas $(h, hu, hv, hm, p_b)$, aquí se emplea la forma no conservativa, es decir, con las velocidades en lugar de los caudales por unidad de ancho. De esta manera, 
-la red entrega directamente la velocidad, y se imponen las restricciones correspondientes a las velocidades sin la necesidad de dividir por el espesor (Sección~\ref{sec:datos})
+la red entrega directamente la velocidad, y se imponen las restricciones correspondientes a las velocidades sin la necesidad de dividir por el espesor (sección~\ref{sec:datos})
 
-La elevación del terreno $z_b(x,y)$ es un dato importante del problema, obtenido de un modelo de elevación digital ALOS PALSAR (Sección~\ref{sec:datos}), y $\eta = h + z_b$ es la elevación de la superficie libre del flujo. 
+La elevación del terreno $z_b(x,y)$ es un dato importante del problema, obtenido de un modelo de elevación digital ALOS PALSAR (sección~\ref{sec:datos}), y $\eta = h + z_b$ es la elevación de la superficie libre del flujo. 
 Para la presión de poros se usa la razón adimensional,  
 \begin{equation}
     \lambda = \frac{p}{\rho_m g h},
@@ -109,7 +109,8 @@ que se aproxima a $\rho_f/\rho_m \approx 0{,}556$ cuando la presión es hidrost�
 
 El sistema está compuesto por cinco ecuaciones diferenciales parciales acopladas: la conservación de la masa, la conservación del momentum en las dos direcciones horizontales, el transporte de la concentración de sólidos y la evolución de la presión de poros basal.
 
-\paragraph{Conservación de la masa.}
+\textit{Conservación de la masa.}
+%\paragraph{Conservación de la masa.}
 \begin{equation}
     \frac{\partial h}{\partial t} + \nabla\cdot(h\mathbf{u}) = S(x,y,t),
     \label{eq:masa}
@@ -121,7 +122,8 @@ donde $S$ es el término fuente, en \si{\metre\per\second}. Representa el aporte
 \end{equation}
 con $\mathbf{n}$ la normal exterior a la frontera $\partial R$. Esta forma integral se usa más adelante como restricción adicional de la función de pérdida.
 
-\paragraph{Conservación del momentum.}
+
+\textit{Conservación del momentum.}
 \begin{equation}
     \frac{\partial \mathbf{u}}{\partial t} + (\mathbf{u}\cdot\nabla)\mathbf{u}
     + g\nabla(h + z_b)
@@ -137,10 +139,11 @@ desglosando encomponentes,
     + g\frac{\partial (h+z_b)}{\partial y} + T_y + \frac{g\,\|\mathbf{u}\|\,v}{\xi\,(h_+ + h_{\mathrm{dry}})} &= 0. \label{eq:momento_y}
 \end{align}
 El término $g\nabla(h+z_b)$ junta el gradiente de presión hidrostática y la componente de la gravedad a lo largo de la pendiente, así la topografía entra en el modelo a través de $\nabla z_b$. 
-El vector $\mathbf{T}$ es la fricción de Coulomb por unidad de masa (Sección~\ref{subsec:friccion_reposo}). El último término corresponde a la resistencia turbulenta de Voellmy, con el coeficiente de turbulencia $\xi$. 
+El vector $\mathbf{T}$ es la fricción de Coulomb por unidad de masa (sección~\ref{subsec:friccion_reposo}). El último término corresponde a la resistencia turbulenta de Voellmy, con el coeficiente de turbulencia $\xi$. 
 Dentro de este último término, se tiene que $h_+ = \max(h,0)$ y la longitud $h_{\mathrm{dry}}$ evitan la división por cero en las zonas secas, lo cual es crucial para el entrenamiento efectivo de la red.
 
-\paragraph{Transporte de la concentración de sólidos.}
+
+\textit{Transporte de la concentración de sólidos.}
 \begin{equation}
     \frac{\partial C}{\partial t} + \mathbf{u}\cdot\nabla C = 0.
     \label{eq:concentracion}
@@ -148,7 +151,7 @@ Dentro de este último término, se tiene que $h_+ = \max(h,0)$ y la longitud $h
 Dado que en este modelo no se consideran términos de erosión ni depósito, la concentración solo se advecta con el flujo. Como el material ingresa con una concentración uniforme $C_{\mathrm{mat}}$ y el dominio parte seco, 
 la solución de la ecuación~\eqref{eq:concentracion} es $C \equiv C_{\mathrm{mat}}$. Esta ecuación se mantiene en el sistema porque es la que cambia cuando se incorporan el intercambio con el lecho y la ecuación de Exner.
 
-\paragraph{Evolución de la presión de poros basal.}
+\textit{Evolución de la presión de poros basal.}
 \begin{equation}
     \frac{\partial p}{\partial t} + \mathbf{u}\cdot\nabla p = \frac{p_{\mathrm{eq}}(h, C, \|\mathbf{u}\|) - p}{\tau_p},
     \label{eq:presion}
@@ -161,7 +164,8 @@ tal que $p_{\mathrm{eq}}$ es la presión de equilibrio, que se ve en la ecuació
 
 El sistema se cierra con relaciones que vinculan la fricción, la presión de poros y la concentración del material.
 
-\paragraph{Coeficiente de fricción efectivo.} El coeficiente de fricción de Coulomb en movimiento es
+\textit{Coeficiente de fricción efectivo.} 
+El coeficiente de fricción de Coulomb en movimiento es
 \begin{equation}
     \mu_{\mathrm{eff}}(C,p,h) = \mu_0\,\bigl[1 + \alpha_C\,(C - C_0)\bigr]
     \exp\!\left(-\alpha_p\,\frac{p}{\rho_m g h + p_{\mathrm{ref}}}\right),
@@ -169,7 +173,7 @@ El sistema se cierra con relaciones que vinculan la fricción, la presión de po
 \end{equation}
 donde $\mu_0$ es el coeficiente de referencia, $C_0$ una concentración de referencia, $\alpha_C$ y $\alpha_p$ sensibilidades adimensionales, y $p_{\mathrm{ref}}$ una presión que evita la división por cero cuando $h \to 0$. La expresión representa dos efectos: (i)~la fricción aumenta con la carga de sólidos, y (ii)~disminuye cuando la presión de poros es alta, porque el fluido soporta parte del peso y reduce el esfuerzo normal efectivo entre los granos.
 
-\paragraph{Presión de poros de equilibrio.}
+\textit{Presión de poros de equilibrio.}
 \begin{equation}
     p_{\mathrm{eq}} = \rho_f\, g\, h + \chi_p\,(\rho_m - \rho_f)\, g\, h\,\frac{C}{C + C_*}\,\frac{\|\mathbf{u}\|}{\|\mathbf{u}\| + u_*}.
     \label{eq:peq}
@@ -181,7 +185,7 @@ El primer término es la presión hidrostática del fluido intersticial, que es 
 \end{equation}
 en un flujo rápido. Con estos valores y un espesor de \SI{1}{\metre}, el coeficiente efectivo de la Ecuación~\eqref{eq:mu_eff} queda entre $0{,}040$ y $0{,}057$.
 
-\paragraph{Inclinación local y zonas secas.} El coseno de la inclinación local del terreno se calcula a partir del gradiente topográfico,
+\textit{Inclinación local y zonas secas.} El coseno de la inclinación local del terreno se calcula a partir del gradiente topográfico,
 \begin{equation}
     \cos\theta = \frac{1}{\sqrt{1 + \|\nabla z_b\|^2}},
     \label{eq:cos_theta}
