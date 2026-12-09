@@ -1,0 +1,155 @@
+{
+  "run": "paso14_valle",
+  "cambio": "VALLE_ENTRADA = True (la red recibe ln del área aportante del DEM: dónde están las quebradas)",
+  "aprobadas": 0,
+  "total": 8,
+  "metricas": {
+    "balance_global": {
+      "valor": 0.08254555303581634,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor a t = 650 s (1.083)"
+    },
+    "discos": {
+      "valor": 0.17848043692041626,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor: R = 2.6 km a t = 80 s"
+    },
+    "bloques_auditoria": {
+      "valor": 0.14003150016655658,
+      "umbral": 0.02,
+      "ok": false,
+      "nota": "-14.0 % V0 en x = +0.1, y = +0.7 km a t = 60 s"
+    },
+    "huecos_km": {
+      "valor": 7.300000000000001,
+      "umbral": 0.5,
+      "ok": false,
+      "nota": "Pedregoso: 6.6 km (alcance 13.8 km), Pedregoso->Turbio: 6.6 km (alcance 13.8 km), Correntoso: 7.3 km (alcance 17.4 km), Turbio: 5.1 km (alcance 17.5 km)"
+    },
+    "secciones": {
+      "valor": 0.6666666666666666,
+      "umbral": 1.0,
+      "ok": false,
+      "nota": "Correntoso 2.1e+05, Pedregoso 3.0e+05 (fuera), Turbio 3.3e+05"
+    },
+    "cinematica": {
+      "valor": 0.8081747192351539,
+      "umbral": 0.5,
+      "ok": false,
+      "nota": "152 instantes antes de que salga 1 % de V0"
+    },
+    "masa_aislada": {
+      "valor": 0.19271740639714716,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "máx a t = 8800 s"
+    },
+    "salida_rastreada": {
+      "valor": 0.0,
+      "umbral": 0.8,
+      "ok": false,
+      "nota": "salió 0.059 V0"
+    }
+  },
+  "info": {
+    "bloques_entrenamiento_peor": 0.14003150016655658,
+    "teletransporte_V0": 0.443624337248658,
+    "teletransporte_1km_V0": 1.3977819793775708,
+    "bloques_1km_peor": 0.0780466524058331,
+    "trampa_cuadratura": 0.015265043631515447,
+    "trampa_cuadratura_t": 6700.0,
+    "traza": {
+      "Ped_14k5": {
+        "estaciones": 0.11904761904761904,
+        "entre": 0.12195121951219512,
+        "H": 0.5
+      },
+      "PedTur_16k": {
+        "estaciones": 0.125,
+        "entre": 0.1276595744680851,
+        "H": 0.5
+      }
+    },
+    "compuertas_corridas": {
+      "Correntoso": {
+        "compuerta": 208169.65625,
+        "corridas": {
+          "-300": 213299.89964635065,
+          "-150": 176437.7057650929,
+          "150": 115629.06538995652,
+          "300": 91202.6287678564
+        }
+      },
+      "Pedregoso": {
+        "compuerta": 295150.5,
+        "corridas": {
+          "-300": 236786.75712960868,
+          "-150": 207866.16473293697,
+          "150": 351221.74740915524,
+          "300": 307692.6501126109
+        }
+      },
+      "Turbio": {
+        "compuerta": 332999.4375,
+        "corridas": {
+          "-300": 311715.4228525349,
+          "-150": 309991.9455154906,
+          "150": 364168.8000271863,
+          "300": 155030.62606935494
+        }
+      }
+    },
+    "rutas": {
+      "Pedregoso": {
+        "alcance_km": 13.814907259015566,
+        "hueco_km": 6.6000000000000005
+      },
+      "Pedregoso->Turbio": {
+        "alcance_km": 13.814907259015566,
+        "hueco_km": 6.6000000000000005
+      },
+      "Correntoso": {
+        "alcance_km": 17.406647351256215,
+        "hueco_km": 7.300000000000001
+      },
+      "Turbio": {
+        "alcance_km": 17.511412461660715,
+        "hueco_km": 5.1000000000000005
+      }
+    },
+    "secciones": {
+      "Correntoso": 208174.328125,
+      "Pedregoso": 295135.84375,
+      "Turbio": 333000.6875
+    },
+    "salida_por_borde_V0": {
+      "S": -0.0009346804862313516,
+      "N": 0.0308209517644946,
+      "O": -0.0028833083921058216,
+      "E": 0.0012815790344231782
+    },
+    "salida_como_pelicula": 0.7238387402687397,
+    "masa_final_V0": 1.0307480748454254,
+    "pelicula_max_V0": 0.34248753888570305,
+    "frente_max_m": 18561.38464662591,
+    "velocidad": {
+      "Correntoso": {
+        "mojado": 0.14368556701030927,
+        "us_mediana": 0.20867492258548737,
+        "en_rango": 0.013452914798206279
+      },
+      "Pedregoso": {
+        "mojado": 0.12379730596536241,
+        "us_mediana": 0.2714550793170929,
+        "en_rango": 0.0
+      },
+      "Turbio": {
+        "mojado": 0.14111675126903553,
+        "us_mediana": 0.27482229471206665,
+        "en_rango": 0.0
+      }
+    }
+  }
+}

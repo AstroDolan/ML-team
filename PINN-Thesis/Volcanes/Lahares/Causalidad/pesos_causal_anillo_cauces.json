@@ -1,0 +1,196 @@
+{
+  "LAMBDAS": {
+    "masa": 10.0,
+    "mom_x": 5.0,
+    "mom_y": 5.0,
+    "C": 2.0,
+    "p": 2.0,
+    "BC": 1.0,
+    "vol_total": 1000.0,
+    "cv_masa": 1000.0,
+    "cv_bloques": 1000.0,
+    "vel": 0.5,
+    "vol_rio": 30.0,
+    "alcance": 10.0
+  },
+  "pesos_por_termino": {
+    "masa": 10.0,
+    "mom_x": 5.0,
+    "mom_y": 5.0,
+    "C": 2.0,
+    "p": 2.0,
+    "BC": 1.0,
+    "vol_total": 1000.0,
+    "cv_masa": 1000.0,
+    "cv_bloques": 1000.0,
+    "vel_Correntoso": 0.5,
+    "vel_Pedregoso": 0.5,
+    "vel_Turbio": 0.5,
+    "vol_Correntoso": 30.0,
+    "vol_Pedregoso": 30.0,
+    "vol_Turbio": 30.0,
+    "alc_Ped_14k5": 10.0,
+    "alc_PedTur_16k": 10.0
+  },
+  "N_EPOCHS": 6000,
+  "CURRICULUM_HOLD_FRAC": 0.3,
+  "T_HOLD": 600.0,
+  "CURRICULUM_FRAC": 0.4,
+  "epocas_entrenadas": 6000,
+  "USE_CURRICULUM": true,
+  "PASO_7": {
+    "SRC_KEEP": "espesor",
+    "SRC_VOLUME_RING": 20000000.0,
+    "H_SRC": 1.6577302486945051,
+    "ZB_INPUT": true,
+    "VOL_DX": 275.0,
+    "CVB_DX": 5500.0,
+    "CV_NPTS": 120,
+    "N_FLUX_T": 96
+  },
+  "PASO_6": {
+    "SRC_MODE": "anillo_cauces",
+    "SRC_VOLUME": 10161799.652679611,
+    "SRC_RELEASE": false,
+    "T_REL": 300.0,
+    "p_ref": 10000.0,
+    "SRC_BASIN_VOL_FACTOR": 1.2,
+    "RUNOUT_H_MIN": 0.5,
+    "RUNOUT_T_ON": 3600.0,
+    "RUNOUT_TRAZA_L0": 3000.0,
+    "SRC_BASINS": {
+      "Correntoso": {
+        "sectores": [
+          [
+            331.5,
+            19.5
+          ]
+        ],
+        "V": 1990530.2807094206,
+        "H": 1.6577302486945051
+      },
+      "Pedregoso": {
+        "sectores": [
+          [
+            35.5,
+            26.5
+          ]
+        ],
+        "V": 2774600.4254927314,
+        "H": 1.6577302486945051
+      },
+      "Turbio": {
+        "sectores": [
+          [
+            113.5,
+            51.5
+          ]
+        ],
+        "V": 5645185.37503751,
+        "H": 1.6577302486945051
+      }
+    },
+    "RUNOUT": [
+      {
+        "id": "Ped_14k5",
+        "ruta": [
+          "Pedregoso"
+        ],
+        "tipo": "llego",
+        "lfd_src": 14500.0,
+        "lfd_mod": 13459.338623578498,
+        "V": 30000.0,
+        "H": 0.5,
+        "has_q": true,
+        "ref": "Johnson y Palma 2015: puente destruido a 14.5 km LFD"
+      },
+      {
+        "id": "PedTur_16k",
+        "ruta": [
+          "Pedregoso",
+          "Turbio"
+        ],
+        "tipo": "llego",
+        "lfd_src": 16000.0,
+        "lfd_mod": 14851.683998431445,
+        "V": 30000.0,
+        "H": 0.5,
+        "has_q": true,
+        "ref": "Johnson y Palma 2015: fuente acústica a 16 km LFD hasta las 05:30"
+      }
+    ]
+  },
+  "PASO_5d": {
+    "USE_CVB": true,
+    "CVB_DX": 5500.0,
+    "CVB_DY": 5500.0,
+    "CVB_DS": 275.0,
+    "LOG_TIME": false,
+    "T_LOG0": 60.0
+  },
+  "PASO_5c": {
+    "N_HIDDEN": 192,
+    "N_LAYERS": 5,
+    "P_LITHO_CAP": true,
+    "CAUSAL_FORCE_ADVANCE": false
+  },
+  "PASO_5b": {
+    "USE_CAUSAL": true,
+    "CAUSAL_NT": 32,
+    "CAUSAL_GAMMA": 5.0,
+    "CAUSAL_EPS_LIST": [
+      1e-05,
+      3e-05,
+      0.0001,
+      0.0003
+    ],
+    "CAUSAL_DELTA": 0.9,
+    "CAUSAL_AVG": 20,
+    "CAUSAL_MAX_EPOCHS": 1500
+  },
+  "PDE_DRY_W": 0.05,
+  "SRC_VOLUME": 10161799.652679611,
+  "SAMPLE_FRAC": {
+    "fuente": 0.25,
+    "cauces": 0.25,
+    "bordes": 0.1
+  },
+  "SAMPLE_T_WIN": {
+    "fuente": 300.0,
+    "bordes": 300.0,
+    "cauces": 3000.0
+  },
+  "PASO_5a": {
+    "CV_RADII": [
+      2600.0,
+      3500.0,
+      4500.0
+    ],
+    "CV_NPTS": 120,
+    "NTV": 17,
+    "NTV_EARLY": 8,
+    "T_VOL_EARLY": 600.0,
+    "WET_FRAC": 0.15,
+    "WET_H": 0.1,
+    "WET_H_CAP": 2.0,
+    "WET_POOL_N": 16384,
+    "WET_EVERY": 50,
+    "WET_JIT_XY": 50.0,
+    "WET_JIT_T": 60.0
+  },
+  "ENTRADA": "fourier",
+  "FF_SEED": 1234,
+  "FF_L": 11000.0,
+  "FF_SIGMAS_XY": [
+    1.0,
+    5.0,
+    20.0
+  ],
+  "FF_M_XY": 64,
+  "FF_SIGMAS_T": [
+    1.0,
+    10.0
+  ],
+  "FF_M_T": 16,
+  "N_IN": 452
+}

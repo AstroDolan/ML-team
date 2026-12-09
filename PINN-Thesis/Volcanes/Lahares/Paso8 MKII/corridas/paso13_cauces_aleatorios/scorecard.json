@@ -1,0 +1,155 @@
+{
+  "run": "paso13_cauces_aleatorios",
+  "cambio": "CAUCES_ALEATORIOS = True (compuertas y traza de alcance en posiciones al azar)",
+  "aprobadas": 0,
+  "total": 8,
+  "metricas": {
+    "balance_global": {
+      "valor": 0.07504099464305791,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor a t = 9000 s (0.925)"
+    },
+    "discos": {
+      "valor": 0.1785064479035322,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor: R = 2.6 km a t = 100 s"
+    },
+    "bloques_auditoria": {
+      "valor": 0.14013526823771696,
+      "umbral": 0.02,
+      "ok": false,
+      "nota": "-14.0 % V0 en x = +0.1, y = +0.7 km a t = 180 s"
+    },
+    "huecos_km": {
+      "valor": 8.0,
+      "umbral": 0.5,
+      "ok": false,
+      "nota": "Pedregoso: 0.0 km (alcance 5.8 km), Pedregoso->Turbio: 0.0 km (alcance 5.8 km), Correntoso: 8.0 km (alcance 16.9 km), Turbio: 0.1 km (alcance 5.8 km)"
+    },
+    "secciones": {
+      "valor": 0.6666666666666666,
+      "umbral": 1.0,
+      "ok": false,
+      "nota": "Correntoso 1.6e+05, Pedregoso 3.0e+05, Turbio 0.0e+00 (fuera)"
+    },
+    "cinematica": {
+      "valor": 0.6453442084366532,
+      "umbral": 0.5,
+      "ok": false,
+      "nota": "168 instantes antes de que salga 1 % de V0"
+    },
+    "masa_aislada": {
+      "valor": 0.07617402130030382,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "máx a t = 8150 s"
+    },
+    "salida_rastreada": {
+      "valor": 0.0,
+      "umbral": 0.8,
+      "ok": false,
+      "nota": "salió 0.026 V0"
+    }
+  },
+  "info": {
+    "bloques_entrenamiento_peor": 0.14013526823771696,
+    "teletransporte_V0": 0.3461320897021217,
+    "teletransporte_1km_V0": 1.2055282237803184,
+    "bloques_1km_peor": 0.0778583937824545,
+    "trampa_cuadratura": 0.00903525022796554,
+    "trampa_cuadratura_t": 120.0,
+    "traza": {
+      "Ped_14k5": {
+        "estaciones": 0.047619047619047616,
+        "entre": 0.04878048780487805,
+        "H": 0.5
+      },
+      "PedTur_16k": {
+        "estaciones": 0.041666666666666664,
+        "entre": 0.0425531914893617,
+        "H": 0.5
+      }
+    },
+    "compuertas_corridas": {
+      "Correntoso": {
+        "compuerta": 161196.375,
+        "corridas": {
+          "-300": 181634.05466617155,
+          "-150": 209711.18198289623,
+          "150": 101773.18121982916,
+          "300": 91936.6283280917
+        }
+      },
+      "Pedregoso": {
+        "compuerta": 301426.65625,
+        "corridas": {
+          "-300": 146273.06105267422,
+          "-150": 322358.36698703625,
+          "150": 94857.57443704893,
+          "300": 215414.1947581136
+        }
+      },
+      "Turbio": {
+        "compuerta": 0.0,
+        "corridas": {
+          "-300": 0.0,
+          "-150": 0.0,
+          "150": 0.0,
+          "300": 409.13529950828166
+        }
+      }
+    },
+    "rutas": {
+      "Pedregoso": {
+        "alcance_km": 5.813166717569931,
+        "hueco_km": 0.0
+      },
+      "Pedregoso->Turbio": {
+        "alcance_km": 5.813166717569931,
+        "hueco_km": 0.0
+      },
+      "Correntoso": {
+        "alcance_km": 16.907209473034374,
+        "hueco_km": 8.0
+      },
+      "Turbio": {
+        "alcance_km": 5.832429677072816,
+        "hueco_km": 0.1
+      }
+    },
+    "secciones": {
+      "Correntoso": 161195.890625,
+      "Pedregoso": 301423.5625,
+      "Turbio": 0.0
+    },
+    "salida_por_borde_V0": {
+      "S": 0.0032094083045993453,
+      "N": 0.00710919851376963,
+      "O": 0.014343323810364647,
+      "E": -0.005066947288537469
+    },
+    "salida_como_pelicula": 1.0,
+    "masa_final_V0": 0.9053640220167458,
+    "pelicula_max_V0": 0.302380632335462,
+    "frente_max_m": 15912.416535523445,
+    "velocidad": {
+      "Correntoso": {
+        "mojado": 0.16237113402061856,
+        "us_mediana": 0.236118882894516,
+        "en_rango": 0.011904761904761904
+      },
+      "Pedregoso": {
+        "mojado": 0.025657472738935216,
+        "us_mediana": 0.8586808443069458,
+        "en_rango": 0.0
+      },
+      "Turbio": {
+        "mojado": 0.0,
+        "us_mediana": null,
+        "en_rango": null
+      }
+    }
+  }
+}

@@ -1,0 +1,239 @@
+"""Configuración de una corrida: TODOS los parámetros en un solo diccionario.
+
+- BASE reproduce el paso 7 (corrida "causal_anillo_cauces") tal cual corrió.
+- nueva_config(**cambios) parte de BASE (o de la config de una corrida anterior) y aplica los cambios.
+  Una clave mal escrita es un error (antes un nombre mal escrito en una celda creaba una variable nueva
+  y el parámetro de verdad seguía con su valor viejo).
+- La config se guarda con cada corrida (corridas/<RUN_NAME>/config.json): con ella y pesos.npz la red se
+  reconstruye exactamente.
+- Regla de trabajo: UN cambio por corrida y semilla fija. nueva_config avisa si cambias más de una clave.
+"""
+import copy
+import json
+import os
+
+BASE = dict(
+    # ---------------- corrida ----------------
+    RUN_NAME="causal_anillo_cauces",
+    CAMBIO="paso 7 (base)",            # qué cambia respecto de la corrida anterior, en una frase
+    SEMILLA=7,                          # tf.random, np.random
+    DIR_CORRIDAS="corridas",            # cada corrida guarda todo en DIR_CORRIDAS/RUN_NAME/
+
+    # ---------------- DEM y dominio (marco local: x Este, y Norte, origen en el cráter) ----------------
+    DEM_PATH="../DEM/villarrica_dem_alos_utm19s.tif",
+    CRATER_LON=None, CRATER_LAT=None,   # None: el cráter es el máximo del DEM suavizado
+    DOM_X_MIN=-12_000.0, DOM_X_MAX=10_000.0,
+    DOM_Y_MIN=-7_000.0, DOM_Y_MAX=15_000.0,
+    ZB_SMOOTH_M=50.0,                   # [m] sigma del suavizado gaussiano del DEM
+    ZB_GRID_M=25.0,                     # [m] grilla de z_b que interpola la PINN
+    N_RUTAS=72,                         # rutas de máxima pendiente desde el anillo (S_ref y figuras)
+    Tmax=9000.0,                        # [s]
+
+    # ---------------- fuente: anillo solo en los rumbos que drenan a los cauces 2015 ----------------
+    SRC_R_IN=400.0, SRC_R_OUT=2000.0, SRC_EDGE_M=100.0,
+    SRC_VOLUME_RING=2.0e7,              # [m3] anillo COMPLETO de referencia: fija el espesor H_SRC
+    SRC_KEEP="espesor",                 # "espesor": H del anillo completo | "volumen": SRC_VOLUME_RING en los sectores
+    SRC_SECTOR_EDGE_DEG=5.0,
+    C_SRC_BG=0.35, C_SRC_PEAK=0.25,
+    SRC_BASIN_RADII=[800.0, 1200.0, 1600.0],
+    SRC_BASIN_NAZ=360,
+    SRC_BASIN_TRACE_M=25_000.0,
+    SRC_BASIN_CAPTURE_M=300.0,
+    SRC_BASIN_RUN_M=300.0,
+    SRC_BASIN_MIN_DEG=3.0,
+
+    # ---------------- cauces 2015 (lat, lon WGS84) ----------------
+    RIVERS_LATLON={
+        "Correntoso": [(-39.30290, -72.06799), (-39.33049, -72.05628), (-39.34024, -72.02702),
+                       (-39.36393, -72.00696), (-39.38734, -71.98689), (-39.40545, -71.95484)],
+        "Pedregoso": [(-39.30513, -71.88462), (-39.33105, -71.88267), (-39.34916, -71.89019),
+                      (-39.37536, -71.89688), (-39.39709, -71.91416)],
+        "Turbio": [(-39.27726, -71.90468), (-39.30262, -71.88880), (-39.31015, -71.87598),
+                   (-39.32742, -71.85898), (-39.36198, -71.85898), (-39.38149, -71.87709),
+                   (-39.43249, -71.87486)],
+    },
+    RIVER_DS=25.0, RIVER_SNAP_M=200.0, RIVER_SNAP_MIN_DEPTH=3.0, RIVER_HALF_WIDTH=150.0,
+
+    # ---------------- física ----------------
+    g=9.81, rho_m=1800.0, rho_f=1000.0,
+    mu0=0.20, alpha_C=1.2, alpha_p=4.0, C0=0.45, p_ref=1e4,
+    tau_p=120.0, chi_p=0.35, lambda_0=0.60,
+    xi_voellmy=500.0, h_dry=0.05, H_WET=0.01,
+    u_star=1.0, C_star=0.05, eps_u=1e-3,
+    Cmax=0.65,
+    t_ramp=20.0,                        # [s] omega = 1 - exp(-t/t_ramp) en el ansatz
+    h_scale=10.0, u_scale=10.0,         # escalas de salida de la red (p_scale = rho_m g h_scale)
+    PDE_DRY_W=0.05,                     # peso de mom/C/p donde h ~ 0 (la masa pesa 1 en todo el dominio)
+
+    # ---------------- red ----------------
+    FF_SEED=1234,
+    FF_SIGMAS_XY=[1.0, 5.0, 20.0], FF_M_XY=64,
+    FF_SIGMAS_T=[1.0, 10.0], FF_M_T=16,
+    LOG_TIME=False, T_LOG0=60.0,        # tiempo logarítmico como entrada (T_LOG0 también fija los instantes de caudal)
+    N_HIDDEN=192, N_LAYERS=5,
+    LR0=1e-3, LR_DECAY_STEPS=2500, LR_DECAY_RATE=0.5,
+
+    # ---------------- entrenamiento: currículo y pesos causales ----------------
+    N_EPOCHS=6000,
+    T_curr0=60.0,                       # [s] horizonte inicial
+    CURRICULUM_HOLD_FRAC=0.3, T_HOLD=600.0, CURRICULUM_FRAC=0.4,   # T_curr0 -> T_HOLD -> Tmax
+    CAUSAL_NT=32, CAUSAL_GAMMA=5.0,
+    CAUSAL_EPS_LIST=[1e-5, 3e-5, 1e-4, 3e-4],
+    CAUSAL_DELTA=0.9, CAUSAL_AVG=20, CAUSAL_LOG_EVERY=10,
+    PRINT_EVERY=100, REPORT_EVERY=500,
+
+    # Pesos de la pérdida. lambda = 0 apaga el término Y no se calcula (ahorra tiempo).
+    LAMBDAS={"masa": 10.0, "mom_x": 5.0, "mom_y": 5.0, "C": 2.0, "p": 2.0,
+             "BC": 1.0, "vol_total": 1.0e3, "cv_masa": 1.0e3, "cv_bloques": 1.0e3,
+             "vel": 0.5, "vol_rio": 30.0, "alcance": 10.0},
+
+    # ---------------- muestreo de los puntos de las EDP ----------------
+    pde_batch=8192,
+    SAMPLE_FRAC={"fuente": 0.25, "cauces": 0.25, "bordes": 0.10},
+    SAMPLE_T_WIN={"fuente": 300.0, "bordes": 300.0, "cauces": 3000.0},
+    SAMPLE_GRID_M=25.0, SAMPLE_SRC_H=0.05, SAMPLE_EDGE_G=0.10,
+    t_early=120.0,                      # [s] el 25 % del estrato uniforme cae en [0, t_early]
+    WET_FRAC=0.15, WET_H=0.10, WET_H_CAP=2.0, WET_POOL_N=16384, WET_CAND_N=200_000,
+    WET_EVERY=50, WET_JIT_XY=50.0, WET_JIT_T=60.0,
+
+    # ---------------- frontera abierta sin entrada de masa ----------------
+    N_BC=4096,                          # puntos NUEVOS por paso (antes 80 000 fijos)
+
+    # ---------------- conservación integral: dominio, discos y bloques ----------------
+    VOL_DX=275.0, NTV=17, T_VOL_EARLY=600.0, NTV_EARLY=8,
+    CV_RADII=[2600.0, 3500.0, 4500.0], CV_NPTS=120,
+    CVB_DX=5500.0, CVB_DY=5500.0, CVB_DS=275.0, N_FLUX_T=96,
+
+    # ---------------- velocidad en los cauces (r_min, r_max, v_min, v_max) ----------------
+    VEL_INTERVALS={
+        "Correntoso": [(2000.0, 19000.0, 5.0, 20.0)],
+        "Pedregoso": [(2000.0, 16000.0, 16.0, 20.0)],
+        "Turbio": [(2000.0, 12000.0, 20.0, 25.0)],
+    },
+    H_VEL_GATE=0.10, H_VEL_EDGE=0.03, N_VEL=4096, VEL_POOL_PER_RIVER=50_000, VEL_SEED=31,
+
+    # ---------------- volumen por cauce: secciones de control ----------------
+    RIVER_VOLUMES={
+        "Correntoso": dict(V=(0.9e5, 3.0e5), r_gate=5000.0, W=250.0),
+        "Pedregoso": dict(V=(3.0e5, 4.0e5), r_gate=5250.0, W=250.0, Qpeak=(2941.0, 7780.0)),
+        "Turbio": dict(V=(3.0e5, 4.0e5), r_gate=7500.0, W=250.0),
+    },
+    GATE_NS=25, GATE_NT=150, GATE_TAN_M=200.0, GATE_H_MIN=0.02,
+
+    # ---------------- alcance por cauce ----------------
+    RUNOUT_V_MIN=3.0e4, RUNOUT_V_TOL=5.0e3, RUNOUT_W=250.0,
+    RUNOUT_H_MIN=0.5, RUNOUT_H_TOL=0.05,
+    RUNOUT_TRAZA_L0=3000.0, RUNOUT_TRAZA_DS=250.0, RUNOUT_TRAZA_HW=125.0,
+    RUNOUT_NOPASO_L=1000.0, RUNOUT_T_ON=3600.0, RUNOUT_NT=48, RUNOUT_EDGE_M=150.0,
+    RUNOUT_MARKS=[
+        dict(id="Ped_14k5", ruta=["Pedregoso"], lfd=14500.0, tipo="llego", ancla=("Pedregoso", 15500.0),
+             ref="Johnson y Palma 2015: puente destruido a 14.5 km LFD"),
+        dict(id="PedTur_16k", ruta=["Pedregoso", "Turbio"], lfd=16000.0, tipo="llego", ancla=("Pedregoso", 15500.0),
+             ref="Johnson y Palma 2015: fuente acústica a 16 km LFD hasta las 05:30"),
+        dict(id="PedTur_20k", ruta=["Pedregoso", "Turbio"], lfd=20000.0, tipo="llego", ancla=("Pedregoso", 15500.0),
+             ref="Johnson y Palma 2015 (resumen); Flores y Amigo 2015: > 20 km", activo=False),
+    ],
+)
+
+# Claves que identifican la corrida pero no cambian el modelo
+_META = {"RUN_NAME", "CAMBIO", "DIR_CORRIDAS"}
+
+
+class Config(dict):
+    """dict con acceso por atributo (cfg.mu0) y de solo lectura."""
+
+    def __getattr__(self, k):
+        try:
+            return self[k]
+        except KeyError:
+            raise AttributeError(k) from None
+
+    def __setattr__(self, k, v):
+        raise AttributeError("La config es de solo lectura: usa nueva_config(base=cfg, ...)")
+
+    def __setitem__(self, k, v):
+        raise TypeError("La config es de solo lectura: usa nueva_config(base=cfg, ...)")
+
+    @property
+    def dir(self):
+        return os.path.join(self["DIR_CORRIDAS"], self["RUN_NAME"])
+
+
+def _normal(v):
+    """Tuplas -> listas (así la config en memoria y la leída del JSON comparan igual)."""
+    if isinstance(v, dict):
+        return {k: _normal(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [_normal(x) for x in v]
+    return v
+
+
+def nueva_config(base=None, avisar=True, **cambios):
+    """Config = base (BASE, otra Config o la ruta de un config.json) + cambios.
+
+    Para LAMBDAS se puede pasar un dict parcial: LAMBDAS={"alcance": 0.0} cambia solo ese peso."""
+    if base is None:
+        b = copy.deepcopy(BASE)
+    elif isinstance(base, str):
+        b = cargar_config(base)
+        b = copy.deepcopy(dict(b))
+    else:
+        b = copy.deepcopy(dict(base))
+    b = _normal(b)
+    for k, v in cambios.items():
+        if k not in BASE:
+            raise KeyError(f"'{k}' no es un parámetro (¿está mal escrito?). Ver lahar/config.py")
+        if k == "LAMBDAS":
+            desconocidos = set(v) - set(BASE["LAMBDAS"])
+            if desconocidos:
+                raise KeyError(f"LAMBDAS sin estos términos: {sorted(desconocidos)}")
+            v = {**b["LAMBDAS"], **v}
+        b[k] = _normal(v)
+    cfg = Config(b)
+    if avisar:
+        dif = diferencias(base if base is not None else BASE, cfg)
+        if dif:
+            print(f"Cambios respecto de la base ({len(dif)}):")
+            for k, (a, c) in dif.items():
+                print(f"  {k}: {a!r} -> {c!r}")
+        else:
+            print("Sin cambios respecto de la base.")
+        if len(dif) > 1:
+            print("  ! Más de un cambio en la misma corrida: si el resultado cambia no vas a saber cuál fue la causa.")
+    return cfg
+
+
+def diferencias(a, b):
+    """{clave: (valor en a, valor en b)} de las claves del modelo que difieren (sin RUN_NAME / CAMBIO)."""
+    a = _normal(dict(cargar_config(a) if isinstance(a, str) else a))
+    b = _normal(dict(cargar_config(b) if isinstance(b, str) else b))
+    out = {}
+    for k in sorted(set(a) | set(b)):
+        if k in _META:
+            continue
+        if k == "LAMBDAS" and k in a and k in b:
+            for t in sorted(set(a[k]) | set(b[k])):
+                if a[k].get(t) != b[k].get(t):
+                    out[f"LAMBDAS[{t}]"] = (a[k].get(t), b[k].get(t))
+            continue
+        if a.get(k) != b.get(k):
+            out[k] = (a.get(k), b.get(k))
+    return out
+
+
+def guardar_config(cfg, path):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(dict(cfg), f, indent=2, ensure_ascii=False)
+
+
+def cargar_config(path):
+    """Lee un config.json (o la carpeta de una corrida). Claves nuevas que no estaban toman el valor de BASE."""
+    if os.path.isdir(path):
+        path = os.path.join(path, "config.json")
+    with open(path) as f:
+        d = json.load(f)
+    faltan = set(BASE) - set(d)
+    if faltan:
+        print(f"  ({path}: sin {sorted(faltan)}; se usan los valores de BASE)")
+    return Config(_normal({**copy.deepcopy(BASE), **d}))

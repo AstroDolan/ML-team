@@ -1,0 +1,123 @@
+{
+  "S_ref": 0.05362003564164775,
+  "E_cr": 246966.68906150328,
+  "N_cr": 5632407.350623728,
+  "z_cr": 2839.9874933921656,
+  "H_SRC": 1.6577302486945051,
+  "SRC_VOLUME": 10161799.652679611,
+  "V0": 10147367.0,
+  "N_IN": 452,
+  "ZB_MEAN": 984.7797241210938,
+  "ZB_STD": 519.11181640625,
+  "VALLE_MEAN": null,
+  "VALLE_STD": null,
+  "SC_PDE": [
+    0.0011111111111111111,
+    0.05260125496445645,
+    0.05260125496445645,
+    7.222222222222222e-05,
+    19.62
+  ],
+  "sectores": [
+    [
+      331.5,
+      19.5
+    ],
+    [
+      35.5,
+      26.5
+    ],
+    [
+      113.5,
+      51.5
+    ]
+  ],
+  "cuencas": {
+    "Correntoso": {
+      "sectores": [
+        [
+          331.5,
+          19.5
+        ]
+      ],
+      "V": 1990530.2807094206
+    },
+    "Pedregoso": {
+      "sectores": [
+        [
+          35.5,
+          26.5
+        ]
+      ],
+      "V": 2774600.4254927314
+    },
+    "Turbio": {
+      "sectores": [
+        [
+          113.5,
+          51.5
+        ]
+      ],
+      "V": 5645185.37503751
+    }
+  },
+  "TERMS": [
+    "masa",
+    "mom_x",
+    "mom_y",
+    "C",
+    "p",
+    "BC",
+    "vol_total",
+    "cv_masa",
+    "cv_bloques",
+    "cv_aleatorio",
+    "vel_Correntoso",
+    "vel_Pedregoso",
+    "vel_Turbio",
+    "vol_Correntoso",
+    "vol_Pedregoso",
+    "vol_Turbio",
+    "alc_Ped_14k5",
+    "alc_PedTur_16k"
+  ],
+  "pesos": {
+    "masa": 10.0,
+    "mom_x": 5.0,
+    "mom_y": 5.0,
+    "C": 2.0,
+    "p": 2.0,
+    "BC": 1.0,
+    "vol_total": 1000.0,
+    "cv_masa": 1000.0,
+    "cv_bloques": 1000.0,
+    "cv_aleatorio": 1000.0,
+    "vel_Correntoso": 0.5,
+    "vel_Pedregoso": 0.5,
+    "vel_Turbio": 0.5,
+    "vol_Correntoso": 30.0,
+    "vol_Pedregoso": 30.0,
+    "vol_Turbio": 30.0,
+    "alc_Ped_14k5": 10.0,
+    "alc_PedTur_16k": 10.0
+  },
+  "n_hold": 1800,
+  "n_full": 4200,
+  "activas": [
+    "BC",
+    "vol_total",
+    "cv_masa",
+    "cv_bloques",
+    "cv_aleatorio",
+    "vel_Correntoso",
+    "vel_Pedregoso",
+    "vel_Turbio",
+    "vol_Correntoso",
+    "vol_Pedregoso",
+    "vol_Turbio",
+    "alc_Ped_14k5",
+    "alc_PedTur_16k"
+  ],
+  "lra": [],
+  "lra_desde": null
+}

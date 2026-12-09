@@ -1,0 +1,155 @@
+{
+  "run": "paso8_logtime",
+  "cambio": "LOG_TIME = True (tiempo logarítmico como entrada de la red)",
+  "aprobadas": 1,
+  "total": 8,
+  "metricas": {
+    "balance_global": {
+      "valor": 0.33364606376620154,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor a t = 450 s (0.666)"
+    },
+    "discos": {
+      "valor": 0.4300850599011642,
+      "umbral": 0.05,
+      "ok": false,
+      "nota": "peor: R = 3.5 km a t = 440 s"
+    },
+    "bloques_auditoria": {
+      "valor": 0.6088154811787915,
+      "umbral": 0.02,
+      "ok": false,
+      "nota": "+60.9 % V0 en x = +0.1, y = +0.7 km a t = 9000 s"
+    },
+    "huecos_km": {
+      "valor": 6.6000000000000005,
+      "umbral": 0.5,
+      "ok": false,
+      "nota": "Pedregoso: 6.6 km (alcance 12.1 km), Pedregoso->Turbio: 6.6 km (alcance 12.1 km), Correntoso: 0.6 km (alcance 7.3 km), Turbio: 0.0 km (alcance 0.0 km)"
+    },
+    "secciones": {
+      "valor": 0.3333333333333333,
+      "umbral": 1.0,
+      "ok": false,
+      "nota": "Correntoso 1.1e+05, Pedregoso 0.0e+00 (fuera), Turbio 0.0e+00 (fuera)"
+    },
+    "cinematica": {
+      "valor": 1.242345658553371,
+      "umbral": 0.5,
+      "ok": false,
+      "nota": "24 instantes antes de que salga 1 % de V0"
+    },
+    "masa_aislada": {
+      "valor": 0.04460143453961998,
+      "umbral": 0.05,
+      "ok": true,
+      "nota": "máx a t = 1800 s"
+    },
+    "salida_rastreada": {
+      "valor": 0.0,
+      "umbral": 0.8,
+      "ok": false,
+      "nota": "salió 0.437 V0"
+    }
+  },
+  "info": {
+    "bloques_entrenamiento_peor": 0.335208313985522,
+    "teletransporte_V0": 1.6662951465613403,
+    "teletransporte_1km_V0": 2.265873446995815,
+    "bloques_1km_peor": 0.38372493341512737,
+    "trampa_cuadratura": 0.3284916668530861,
+    "trampa_cuadratura_t": 620.0,
+    "traza": {
+      "Ped_14k5": {
+        "estaciones": 0.07142857142857142,
+        "entre": 0.07317073170731707,
+        "H": 0.5
+      },
+      "PedTur_16k": {
+        "estaciones": 0.0625,
+        "entre": 0.06382978723404255,
+        "H": 0.5
+      }
+    },
+    "compuertas_corridas": {
+      "Correntoso": {
+        "compuerta": 109426.921875,
+        "corridas": {
+          "-300": 171537.79702317197,
+          "-150": 204903.34103011718,
+          "150": 32440.238796347934,
+          "300": 63257.44688782784
+        }
+      },
+      "Pedregoso": {
+        "compuerta": 0.0,
+        "corridas": {
+          "-300": 0.0,
+          "-150": 0.0,
+          "150": 0.0,
+          "300": 0.0
+        }
+      },
+      "Turbio": {
+        "compuerta": 0.0,
+        "corridas": {
+          "-300": 0.0,
+          "-150": 0.0,
+          "150": 0.0,
+          "300": 0.0
+        }
+      }
+    },
+    "rutas": {
+      "Pedregoso": {
+        "alcance_km": 12.095559130272923,
+        "hueco_km": 6.6000000000000005
+      },
+      "Pedregoso->Turbio": {
+        "alcance_km": 12.095559130272923,
+        "hueco_km": 6.6000000000000005
+      },
+      "Correntoso": {
+        "alcance_km": 7.304108741225202,
+        "hueco_km": 0.6000000000000001
+      },
+      "Turbio": {
+        "alcance_km": 0.0,
+        "hueco_km": 0.0
+      }
+    },
+    "secciones": {
+      "Correntoso": 109431.4375,
+      "Pedregoso": 0.0,
+      "Turbio": 0.0
+    },
+    "salida_por_borde_V0": {
+      "S": 0.4151703452687529,
+      "N": 0.0014793754763783896,
+      "O": 0.015998254927257597,
+      "E": -7.133520106615921e-05
+    },
+    "salida_como_pelicula": 0.14457235202990537,
+    "masa_final_V0": 0.3402248583302447,
+    "pelicula_max_V0": 0.16233068144672405,
+    "frente_max_m": 11489.342888085463,
+    "velocidad": {
+      "Correntoso": {
+        "mojado": 0.05670103092783505,
+        "us_mediana": 0.7535910606384277,
+        "en_rango": 0.011363636363636364
+      },
+      "Pedregoso": {
+        "mojado": 0.042976266837716486,
+        "us_mediana": 2.1625747680664062,
+        "en_rango": 0.0
+      },
+      "Turbio": {
+        "mojado": 0.0,
+        "us_mediana": null,
+        "en_rango": null
+      }
+    }
+  }
+}
