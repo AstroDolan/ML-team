@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew) (preloaded format=pdflatex 2026.3.4)  9 DEC 2026 15:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew) (preloaded format=pdflatex 2026.3.4)  10 DEC 2026 20:49
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2259,17 +2259,17 @@ Overfull \hbox (2.4329pt too wide) in paragraph at lines 110--111
  []
 
 [28] [29] [30] [31] [32] [33]
-Overfull \hbox (5.02922pt too wide) detected at line 321
+Overfull \hbox (5.02922pt too wide) detected at line 340
 [][][]\OML/cmm/m/it/12 h[] \OT1/cmr/m/n/12 = [] \OML/cmm/m/it/12 m[] \OMS/cmsy/m/n/12 N[]\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/bx/n/12 c[]\OT1/cmr/m/n/12 ; ^^F[])\OML/cmm/m/it/12 ;  \OT1/cmr/bx/n/12 q[] \OT1/cmr/m/n/12 = [] \OML/cmm/m/it/12 m[] \OMS/cmsy/m/n/12 N[]\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/bx/n/12 c[]\OT1/cmr/m/n/12 ; ^^F[]) \OT1/cmr/bx/n/12 a[]\OML/cmm/m/it/12 ;  S[] \OT1/cmr/m/n/12 = [] [] \OMS/cmsy/m/n/12 N[]\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/bx/n/12 c[]\OT1/cmr/m/n/12 ; ^^F[])\OML/cmm/m/it/12 ;
  []
 
 
-Overfull \hbox (13.73994pt too wide) in paragraph at lines 326--329
+Overfull \hbox (13.73994pt too wide) in paragraph at lines 345--348
 \T1/qhv/m/n/12 (-20) de-ri-van-do di-rec-ta-men-te la gaus-sia-na. En con-se-cuen-cia, la ba-se con-ser-va la ma-sa exac-ta-men-te
  []
 
 [34]
-Overfull \hbox (0.76552pt too wide) in paragraph at lines 366--407
+Overfull \hbox (0.76552pt too wide) in paragraph at lines 385--426
  [][] 
  []
 
@@ -2277,10 +2277,10 @@ Overfull \hbox (0.76552pt too wide) in paragraph at lines 366--407
 <./Figuras/mapa_dominio.png, id=959, 1226.3663pt x 606.51207pt>
 File: ./Figuras/mapa_dominio.png Graphic file (type png)
 <use ./Figuras/mapa_dominio.png>
-Package pdftex.def Info: ./Figuras/mapa_dominio.png  used on input line 472.
+Package pdftex.def Info: ./Figuras/mapa_dominio.png  used on input line 491.
 (pdftex.def)             Requested size: 472.31573pt x 233.58653pt.
  [39] [40 <./Figuras/mapa_dominio.png>] [41]
-Overfull \hbox (0.77272pt too wide) in paragraph at lines 520--544
+Overfull \hbox (0.77272pt too wide) in paragraph at lines 539--563
  [][] 
  []
 
@@ -2288,35 +2288,35 @@ Overfull \hbox (0.77272pt too wide) in paragraph at lines 520--544
 <./Figuras/secciones_control.png, id=1025, 782.18378pt x 902.81908pt>
 File: ./Figuras/secciones_control.png Graphic file (type png)
 <use ./Figuras/secciones_control.png>
-Package pdftex.def Info: ./Figuras/secciones_control.png  used on input line 565.
+Package pdftex.def Info: ./Figuras/secciones_control.png  used on input line 584.
 (pdftex.def)             Requested size: 401.47125pt x 463.39346pt.
  [44] [45 <./Figuras/secciones_control.png>] [46]
-Overfull \hbox (8.7673pt too wide) in paragraph at lines 622--623
+Overfull \hbox (8.7673pt too wide) in paragraph at lines 641--642
 []\T1/qhv/m/n/12 (-20) la ele-va-ción del te-rreno $[]$ y el in-di-ca-dor de va-lle $[]$ (Sec-ción [][]3.3.2[][]), am-bos es-tan-da-ri-za-dos
  []
 
 [47]
-Overfull \hbox (26.33673pt too wide) in paragraph at lines 629--630
+Overfull \hbox (26.33673pt too wide) in paragraph at lines 648--649
 [] []\T1/qhv/b/n/12 (-20) Ca-rac-te-rís-ti-cas de Fou-rier.[] \T1/qhv/m/n/12 (-20) Las re-des neu-ro-na-les tien-den a apren-der pri-me-ro las com-po-nen-tes
  []
 
 
-Overfull \hbox (6.63734pt too wide) in paragraph at lines 638--639
+Overfull \hbox (6.63734pt too wide) in paragraph at lines 657--658
 [] []\T1/qhv/b/n/12 (-20) Ca-pas ocul-tas y ac-ti-va-ción.[] \T1/qhv/m/n/12 (-20) Ca-da ca-pa ocul-ta apli-ca la trans-for-ma-ción de la Ecua-ción []
  []
 
 [48] [49] [50]
-Overfull \hbox (6.10942pt too wide) in paragraph at lines 719--721
+Overfull \hbox (6.10942pt too wide) in paragraph at lines 738--740
 \T1/qhv/m/n/12 (-20) donde $\OML/cmm/m/it/12 e$ \T1/qhv/m/n/12 (-20) re-co-rre las cin-co ecua-cio-nes del sis-te-ma (ma-sa, las dos com-po-nen-tes del mo-men-tum,
  []
 
 
-Overfull \hbox (1.09991pt too wide) detected at line 732
+Overfull \hbox (1.09991pt too wide) detected at line 751
 [][][]\OMS/cmsy/m/n/12 L[]\OT1/cmr/m/n/12 ([]) = [] [] \OML/cmm/m/it/12 w[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 h[]\OT1/cmr/m/n/12 ) [][](\OML/cmm/m/it/12 t[]; \OT1/cmr/bx/n/12 x[]\OT1/cmr/m/n/12 )[][]\OML/cmm/m/it/12 ;  w[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 h\OT1/cmr/m/n/12 ) = []
  []
 
 [51] [52] [53] [54]
-Overfull \hbox (14.09944pt too wide) in paragraph at lines 854--856
+Overfull \hbox (14.09944pt too wide) in paragraph at lines 873--875
 \T1/qhv/m/n/12 (-20) va-rias es-ca-las o com-por-ta-mien-to caó-ti-co [[][]84[][]][][[][]86[][]]. El lahar reúne va-rias de es-tas ca-rac-te-rís-ti-cas
  []
 
@@ -2324,37 +2324,37 @@ Overfull \hbox (14.09944pt too wide) in paragraph at lines 854--856
 <./Figuras/res_perdidas.png, id=1236, 1319.76138pt x 1148.53708pt>
 File: ./Figuras/res_perdidas.png Graphic file (type png)
 <use ./Figuras/res_perdidas.png>
-Package pdftex.def Info: ./Figuras/res_perdidas.png  used on input line 1027.
+Package pdftex.def Info: ./Figuras/res_perdidas.png  used on input line 1046.
 (pdftex.def)             Requested size: 472.31573pt x 411.03703pt.
 <./Figuras/res_inundacion.png, id=1239, 1265.28093pt x 607.068pt>
 File: ./Figuras/res_inundacion.png Graphic file (type png)
 <use ./Figuras/res_inundacion.png>
-Package pdftex.def Info: ./Figuras/res_inundacion.png  used on input line 1041.
+Package pdftex.def Info: ./Figuras/res_inundacion.png  used on input line 1060.
 (pdftex.def)             Requested size: 472.31573pt x 226.61247pt.
  [64] [65 <./Figuras/res_perdidas.png>]
 <./Figuras/res_masa.png, id=1253, 1582.15707pt x 324.65907pt>
 File: ./Figuras/res_masa.png Graphic file (type png)
 <use ./Figuras/res_masa.png>
-Package pdftex.def Info: ./Figuras/res_masa.png  used on input line 1079.
+Package pdftex.def Info: ./Figuras/res_masa.png  used on input line 1098.
 (pdftex.def)             Requested size: 472.31573pt x 96.91794pt.
  [66 <./Figuras/res_inundacion.png>] [67 <./Figuras/res_masa.png>]
 <./Figuras/res_hidrogramas.png, id=1268, 930.05931pt x 772.73308pt>
 File: ./Figuras/res_hidrogramas.png Graphic file (type png)
 <use ./Figuras/res_hidrogramas.png>
-Package pdftex.def Info: ./Figuras/res_hidrogramas.png  used on input line 1095.
+Package pdftex.def Info: ./Figuras/res_hidrogramas.png  used on input line 1114.
 (pdftex.def)             Requested size: 425.08127pt x 353.17409pt.
 <./Figuras/res_secciones_vera.png, id=1274, 1291.96523pt x 711.58154pt>
 File: ./Figuras/res_secciones_vera.png Graphic file (type png)
 <use ./Figuras/res_secciones_vera.png>
-Package pdftex.def Info: ./Figuras/res_secciones_vera.png  used on input line 1105.
+Package pdftex.def Info: ./Figuras/res_secciones_vera.png  used on input line 1124.
 (pdftex.def)             Requested size: 472.31573pt x 260.14313pt.
 
-Overfull \hbox (5.82532pt too wide) in paragraph at lines 1114--1115
+Overfull \hbox (5.82532pt too wide) in paragraph at lines 1133--1134
 [] []\T1/qhv/b/n/12 (-20) Al-can-ce.[] \T1/qhv/m/n/12 (-20) En el Pe-dre-go-so, el flu-jo lle-ga a $\OT1/cmr/m/n/12 14[]3$$[]$ \T1/qhv/m/n/12 (-20) de dis-tan-cia de re-co-rri-do, en con-cor-dan-cia
  []
 
 [68] [69 <./Figuras/res_hidrogramas.png>] [70 <./Figuras/res_secciones_vera.png>]
-Overfull \hbox (4.03525pt too wide) in paragraph at lines 1126--1127
+Overfull \hbox (4.03525pt too wide) in paragraph at lines 1145--1146
 []\T1/qhv/b/n/12 (-20) Algunas ob-ser-va-cio-nes son in-com-pa-ti-bles con el mo-de-lo ac-tual. \T1/qhv/m/n/12 (-20) Con la re-sis-ten-cia
  []
 
@@ -2500,16 +2500,16 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: C0ACC8816473A96CC1D5085BF42FC2DD;11881.
+(rerunfilecheck)             Checksum: 28FCE97FA6D020C1E953DAFF13600E50;11955.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 66148 strings out of 467525
- 1498802 string characters out of 5408440
- 2527419 words of memory out of 5000000
- 93419 multiletter control sequences out of 15000+600000
+ 66147 strings out of 467525
+ 1498787 string characters out of 5408440
+ 2527465 words of memory out of 5000000
+ 93418 multiletter control sequences out of 15000+600000
  717836 words of font info for 253 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  118i,16n,131p,2489b,4573s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -2532,7 +2532,7 @@ pdfTeX warning (dest): name{Hfootnote.2} has been referenced but does not exist,
 pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist, replaced by a fixed one
 
 </opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib8.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/tex-gyre/qhvb.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/tex-gyre/qhvbi.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/tex-gyre/qhvr.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/tex-gyre/qhvri.pfb>
-Output written on main.pdf (92 pages, 56056768 bytes).
+Output written on main.pdf (92 pages, 56056784 bytes).
 PDF statistics:
  1587 PDF objects out of 1728 (max. 8388607)
  1399 compressed objects within 14 object streams

@@ -1,0 +1,409 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{none/global//global/global/global}
+  \entry{vallance2015lahars}{incollection}{}{}
+    \name{author}{2}{}{%
+      {{hash=VJW}{%
+         family={Vallance},
+         familyi={V\bibinitperiod},
+         given={James\bibnamedelima W.},
+         giveni={J\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+      {{hash=IRM}{%
+         family={Iverson},
+         familyi={I\bibinitperiod},
+         given={Richard\bibnamedelima M.},
+         giveni={R\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \name{editor}{5}{}{%
+      {{hash=SH}{%
+         family={Sigurdsson},
+         familyi={S\bibinitperiod},
+         given={Haraldur},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=HB}{%
+         family={Houghton},
+         familyi={H\bibinitperiod},
+         given={Bruce},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=MS}{%
+         family={McNutt},
+         familyi={M\bibinitperiod},
+         given={Stephen},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=RH}{%
+         family={Rymer},
+         familyi={R\bibinitperiod},
+         given={Hazel},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Stix},
+         familyi={S\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Academic Press}%
+    }
+    \strng{namehash}{VJW+1}
+    \strng{fullhash}{VJWIRM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{The Encyclopedia of Volcanoes}
+    \field{edition}{2nd}
+    \field{pages}{649\bibrangedash 664}
+    \field{title}{Lahars and Their Deposits}
+    \field{year}{2015}
+  \endentry
+
+  \entry{johnson2015lahar}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=JJB}{%
+         family={Johnson},
+         familyi={J\bibinitperiod},
+         given={Jeffrey\bibnamedelima B},
+         giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=PJL}{%
+         family={Palma},
+         familyi={P\bibinitperiod},
+         given={Jose\bibnamedelima L},
+         giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wiley Online Library}%
+    }
+    \strng{namehash}{JJB+1}
+    \strng{fullhash}{JJBPJL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{15}
+    \field{pages}{6324\bibrangedash 6325}
+    \field{title}{Lahar infrasound associated with Volc{\'a}n Villarrica's 3
+  March 2015 eruption}
+    \field{volume}{42}
+    \field{journaltitle}{Geophysical Research Letters}
+    \field{year}{2015}
+  \endentry
+
+  \entry{vera2018origen}{thesis}{}{}
+    \name{author}{1}{}{%
+      {{hash=V}{%
+         family={{Vera Rivadeneira}},
+         familyi={V\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{V1}
+    \strng{fullhash}{V1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Origen, transporte y emplazamiento de lahares y avalanchas
+  mixtas generadas en la erupción del 03 de marzo de 2015 en el {V}olcán
+  {V}illarrica, regiones de la {A}raucanía y {L}os {R}íos, {C}hile}
+    \list{location}{1}{%
+      {Concepci{\'o}n, Chile}%
+    }
+    \list{institution}{1}{%
+      {Universidad de Concepci{\'o}n}%
+    }
+    \field{type}{Memoria de título}
+    \field{year}{2018}
+  \endentry
+
+  \entry{RAISSI2019686}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=RM}{%
+         family={Raissi},
+         familyi={R\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=PP}{%
+         family={Perdikaris},
+         familyi={P\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=KG}{%
+         family={Karniadakis},
+         familyi={K\bibinitperiod},
+         given={G.E.},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \keyw{Data-driven scientific computing, Machine learning, Predictive
+  modeling, Runge–Kutta methods, Nonlinear dynamics}
+    \strng{namehash}{RM+1}
+    \strng{fullhash}{RMPPKG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{abstract}{%
+    We introduce physics-informed neural networks – neural networks that are
+  trained to solve supervised learning tasks while respecting any given laws of
+  physics described by general nonlinear partial differential equations. In
+  this work, we present our developments in the context of solving two main
+  classes of problems: data-driven solution and data-driven discovery of
+  partial differential equations. Depending on the nature and arrangement of
+  the available data, we devise two distinct types of algorithms, namely
+  continuous time and discrete time models. The first type of models forms a
+  new family of data-efficient spatio-temporal function approximators, while
+  the latter type allows the use of arbitrarily accurate implicit Runge–Kutta
+  time stepping schemes with unlimited number of stages. The effectiveness of
+  the proposed framework is demonstrated through a collection of classical
+  problems in fluids, quantum mechanics, reaction–diffusion systems, and the
+  propagation of nonlinear shallow-water waves.%
+    }
+    \verb{doi}
+    \verb https://doi.org/10.1016/j.jcp.2018.10.045
+    \endverb
+    \field{issn}{0021-9991}
+    \field{pages}{686\bibrangedash 707}
+    \field{title}{Physics-informed neural networks: A deep learning framework
+  for solving forward and inverse problems involving nonlinear partial
+  differential equations}
+    \verb{url}
+    \verb https://www.sciencedirect.com/science/article/pii/S0021999118307125
+    \endverb
+    \field{volume}{378}
+    \field{journaltitle}{Journal of Computational Physics}
+    \field{year}{2019}
+  \endentry
+
+  \entry{iverson2014depth}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=IRM}{%
+         family={Iverson},
+         familyi={I\bibinitperiod},
+         given={Richard\bibnamedelima M.},
+         giveni={R\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=GDL}{%
+         family={George},
+         familyi={G\bibinitperiod},
+         given={David\bibnamedelima L.},
+         giveni={D\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{IRM+1}
+    \strng{fullhash}{IRMGDL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1098/rspa.2013.0819
+    \endverb
+    \field{number}{2170}
+    \field{pages}{20130819}
+    \field{title}{A Depth-Averaged Debris-Flow Model that Includes the Effects
+  of Evolving Dilatancy. {I}. Physical Basis}
+    \field{volume}{470}
+    \field{journaltitle}{Proceedings of the Royal Society A: Mathematical,
+  Physical and Engineering Sciences}
+    \field{year}{2014}
+  \endentry
+
+  \entry{vera2017lahares}{misc}{}{}
+    \name{author}{4}{}{%
+      {{hash=VF}{%
+         family={Vera},
+         familyi={V\bibinitperiod},
+         given={Franco},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=PJ}{%
+         family={Palma},
+         familyi={P\bibinitperiod},
+         given={Jose},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=JJ}{%
+         family={Johnson},
+         familyi={J\bibinitperiod},
+         given={Jeff},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=FN}{%
+         family={Flores},
+         familyi={F\bibinitperiod},
+         given={Nayaret},
+         giveni={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{VF+1}
+    \strng{fullhash}{VFPJJJFN1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.13140/RG.2.2.18802.40643
+    \endverb
+    \field{title}{Lahares generados por avalanchas mixtas durante la erupción
+  del 03 de Marzo de 2015 en el Volcán Villarrica}
+    \field{month}{03}
+    \field{year}{2017}
+  \endentry
+
+  \entry{tancik2020fourier}{inproceedings}{}{}
+    \name{author}{9}{}{%
+      {{hash=TM}{%
+         family={Tancik},
+         familyi={T\bibinitperiod},
+         given={Matthew},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=SP}{%
+         family={Srinivasan},
+         familyi={S\bibinitperiod},
+         given={Pratul},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=MB}{%
+         family={Mildenhall},
+         familyi={M\bibinitperiod},
+         given={Ben},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=FKS}{%
+         family={Fridovich-Keil},
+         familyi={F\bibinithyphendelim K\bibinitperiod},
+         given={Sara},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=RN}{%
+         family={Raghavan},
+         familyi={R\bibinitperiod},
+         given={Nithin},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=SU}{%
+         family={Singhal},
+         familyi={S\bibinitperiod},
+         given={Utkarsh},
+         giveni={U\bibinitperiod},
+      }}%
+      {{hash=RR}{%
+         family={Ramamoorthi},
+         familyi={R\bibinitperiod},
+         given={Ravi},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=BJ}{%
+         family={Barron},
+         familyi={B\bibinitperiod},
+         given={Jonathan},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=NR}{%
+         family={Ng},
+         familyi={N\bibinitperiod},
+         given={Ren},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{TM+1}
+    \strng{fullhash}{TMSPMBFKSRNSURRBJNR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems}
+    \field{pages}{7537\bibrangedash 7547}
+    \field{title}{Fourier Features Let Networks Learn High Frequency Functions
+  in Low Dimensional Domains}
+    \field{volume}{33}
+    \field{year}{2020}
+  \endentry
+
+  \entry{lagaris1998artificial}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=LIE}{%
+         family={Lagaris},
+         familyi={L\bibinitperiod},
+         given={Isaac\bibnamedelima E.},
+         giveni={I\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=LA}{%
+         family={Likas},
+         familyi={L\bibinitperiod},
+         given={Aristidis},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=FDI}{%
+         family={Fotiadis},
+         familyi={F\bibinitperiod},
+         given={Dimitrios\bibnamedelima I.},
+         giveni={D\bibinitperiod\bibinitdelim I\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LIE+1}
+    \strng{fullhash}{LIELAFDI1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/72.712178
+    \endverb
+    \field{number}{5}
+    \field{pages}{987\bibrangedash 1000}
+    \field{title}{Artificial neural networks for solving ordinary and partial
+  differential equations}
+    \field{volume}{9}
+    \field{journaltitle}{IEEE Transactions on Neural Networks}
+    \field{year}{1998}
+  \endentry
+
+  \entry{wang2024respecting}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=WS}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Sifan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SS}{%
+         family={Sankaran},
+         familyi={S\bibinitperiod},
+         given={Shyam},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=PP}{%
+         family={Perdikaris},
+         familyi={P\bibinitperiod},
+         given={Paris},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WS+1}
+    \strng{fullhash}{WSSSPP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1016/j.cma.2024.116813
+    \endverb
+    \field{pages}{116813}
+    \field{title}{Respecting causality for training physics-informed neural
+  networks}
+    \field{volume}{421}
+    \field{journaltitle}{Computer Methods in Applied Mechanics and Engineering}
+    \field{year}{2024}
+  \endentry
+\enddatalist
+\endinput

@@ -28,8 +28,7 @@
 \contentsline {subsection}{\numberline {3.2.3}Sistema de ecuaciones gobernantes}{28}{subsection.3.2.3}%
 \contentsline {subsection}{\numberline {3.2.4}Relaciones de cierre}{29}{subsection.3.2.4}%
 \contentsline {subsection}{\numberline {3.2.5}Fricción de Coulomb con reposo}{30}{subsection.3.2.5}%
-\contentsline {subsection}{\numberline {3.2.6}Fuente: generación de los lahares}{32}{subsection.3.2.6}%
-\contentsline {paragraph}{Forma espacial.}{32}{subsection.3.2.6}%
+\contentsline {subsection}{\numberline {3.2.6}Generación de los lahares con fuentes de pulso}{32}{subsection.3.2.6}%
 \contentsline {paragraph}{Forma temporal.}{32}{equation.3.19}%
 \contentsline {subsection}{\numberline {3.2.7}Solución base de transporte}{33}{subsection.3.2.7}%
 \contentsline {subsection}{\numberline {3.2.8}Condiciones iniciales y de frontera}{35}{subsection.3.2.8}%

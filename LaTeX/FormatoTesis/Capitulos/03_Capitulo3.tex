@@ -109,20 +109,21 @@ que se aproxima a $\rho_f/\rho_m \approx 0{,}556$ cuando la presión es hidrost�
 
 El sistema está compuesto por cinco ecuaciones diferenciales parciales acopladas: la conservación de la masa, la conservación del momentum en las dos direcciones horizontales, el transporte de la concentración de sólidos y la evolución de la presión de poros basal.
 
+%////////////////////////////////////////////////////////
 \textit{Conservación de la masa.}
 %\paragraph{Conservación de la masa.}
 \begin{equation}
     \frac{\partial h}{\partial t} + \nabla\cdot(h\mathbf{u}) = S(x,y,t),
     \label{eq:masa}
 \end{equation}4
-donde $S$ es el término fuente, en \si{\metre\per\second}. Representa el aporte de masa en las cabeceras de cada cauce (Sección~\ref{subsec:fuente}). Si se integra la ecuación~\eqref{eq:masa} sobre una región $R$ del dominio y se aplica el teorema de la divergencia se obtiene su forma integral,
+donde $S$ es el término fuente, en \si{\metre\per\second}. Representa el aporte de masa en las cabeceras de cada cauce (sección~\ref{subsec:fuente}). Si se integra la ecuación~\eqref{eq:masa} sobre una región $R$ del dominio y se aplica el teorema de la divergencia se obtiene su forma integral,
 \begin{equation}
     \frac{\mathrm{d}}{\mathrm{d}t}\int_R h\,\mathrm{d}A = \int_R S\,\mathrm{d}A - \oint_{\partial R} h\,\mathbf{u}\cdot\mathbf{n}\,\mathrm{d}s,
     \label{eq:balance_masa}
 \end{equation}
 con $\mathbf{n}$ la normal exterior a la frontera $\partial R$. Esta forma integral se usa más adelante como restricción adicional de la función de pérdida.
 
-
+%////////////////////////////////////////////////////////
 \textit{Conservación del momentum.}
 \begin{equation}
     \frac{\partial \mathbf{u}}{\partial t} + (\mathbf{u}\cdot\nabla)\mathbf{u}
@@ -142,7 +143,7 @@ El término $g\nabla(h+z_b)$ junta el gradiente de presión hidrostática y la c
 El vector $\mathbf{T}$ es la fricción de Coulomb por unidad de masa (sección~\ref{subsec:friccion_reposo}). El último término corresponde a la resistencia turbulenta de Voellmy, con el coeficiente de turbulencia $\xi$. 
 Dentro de este último término, se tiene que $h_+ = \max(h,0)$ y la longitud $h_{\mathrm{dry}}$ evitan la división por cero en las zonas secas, lo cual es crucial para el entrenamiento efectivo de la red.
 
-
+%////////////////////////////////////////////////////////
 \textit{Transporte de la concentración de sólidos.}
 \begin{equation}
     \frac{\partial C}{\partial t} + \mathbf{u}\cdot\nabla C = 0.
@@ -151,6 +152,7 @@ Dentro de este último término, se tiene que $h_+ = \max(h,0)$ y la longitud $h
 Dado que en este modelo no se consideran términos de erosión ni depósito, la concentración solo se advecta con el flujo. Como el material ingresa con una concentración uniforme $C_{\mathrm{mat}}$ y el dominio parte seco, 
 la solución de la ecuación~\eqref{eq:concentracion} es $C \equiv C_{\mathrm{mat}}$. Esta ecuación se mantiene en el sistema porque es la que cambia cuando se incorporan el intercambio con el lecho y la ecuación de Exner.
 
+%////////////////////////////////////////////////////////
 \textit{Evolución de la presión de poros basal.}
 \begin{equation}
     \frac{\partial p}{\partial t} + \mathbf{u}\cdot\nabla p = \frac{p_{\mathrm{eq}}(h, C, \|\mathbf{u}\|) - p}{\tau_p},
@@ -164,28 +166,40 @@ tal que $p_{\mathrm{eq}}$ es la presión de equilibrio, que se ve en la ecuació
 
 El sistema se cierra con relaciones que vinculan la fricción, la presión de poros y la concentración del material.
 
-\textit{Coeficiente de fricción efectivo.} 
+%////////////////////////////////////////////////////////
+\textit{Coeficiente de fricción efectivo.}
+
 El coeficiente de fricción de Coulomb en movimiento es
 \begin{equation}
     \mu_{\mathrm{eff}}(C,p,h) = \mu_0\,\bigl[1 + \alpha_C\,(C - C_0)\bigr]
     \exp\!\left(-\alpha_p\,\frac{p}{\rho_m g h + p_{\mathrm{ref}}}\right),
     \label{eq:mu_eff}
 \end{equation}
-donde $\mu_0$ es el coeficiente de referencia, $C_0$ una concentración de referencia, $\alpha_C$ y $\alpha_p$ sensibilidades adimensionales, y $p_{\mathrm{ref}}$ una presión que evita la división por cero cuando $h \to 0$. La expresión representa dos efectos: (i)~la fricción aumenta con la carga de sólidos, y (ii)~disminuye cuando la presión de poros es alta, porque el fluido soporta parte del peso y reduce el esfuerzo normal efectivo entre los granos.
+donde $\mu_0$ es el coeficiente de referencia, $C_0$ una concentración de referencia, $\alpha_C$ y $\alpha_p$ sensibilidades adimensionales, y $p_{\mathrm{ref}}$ una presión que evita la división por cero cuando $h \to 0$. 
+La expresión matemáticarepresenta dos efectos: la fricción aumenta con la carga de sólidos incorporándose a la mezcla, y disminuye cuando la presión de poros es alta, porque el fluido soporta parte del peso y reduce el esfuerzo 
+normal efectivo entre los granos.
 
+%////////////////////////////////////////////////////////
 \textit{Presión de poros de equilibrio.}
 \begin{equation}
     p_{\mathrm{eq}} = \rho_f\, g\, h + \chi_p\,(\rho_m - \rho_f)\, g\, h\,\frac{C}{C + C_*}\,\frac{\|\mathbf{u}\|}{\|\mathbf{u}\| + u_*}.
     \label{eq:peq}
 \end{equation}
-El primer término es la presión hidrostática del fluido intersticial, que es el valor de equilibrio de un depósito en reposo. El segundo es un exceso de presión generado por el cizalle, que crece con la concentración y con la velocidad y se satura para $\|\mathbf{u}\| \gg u_*$. El parámetro $\chi_p \in [0,1]$ fija qué fracción del peso efectivo de los sólidos puede llegar a soportar el fluido. En términos de la razón de la Ecuación~\eqref{eq:razon_presion}, el equilibrio va de $\lambda = \rho_f/\rho_m$ en reposo a
+El primer término corresponde a la presión hidrostática del fluido intersticial, que es el valor de equilibrio cuando un depósito está reposo. 
+El segundo es un exceso de presión generado por el cizalle, que crece con la concentración y con la velocidad y se satura para $\|\mathbf{u}\| \gg u_*$. 
+El parámetro $\chi_p \in [0,1]$ fija qué fracción del peso efectivo de los sólidos puede llegar a soportar el fluido. 
+Siguiendo la ecuación~\eqref{eq:razon_presion}, el equilibrio va de $\lambda = \rho_f/\rho_m$ en reposo a
+
 \begin{equation}
     \lambda_{\mathrm{eq,max}} = \frac{\rho_f}{\rho_m} + \chi_p\left(1 - \frac{\rho_f}{\rho_m}\right)\frac{C_{\mathrm{mat}}}{C_{\mathrm{mat}} + C_*} \approx 0{,}70
     \label{eq:lambda_max}
 \end{equation}
-en un flujo rápido. Con estos valores y un espesor de \SI{1}{\metre}, el coeficiente efectivo de la Ecuación~\eqref{eq:mu_eff} queda entre $0{,}040$ y $0{,}057$.
+en un flujo rápido. Con estas aproximaciones y utilizando un espesor de \SI{1}{\metre}, el coeficiente efectivo de la ecuación~\eqref{eq:mu_eff} queda entre $0{,}040$ y $0{,}057$.
 
-\textit{Inclinación local y zonas secas.} El coseno de la inclinación local del terreno se calcula a partir del gradiente topográfico,
+%////////////////////////////////////////////////////////
+\textit{Inclinación local y zonas secas.} 
+
+El coseno de la inclinación local del terreno se calcula a partir del gradiente topográfico,
 \begin{equation}
     \cos\theta = \frac{1}{\sqrt{1 + \|\nabla z_b\|^2}},
     \label{eq:cos_theta}
@@ -195,7 +209,7 @@ y la fricción de Coulomb se apaga de forma suave en las zonas secas mediante
     w(h) = \frac{h_+}{h_+ + H_{\mathrm{wet}}},
     \label{eq:interruptor_seco}
 \end{equation}
-que vale aproximadamente uno donde $h \gg H_{\mathrm{wet}}$ y cero donde no hay flujo.
+que vale aproximadamente $1$ donde $h \gg H_{\mathrm{wet}}$ y $0$ donde no hay flujo.
 
 % --------------------------------------------------------------------------
 \subsection{Fricción de Coulomb con reposo}
@@ -239,12 +253,17 @@ donde $\mu_s \geq \mu_{\mathrm{eff}}$ es el coeficiente de fricción estático y
 El coeficiente estático se fija en $\mu_s = 0{,}62\,(1 - \rho_f/\rho_m) \approx 0{,}276$. El valor $0{,}62$ corresponde a la fricción residual medida en depósitos volcánicos, entre ellos los del lahar del Monte Santa Helena \cite{samuelson2008}, y el factor $(1 - \rho_f/\rho_m)$ descuenta una presión de poros hidrostática. Esas mediciones se realizaron con esfuerzos normales de \num{0,75} a \SI{8}{\mega\pascal}, mientras que en la base de los lahares modelados el esfuerzo es de \num{20} a \SI{60}{\kilo\pascal}, por lo que el valor se extrapola. Los parámetros $\gamma = \SI{10}{\per\second}$ y $u_c = \SI{0,1}{\metre\per\second}$ son numéricos: $\gamma$ no cambia la ley de la Ecuación~\eqref{eq:coulomb_conjunto}, solo el costo del movimiento lento en la función de pérdida. La fricción en movimiento, $\mu_{\mathrm{eff}}$, no se modifica.
 
 % --------------------------------------------------------------------------
-\subsection{Fuente: generación de los lahares}
+\subsection{Generación de los lahares con fuentes de pulso}
 \label{subsec:fuente}
 
-Según la reconstrucción de \cite{vera2018origen}, durante la fase paroxística del 3 de marzo de 2015 se produjeron avalanchas mixtas de piroclastos, nieve y hielo entre las 03:08 y las 03:59 hora local. Esas avalanchas fundieron unos \SI{43800}{\cubic\metre} de agua, la principal fuente de agua de los lahares, y cada una generó una descarga de agua y un pulso de lahar, con dos o tres pulsos por valle. El término fuente $S$ de la Ecuación~\eqref{eq:masa} reproduce esa secuencia separando su forma espacial de su forma temporal.
+Según Vera \cite{vera2018origen}, durante la fase paroxística del 3 de marzo de 2015 se produjeron avalanchas mixtas de piroclastos, nieve y hielo entre las 03:08 y las 03:59 hora local. 
+Esas avalanchas fundieron unos \SI{43800}{\cubic\metre} de agua, conviertiéndola en la principal fuente de agua de los lahares. Cada una generó una descarga de agua y un pulso de lahar, con dos o tres pulsos por valle. Sea $S$ término fuente de la ecuación~\eqref{eq:masa}
+que reproduce esa secuencia separando su forma espacial de su forma temporal.
 
-\paragraph{Forma espacial.} Cada cauce $c$ recibe su volumen $V_c$ en su cabecera $\vect{x}_c$ como una mancha gaussiana,
+%////////////////////////////////////////////////////////
+\textit{Forma espacial.} 
+
+Cada cauce $c$ recibe su volumen $V_c$ en su cabecera $\vect{x}_c$ como una mancha gaussiana,
 \begin{equation}
     h_{\mathrm{tot}}(\vect{x}) = \sum_c V_c\;\mathcal{N}_2(\vect{x} - \vect{x}_c;\,\sigma_0),
     \qquad

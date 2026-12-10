@@ -1,0 +1,395 @@
+\documentclass{beamer}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{tabularx}
+\usefonttheme[onlymath]{serif}
+\usepackage[spanish,provide=*]{babel}
+
+% other packages
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra, tcolorbox}
+\usepackage{graphicx,listings,stackengine}
+% Manejo robusto de nombres de archivo con espacios y rutas de imágenes
+\usepackage{grffile}
+%\graphicspath{{pic/}}
+
+
+\title[Modelamiento de Lahares mediante PINNs]{\large Modelamiento de Lahares mediante Redes Neuronales Informadas por la Física (PINNs): Aplicación
+al evento eruptivo de 2015 del volcán Villarica, Chile}
+
+\author[Dylan Jara]{
+    \textbf{\small Dylan Jara Carvajal} \\
+    \vspace{0.2cm}
+    {\scriptsize
+    \begin{tabular}{c c c}
+        Profesor Guía & Profesor Co-Guía & Profesor Informante \\
+        \textbf{Felipe Herrera} & \textbf{Johan Triana} & \textbf{Yuvineza Gomez-Leyton}
+    \end{tabular}
+    }
+}
+\institute[DMCC - USACH]{\small
+    Departamento de Matemática y Ciencia de la Computación\\
+    Universidad de Santiago de Chile
+}
+\date{\small\today}
+\usepackage{./Ritsumeikan}
+
+% ---------- Bibliografía con biblatex (backend bibtex: no requiere biber) ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[backend=bibtex,style=numeric,sorting=none,maxcitenames=1,mincitenames=1,
+            maxbibnames=1,minbibnames=1]{biblatex}
+\addbibresource{BibTesis.bib}
+
+% Formato "solo primera página": p. 347
+\DeclareFieldFormat{primerapagina}{p.~\mkfirstpage{#1}}
+
+% Formato corto, definido UNA sola vez: Autor, Journal, primera página, fecha
+\newbibmacro{cita:corta}{%
+  \printnames{labelname}%
+  \setunit{\addcomma\space}%
+  \iffieldundef{journaltitle}{\printfield{booktitle}}{\printfield{journaltitle}}%
+  \setunit{\addcomma\space}%
+  \printfield[primerapagina]{pages}%
+  \setunit{\addcomma\space}%
+  \printdate}
+
+% Recuadro de la esquina: usa el formato corto, una fuente por línea
+\DeclareCiteCommand{\citaesquina}{}{\usebibmacro{cita:corta}}{\par}{}
+
+% Bibliografía: cada tipo de entrada también usa el formato corto
+\newcommand{\drivercorto}[1]{%
+  \DeclareBibliographyDriver{#1}{\usebibmacro{cita:corta}\finentry}}
+\forcsvlist{\drivercorto}{article,book,inbook,incollection,inproceedings,misc,thesis,online,report}
+
+% Lista de referencias sin números [1], [2]
+\defbibenvironment{bibnonum}
+  {\list{}{\setlength{\leftmargin}{\bibhang}%
+           \setlength{\itemindent}{-\leftmargin}%
+           \setlength{\itemsep}{\bibitemsep}%
+           \setlength{\parsep}{\bibparsep}}}
+  {\endlist}
+  {\item}
+
+% \cite no imprime nada en el texto (ni [1] ni el espacio previo):
+% solo registra la clave para el recuadro de la esquina.
+\DeclareCiteCommand{\cite}{\unskip}{}{}{}
+
+% Cada \cite de la diapositiva guarda su clave; al dibujar el pie de página
+% se imprime un recuadro en la esquina inferior derecha y la lista se vacía.
+\makeatletter
+\gdef\esq@lista{}% lista etoolbox (para no repetir claves)
+\gdef\esq@csv{}%   las mismas claves separadas por comas (para \citaesquina)
+\AtEveryCitekey{%
+  \edef\esq@clave{\thefield{entrykey}}%
+  \xifinlist{\esq@clave}{\esq@lista}{}{%
+    \listxadd\esq@lista{\esq@clave}%
+    \ifdefempty{\esq@csv}%
+      {\xdef\esq@csv{\esq@clave}}%
+      {\xdef\esq@csv{\esq@csv,\esq@clave}}}}
+\addtobeamertemplate{footline}{%
+  \ifdefempty{\esq@csv}{}{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=south east, draw=ritsumeikan, fill=white, rounded corners=2pt,
+            inner sep=2pt, text width=4.8cm, align=left, font=\tiny]
+        at ([xshift=-2mm,yshift=7.5mm]current page.south east)
+        {\expandafter\citaesquina\expandafter{\esq@csv}};
+    \end{tikzpicture}%
+    \gdef\esq@lista{}\gdef\esq@csv{}}%
+}{}
+\makeatother
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{ccnuMainColor}{RGB}{57,64,73}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{halfgray}{gray}{0.55}
+\newcommand{\ok}{\textcolor{deepgreen}{$\checkmark$}}
+\newcommand{\mal}{\textcolor{red}{$\times$}}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{ccnuMainColor},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+    \vspace*{-0.6cm}
+    \begin{figure}
+        \begin{center}
+                \includegraphics[keepaspectratio, width=0.25\textwidth]{./Pics/Usach S1.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \tableofcontents[sectionstyle=show, subsectionstyle=show/shaded/hide]
+\end{frame}
+
+%//////////////////////////////////////////////////////%
+%//////////////////////////////////////////////////////%
+\section{Introducción}
+
+\begin{frame}{Lahares: el evento de Villarrica 2015}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \footnotesize
+            \begin{itemize}
+                \item \textbf{Lahar:} flujo de agua y sedimento volcánico que desciende por los cauces de un volcán \cite{vallance2015lahars}.
+                \item \textbf{3 de marzo de 2015:} una erupción de $\sim$18 min funde nieve y hielo del cráter.
+                \item Lahares por 3 cauces: $>20$ km de recorrido durante $\sim$2,5 h \cite{johnson2015lahar}.
+                \item 3.000 personas evacuadas y 2 puentes destruidos.
+                \item \textbf{Pocos datos:} volúmenes, caudales y velocidades puntuales \cite{vera2018origen}.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.54\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=\textwidth]{Pics/VolcanVillarrica.png}
+                \caption{\scriptsize Volcán Villarrica y cauces del evento de 2015.}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Redes Neuronales Informadas por la Física (PINNs)}
+    \footnotesize
+    \begin{itemize}
+        \item Una red neuronal recibe $(x,y,t)$ y predice la solución $\mathbf{q}_\theta(x,y,t)$ \cite{RAISSI2019686}.
+        \item Las ecuaciones diferenciales entran a la \textbf{función de pérdida}; las derivadas se obtienen con \textbf{diferenciación automática}.
+        \item No requiere malla ni datos etiquetados en todo el dominio: aprende de la física y de pocas observaciones.
+    \end{itemize}
+    \vspace{-0.2cm}
+    \begin{figure}
+        \centering
+        \includegraphics[width=5.6cm]{Pics/pdeloss.jpeg}
+        \caption{\scriptsize Esquema de una PINN.}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Objetivos}
+    \begin{block}{Objetivo general}
+        \small Desarrollar un modelo de lahares basado en PINNs, aplicado al evento eruptivo de 2015 del volcán Villarrica, a partir de un sistema acoplado de ecuaciones de flujo somero, concentración sólida y presión de poros.
+    \end{block}
+    \begin{enumerate}
+        \item \small Formular el sistema de EDPs que describe el lahar.
+        \item \small Construir y entrenar una PINN que lo resuelva sobre la topografía real.
+        \item \small Diagnosticar las patologías del entrenamiento e incorporar técnicas de estabilización.
+        \item \small Predecir el flujo de forma realista para generar un mapa de peligro volcánico.
+    \end{enumerate}
+\end{frame}
+
+%/////////////////////////////////////////////%
+%/////////////////////////////////////////////%
+\section{Metodología}
+
+\begin{frame}{Problema a resolver}
+    \small
+    La red aprende el estado del flujo en cada punto y cada instante:
+    \[
+        (x,y,t) \;\longmapsto\; \mathbf{q}_\theta = (\,h,\; u,\; v,\; C,\; p\,)
+    \]
+    \vspace{-0.4cm}
+    \begin{center}
+        \scriptsize espesor \quad velocidad $(u,v)$ \quad concentración de sólidos \quad presión de poros
+    \end{center}
+    Debe cumplir un sistema de \textbf{5 EDPs acopladas} de flujo somero \cite{iverson2014depth}:
+    \[
+        \frac{\partial \mathbf{q}}{\partial t} + \mathcal{N}[\mathbf{q}] = \mathbf{0},
+        \qquad \text{p.\,ej. masa: } \;\frac{\partial h}{\partial t} + \nabla\cdot(h\mathbf{u}) = S(x,y,t)
+    \]
+    \begin{itemize}
+        \item \textbf{Masa}, \textbf{momentum} (gravedad $-$ fricción),\\ \textbf{concentración} y \textbf{presión de poros}.
+        \item $S$: material que entra en pulsos a los cauces.
+        \item Solo derivadas de primer orden.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Dominio y datos}
+    \begin{figure}
+        \centering
+        \includegraphics[width=9.6cm]{Pics/mapa_dominio.png}
+        \caption{\scriptsize Modelo de elevación ALOS PALSAR (12,5 m) y dominio de la PINN.}
+    \end{figure}
+    \vspace{-0.2cm}
+    \small
+    \begin{itemize}
+        \item Dominio de $22 \times 22$ km, $t \in [0,\ 9000]$ s ($\sim$2,5 h).
+        \item 3 cauces y $7\times10^{5}$ m$^3$ de material \cite{vera2017lahares}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Arquitectura de la red}
+    \centering
+    \begin{tikzpicture}[
+        caja/.style={draw=ritsumeikan, fill=ritsumeikan!10, rounded corners=3pt,
+                     align=center, font=\scriptsize, minimum height=1.2cm, text width=1.55cm, inner sep=2pt},
+        flecha/.style={-{Stealth[length=2mm]}, thick, ritsumeikan},
+        node distance=0.32cm]
+        \node[caja] (in)  {$(x,y,t)$\\ + elevación\\ + indicador de valle};
+        \node[caja, right=of in] (ff) {Fourier features\\ (453 entradas)};
+        \node[caja, right=of ff] (mlp) {MLP\\ $5\times192$\\ swish};
+        \node[caja, right=of mlp] (out) {Salida\\ restringida};
+        \node[caja, right=of out] (q) {$h,u,v,C,p$};
+        \draw[flecha] (in) -- (ff);
+        \draw[flecha] (ff) -- (mlp);
+        \draw[flecha] (mlp) -- (out);
+        \draw[flecha] (out) -- (q);
+        \node[caja, below=0.45cm of mlp, text width=4.2cm, minimum height=0.8cm] (loss)
+            {Diferenciación automática $\rightarrow$ residuos de las EDPs + restricciones $\rightarrow \mathcal{L}(\theta)$};
+        \draw[flecha] (q.south) |- (loss.east);
+        \draw[flecha, dashed] (loss.west) -| node[pos=0.25, above, font=\tiny, text=black] {Adam} (in.south);
+    \end{tikzpicture}
+
+    \vspace{0.1cm}
+    \raggedright
+    \footnotesize
+    \begin{itemize}
+        \item \textbf{Fourier features} \cite{tancik2020fourier}: representan cauces de 20--70 m en 22 km.
+        \item \textbf{Imposición fuerte} \cite{lagaris1998artificial}: $h \geq 0$ y condición inicial exacta por construcción.
+        \item Parte de una \textbf{solución base analítica} y aprende su corrección.\\ (236 mil parámetros)
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Función de pérdida y entrenamiento}
+    \small
+    \[
+        \mathcal{L}(\theta) = \underbrace{\sum_{e} \lambda_e\,\mathcal{L}_{r,e}}_{\text{5 EDPs}}
+        + \underbrace{\lambda_{bc}\,\mathcal{L}_{bc}}_{\text{frontera}}
+        + \underbrace{\sum_{j} \lambda_j\,\mathcal{L}_{\mathrm{int},j}}_{\text{conservación de masa}}
+        + \underbrace{\sum_{k} \lambda_k\,\mathcal{L}_{\mathrm{obs},k}}_{\text{observaciones 2015}}
+    \]
+    \begin{itemize}
+        \item \textbf{18 términos} con pesos fijos; las observaciones (velocidad, volumen, alcance) son penalizaciones por intervalo.
+        \item \textbf{Muestreo estratificado:} 8.192 puntos por iteración, concentrados en fuente, cauces y zona con flujo, \textbf{resorteados en cada paso}.
+        \item \textbf{Currículo temporal:} el horizonte crece $60 \to 600 \to 9000$ s.
+        \item \textbf{Pesos causales} \cite{wang2024respecting}: se resuelve primero el pasado y luego el futuro.
+        \item Adam, $\eta_0 = 10^{-3}$, 6.000 iteraciones: \textbf{57 min} en una RTX 5070 Ti (TensorFlow).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Patologías del entrenamiento}
+    \scriptsize
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Problema} & \textbf{Qué hizo la red} & \textbf{Solución} \\
+        \midrule
+        Sesgo espectral & El lahar se volvía una película difusa que se detenía a los pocos km & Fourier features + indicador de valle como entrada \\
+        Soluciones triviales & Borrar o detener la masa: residuo bajo sin flujo & Solución base + restricciones integrales de masa \\
+        ``Hacer trampa'' en la pérdida & Concentrar masa justo en los puntos donde se medía (1,5$\times$ el promedio) & Puntos y cuadraturas aleatorias en cada iteración \\
+        Atajos físicos & Bajar la concentración de 0,6 a 0,03 para reducir la fricción & Concentración fija y presión de poros acotada \\
+        Escalas dispares & Términos en Pa, m y m/s dominaban la pérdida & Escalamiento de entradas, salidas y residuos \\
+        Pesos adaptativos & Los pesos explotaban y el lahar no salía de la fuente & Pesos fijos \\
+        \bottomrule
+    \end{tabularx}
+\end{frame}
+
+%/////////////////////////////////////////////%
+%/////////////////////////////////////////////%
+\section{Resultados preliminares}
+
+\begin{frame}{Entrenamiento}
+    \begin{figure}
+        \centering
+        % Primera fila de la figura de pérdidas de la tesis (masa, momentum x, momentum y)
+        \includegraphics[width=\textwidth, trim=0 911.6 340 0, clip]{Pics/res_perdidas.png}
+        \caption{\scriptsize Evolución de los residuos de masa y momentum durante el entrenamiento.}
+    \end{figure}
+    \small
+    \begin{itemize}
+        \item La pérdida total baja de 2.331 a 1.567.
+        \item El momentum aporta $\sim$85\% de la pérdida final y \textbf{no se estabiliza}: el entrenamiento no convergió.
+        \item Los pesos causales nunca permitieron endurecer la tolerancia.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Solución obtenida}
+    \begin{figure}
+        \centering
+        \includegraphics[width=10.2cm]{Pics/res_inundacion.png}
+        \caption{\scriptsize Espesor máximo (izq.) y rapidez máxima (der.) predichos por la PINN.}
+    \end{figure}
+    \vspace{-0.2cm}
+    \small
+    \begin{itemize}
+        \item Flujo \textbf{encauzado} por los 3 cauces: alcance de 15,8, 14,3 y 21,9 km.
+        \item Espesor máximo de 1 a 4 m; rapidez máxima de 17,7 m/s.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparación con el evento de 2015}
+    \begin{columns}[T]
+        \begin{column}{0.42\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=\textwidth]{Pics/res_hidrogramas.png}
+                \caption{\scriptsize Caudal y volumen acumulado por cauce (franja: literatura).}
+            \end{figure}
+        \end{column}
+        \begin{column}{0.58\textwidth}
+            \scriptsize
+            \renewcommand{\arraystretch}{1.2}
+            \setlength{\tabcolsep}{3pt}
+            \begin{tabular}{@{}l r r c@{}}
+                \toprule
+                \textbf{Magnitud} & \textbf{PINN} & \textbf{2015} & \\
+                \midrule
+                Caudal máx. Correntoso & 2.000 & 661--5.057 & \ok \\
+                Caudal máx. Pedregoso  & 1.900 & 717--3.006 & \ok \\
+                Alcance Pedregoso      & 14,3 km & 14,5 km & \ok \\
+                Velocidad del pulso    & 17,7 m/s & 38 m/s & \mal \\
+                Duración               & 1,5--1,7 h & 2,5 h & \mal \\
+                \midrule
+                Métricas de verificación & \multicolumn{2}{r}{4 de 8 aprobadas} & \\
+                Exceso de masa máx.      & \multicolumn{2}{r}{12,5\%} & \mal \\
+                \bottomrule
+            \end{tabular}
+            \vspace{0.2cm}
+
+            Caudales en m$^3$/s; datos de la literatura.\cite{vera2018origen,johnson2015lahar}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%/////////////////////////////////////////////%
+%/////////////////////////////////////////////%
+\section{Conclusiones y trabajo futuro}
+
+\begin{frame}{Conclusiones y trabajo futuro}
+    \begin{block}{Conclusiones}
+        \footnotesize
+        \begin{itemize}
+            \item La PINN reproduce los rasgos generales del lahar de 2015: flujo encauzado, caudales y alcance del orden de lo observado.
+            \item Una pérdida baja \textbf{no garantiza} una solución correcta: la red explota atajos, por lo que se requieren métricas independientes.
+            \item La solución aún depende mucho de la base analítica (difiere solo un 6\%).
+        \end{itemize}
+    \end{block}
+    \begin{block}{Trabajo futuro}
+        \footnotesize
+        \begin{itemize}
+            \item Comparar con un solver de volúmenes finitos de las mismas ecuaciones.
+            \item Mejorar la conservación de masa y la convergencia del momentum.
+            \item Incorporar erosión y depósito, y generar el mapa de peligro.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Referencias}
+    \tiny
+    \printbibliography[heading=none,env=bibnonum]
+\end{frame}
+
+\end{document}
