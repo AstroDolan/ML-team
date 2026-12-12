@@ -257,8 +257,8 @@ El coeficiente estático se fija en $\mu_s = 0{,}62\,(1 - \rho_f/\rho_m) \approx
 \label{subsec:fuente}
 
 Según Vera \cite{vera2018origen}, durante la fase paroxística del 3 de marzo de 2015 se produjeron avalanchas mixtas de piroclastos, nieve y hielo entre las 03:08 y las 03:59 hora local. 
-Esas avalanchas fundieron unos \SI{43800}{\cubic\metre} de agua, conviertiéndola en la principal fuente de agua de los lahares. Cada una generó una descarga de agua y un pulso de lahar, con dos o tres pulsos por valle. Sea $S$ término fuente de la ecuación~\eqref{eq:masa}
-que reproduce esa secuencia separando su forma espacial de su forma temporal.
+Esas avalanchas fundieron unos \SI{43800}{\cubic\metre} de agua, conviertiéndola en la principal fuente de agua de los lahares. Cada una generó una descarga de agua y un pulso de lahar, con dos o tres pulsos por valle. Sea $S$ el término fuente de la ecuación~\eqref{eq:masa}, 
+este reproduce esa secuencia separando su forma espacial de su forma temporal.
 
 %////////////////////////////////////////////////////////
 \textit{Forma espacial.} 
@@ -270,14 +270,22 @@ Cada cauce $c$ recibe su volumen $V_c$ en su cabecera $\vect{x}_c$ como una manc
     \mathcal{N}_2(\vect{r};\sigma) = \frac{1}{2\pi\sigma^2}\exp\!\left(-\frac{\|\vect{r}\|^2}{2\sigma^2}\right),
     \label{eq:htot}
 \end{equation}
-con $\sigma_0 = \SI{150}{\metre}$, del orden del ancho de los depósitos de las avalanchas mixtas, de 140 a \SI{560}{\metre} \cite{vera2018origen}. La cabecera es el primer punto del eje de cada cauce dentro del dominio. En el caso del Turbio, se ubica \SI{2,2}{\kilo\metre} aguas abajo de ese punto, porque los primeros kilómetros del eje cartografiado cruzan una loma sin un valle definido en el modelo de elevación. Los volúmenes son $V_c = \SI{3e5}{\cubic\metre}$ para el Correntoso, y \SI{2e5}{\cubic\metre} para el Pedregoso y para el Turbio, de modo que el volumen total es $V_0 = \SI{7e5}{\cubic\metre}$. Estos valores provienen de los volúmenes de nieve y hielo erosionados estimados por \cite{vera2017lahares}. Los \SI{4e5}{\cubic\metre} que esos autores reportan en conjunto para el Pedregoso y el Turbio se repartieron por partes iguales, lo que constituye un supuesto de este trabajo.
+con $\sigma_0 = \SI{150}{\metre}$, del orden del ancho de los depósitos de las avalanchas mixtas, de 140 a \SI{560}{\metre} \cite{vera2018origen}. La cabecera es el primer punto del eje de cada cauce dentro del dominio. 
+Para el caso del Turbio, la mancha fuente se ubica \SI{2,2}{\kilo\metre} aguas abajo de ese punto, dado que en los primeros kilómetros se cruza una loma sin un valle definido en el modelo de elevación. 
+Los volúmenes utilizados en este trabajo son $V_c = \SI{3e5}{\cubic\metre}$ para el Correntoso, y \SI{2e5}{\cubic\metre} para el Pedregoso y para el Turbio, de modo que el volumen total es $V_0 = \SI{7e5}{\cubic\metre}$. 
+Estos valores provienen de los volúmenes de nieve y hielo erosionados estimados por Vera et al. \cite{vera2017lahares}. 
+Los \SI{4e5}{\cubic\metre} que los autores reportan como conjunto para el Pedregoso y el Turbio se repartieron por partes iguales, lo que significa un supuesto en este trabajo.
 
-\paragraph{Forma temporal.} La fracción del volumen entregada hasta el instante $t$ es $G(t)$, con $G(0) = 0$ y $G(T_{\max}) = 1$. Cada avalancha $i$ aporta un pulso gaussiano de duración $\sigma_t$, centrado en su hora $t_i$ más un retardo $t_r$, que representa el tiempo de viaje de la avalancha hasta la cabecera:
+%////////////////////////////////////////////////////////
+\textit{Forma temporal.} 
+
+La fracción del volumen entregada hasta el instante $t$ es $G(t)$, con $G(0) = 0$ y $G(T_{\max}) = 1$. Cada avalancha $i$ aporta un pulso gaussiano de duración $\sigma_t$, centrado en su hora $t_i$ más un retardo $t_r$, que representa el tiempo de viaje de la avalancha hasta la cabecera:
 \begin{equation}
     G'(t) = \frac{1}{I}\sum_i \frac{w_i}{\sigma_t\sqrt{2\pi}}\exp\!\left(-\frac{(t - t_i - t_r)^2}{2\sigma_t^2}\right),
     \label{eq:pulsos}
 \end{equation}
-donde $I$ normaliza la suma para que $G(T_{\max}) = 1$. Las horas $t_i$ y los pesos $w_i$ se presentan en la Tabla~\ref{tab:pulsos}. Los pesos son un supuesto, porque no existen estimaciones del volumen asociado a cada avalancha: se asignó el \SI{40}{\percent} del volumen a cada una de las dos avalanchas grandes y el \SI{20}{\percent} restante, por partes iguales, a las seis pequeñas. Finalmente, el término fuente es
+tal que $I$ normaliza la suma para que $G(T_{\max}) = 1$. Las horas $t_i$ y los pesos $w_i$ estan presentados en la tabla~\ref{tab:pulsos}. Los pesos son un supuesto dado que no existen estimaciones del volumen en la literatura asociado a cada avalancha. 
+Luego de distintas pruebas se asignó el \SI{40}{\percent} del volumen a cada una de las dos avalanchas grandes y el \SI{20}{\percent} restante, por partes iguales, a las seis pequeñas. Finalmente, el término fuente es,
 \begin{equation}
     S(\vect{x},t) = h_{\mathrm{tot}}(\vect{x})\,G'(t),
     \qquad
@@ -287,7 +295,7 @@ donde $I$ normaliza la suma para que $G(T_{\max}) = 1$. Las horas $t_i$ y los pe
 
 \begin{table}[htbp]
     \centering
-    \caption{Pulsos de la fuente. Horas de las avalanchas mixtas, medidas desde las 03:08:36 hora local, y peso asignado a cada pulso. Se usa $t_r = \SI{100}{\second}$ y $\sigma_t = \SI{40}{\second}$.}
+    \caption{Pulsos de la fuente. Horas de las avalanchas mixtas, medidas desde las 03:08:36 hora local, y peso asignado a cada pulso. con $t_r = \SI{100}{\second}$ y $\sigma_t = \SI{40}{\second}$.}
     \label{tab:pulsos}
     \begin{tabular}{lrrr}
         \toprule
@@ -308,28 +316,33 @@ donde $I$ normaliza la suma para que $G(T_{\max}) = 1$. Las horas $t_i$ y los pe
 \subsection{Solución base de transporte}
 \label{subsec:base_transporte}
 
-La PINN no aprende el flujo desde cero, sino como una corrección de una solución aproximada construida en forma analítica, denominada \emph{base de transporte}. La base cumple dos funciones. Por una parte, es el punto de partida de la red: con la última capa inicializada en cero, la red reproduce exactamente la base (Sección~\ref{sec:diseno_pinn}). Por otra, es la referencia de las restricciones integrales de conservación de la masa, por lo que debe cumplir la Ecuación~\eqref{eq:masa} en forma exacta. Una referencia más simple, como la masa acumulándose en reposo en las cabeceras, también cumple la conservación de la masa, pero en ese caso el estado que minimiza las restricciones integrales es un lahar que no se mueve, y la red no aprende a transportar el material.
+La PINN no aprende el flujo desde cero, sino que aprende una corrección de una solución aproximada construida en forma analítica, denominada \emph{base de transporte}. Esta base cumple dos funciones, ser el punto de partida de la red con la última capa inicializada en cero, 
+reproduciendo exactamente la base (Sección~\ref{sec:diseno_pinn}). Y por otra, es la referencia de las restricciones integrales de conservación de la masa, por lo que debe cumplir la ecuación~\eqref{eq:masa} en forma exacta. 
+En un caso más simple, siendo la masa acumulándose en reposo en las cabeceras cumple la conservación de la masa igualmente, pero en ese caso el estado que minimiza las restricciones integrales es un lahar que no se mueve, por lo que la red no aprende el transporte del material.
 
 La base se construye de la siguiente manera:
 \begin{enumerate}
-    \item \textbf{Rutas.} El material de cada cabecera desciende por una ruta: el eje del Correntoso, el del Pedregoso seguido del Turbio y el del Turbio. Las rutas se corrigen hacia el fondo del cauce del modelo de elevación y se prolongan \SI{3}{\kilo\metre} fuera del dominio, para que el material que llega a la frontera pueda salir.
-    \item \textbf{Submanchas.} Cada pulso de la Ecuación~\eqref{eq:pulsos} se divide en $K = 32$ submanchas, que nacen en la cabecera en instantes distribuidos dentro del pulso. La masa de la submancha $k$ crece desde cero según
+    \item \textit{Rutas:} El material de cada cabecera desciende por una ruta: el eje del Correntoso, el del Pedregoso seguido del Turbio y el del Turbio. Las rutas se corrigen hacia el fondo del cauce del modelo de elevación y se prolongan \SI{3}{\kilo\metre} fuera del dominio, para que el material que llega a la frontera pueda salir.
+    \item \textit{Submanchas:} Cada pulso proveniente de la ecuación~\eqref{eq:pulsos} se divide en $K = 32$ submanchas que nacen en la cabecera en instantes distribuidos dentro del pulso. La masa de la submancha $k$ crece desde cero según
     \begin{equation}
         m_k(t) = A_k\left[\Phi\!\left(\frac{t - \tau_k}{\delta}\right) - \Phi\!\left(\frac{-\tau_k}{\delta}\right)\right],
         \label{eq:masa_submancha}
     \end{equation}
-    con $\tau_k$ su instante de nacimiento, $\delta$ el ancho del nacimiento, $\Phi$ la función de distribución normal estándar y $A_k$ una constante que fija su masa final.
-    \item \textbf{Cinemática.} Cada submancha recorre su ruta como un punto material de Voellmy \cite{perla1980two}, con la misma fricción de la Ecuación~\eqref{eq:momento}:
+    con $\tau_k$ su instante de nacimiento, $\delta$ el ancho del nacimiento, $\Phi$ la función de distribución normal estándar y $A_k$ una constante que fija la masa final.
+    \item \textit{Cinemática:} Cada submancha recorre su ruta como un punto material de Voellmy \cite{perla1980two}, con la misma fricción de la ecuación~\eqref{eq:momento}:
     \begin{equation}
         \frac{\mathrm{d}U_k}{\mathrm{d}t} = g\left[S_f(D_k) - \frac{\partial h_b}{\partial s}\bigg|_{D_k} - \mu_{\mathrm{eff}}(h_k)\cos\theta_k\right] - \frac{g\,U_k^2}{\xi\,(h_k + h_{\mathrm{dry}})},
         \qquad
         \frac{\mathrm{d}D_k}{\mathrm{d}t} = U_k,
         \label{eq:punto_material}
     \end{equation}
-    donde $D_k$ es la distancia recorrida, $U_k$ la rapidez, $S_f$ la pendiente del fondo del cauce y $h_k$ el espesor que la propia base tiene en el centro de la submancha. El término $\partial h_b/\partial s$ es el gradiente de presión a lo largo de la ruta: empuja el frente del flujo y frena su cola, lo que evita que el lahar se fragmente en cuerpos aislados.
-    \item \textbf{Forma.} Cada submancha es una gaussiana elíptica orientada según la ruta. Su ancho a lo largo de la ruta pasa de $\sigma_0 = \SI{150}{\metre}$ a \SI{50}{\metre}, y a lo ancho, de \SI{150}{\metre} a \SI{20}{\metre}, con una longitud de transición de \SI{500}{\metre}. El ancho final representa cauces de 19 a \SI{67}{\metre}, como los medidos por \cite{vera2018origen}.
+    donde $D_k$ es la distancia recorrida, $U_k$ la rapidez, $S_f$ la pendiente del fondo del cauce y $h_k$ el espesor que la propia base tiene en el centro de la submancha. El término $\partial h_b/\partial s$ es el gradiente de presión a lo largo de la ruta, 
+    que empuja el frente del flujo y frena su cola, lo que evita que el lahar se fragmente en cuerpos aislados y mantenga su integridad y continuidad natural.
+    \item \textit{Forma:} Cada submancha es una gaussiana elíptica orientada según la ruta. Su ancho a lo largo de la ruta pasa de $\sigma_0 = \SI{150}{\metre}$ a \SI{50}{\metre}, y a lo ancho, 
+    de \SI{150}{\metre} a \SI{20}{\metre}, con una longitud de transición de \SI{500}{\metre}. El ancho final representa cauces de $19$ a \SI{67}{\metre}, como los medidos por Vera \cite{vera2018origen}.
 \end{enumerate}
-Con el centro $\vect{c}_k(t)$ de cada submancha y su matriz de covarianza $\Sigma_k(t)$, los campos de la base son
+Con el centro $\vect{c}_k(t)$ de cada submancha y su matriz de covarianza $\Sigma_k(t)$, los campos de la base son,
+
 \begin{equation}
     h_b = \sum_k m_k\,\mathcal{N}_2(\vect{x} - \vect{c}_k;\Sigma_k),
     \qquad
@@ -338,15 +351,19 @@ Con el centro $\vect{c}_k(t)$ de cada submancha y su matriz de covarianza $\Sigm
     S_b = \sum_k \dot m_k\,\mathcal{N}_2(\vect{x} - \vect{c}_k;\Sigma_k),
     \label{eq:campos_base}
 \end{equation}
-donde $\vect{a}_k(\vect{x},t) = \dot{\vect{c}}_k + \mathbf{B}_k(t)\,(\vect{x} - \vect{c}_k)$ es un campo de velocidad lineal, y la matriz $\mathbf{B}_k$ satisface $\dot\Sigma_k = \mathbf{B}_k\Sigma_k + \Sigma_k \mathbf{B}_k^{\top}$, es decir, describe la traslación, el giro y el cambio de ancho de la elipse. Para cada submancha se cumple
+donde $\vect{a}_k(\vect{x},t) = \dot{\vect{c}}_k + \mathbf{B}_k(t)\,(\vect{x} - \vect{c}_k)$ es un campo de velocidad lineal, y la matriz $\mathbf{B}_k$ satisface $\dot\Sigma_k = \mathbf{B}_k\Sigma_k + \Sigma_k \mathbf{B}_k^{\top}$, 
+es decir, describe la traslación, el giro y el cambio de ancho de la elipse. Para cada submancha se cumple,
 \begin{equation}
     \frac{\partial h_b}{\partial t} + \nabla\cdot\vect{q}_b = S_b
     \label{eq:base_exacta}
 \end{equation}
-en todo punto del dominio, sea cual sea la trayectoria $D_k(t)$. Esta identidad se demuestra derivando directamente la gaussiana. % TODO: llevar la demostración (documentos/teoria_pulso_y_base_de_transporte.tex, Proposiciones 1 y 2) a un anexo.
-En consecuencia, la base conserva la masa exactamente con su propio término fuente $S_b$, que es el que se usa en la Ecuación~\eqref{eq:masa}: la cinemática de la Ecuación~\eqref{eq:punto_material} solo decide por dónde y cuándo viaja el material. La velocidad de la base es $\mathbf{u}_b = \vect{q}_b/h_b$.
 
-La base no reemplaza al modelo: es una aproximación unidimensional a lo largo de los cauces que no considera el balance transversal ni el depósito a lo largo del recorrido, y su ancho es un supuesto. Corresponde a la red corregir esas diferencias para satisfacer el sistema de Ecuaciones~\eqref{eq:masa}--\eqref{eq:presion}. Por esta razón, en los resultados se informa cuánto se aparta la solución de la PINN de la base.
+para todo punto del dominio y en cualquier trayectoria $D_k(t)$. Esta identidad se demuestra derivando directamente la gaussiana. % TODO: llevar la demostración (documentos/teoria_pulso_y_base_de_transporte.tex, Proposiciones 1 y 2) a un anexo.
+En consecuencia, la base conserva la masa exactamente con su propio término fuente $S_b$, utilizado en la ecuación~\eqref{eq:masa}. Para la ecuación~\eqref{eq:punto_material}, su cinemática solo decide por dónde y cuándo viaja el material. La velocidad de la base es $\mathbf{u}_b = \vect{q}_b/h_b$.
+
+Es importante mencionar que la base no reemplaza al modelo, sino que es una aproximación unidimensional a lo largo de los cauces que no considera el balance transversal ni el depósito a lo largo del recorrido,
+además de que su ancho es un supuesto. La red es la encargada de corregir esas diferencias para satisfacer el sistema de ecuaciones~\eqref{eq:masa}--\eqref{eq:presion}. 
+%Por esta razón, en los resultados se informa cuánto se aparta la solución de la PINN de la base.
 
 % --------------------------------------------------------------------------
 \subsection{Condiciones iniciales y de frontera}
@@ -588,569 +605,569 @@ con $\vect{t}_c$ la dirección del cauce aguas abajo, se penaliza solo si supera
 \end{figure}
 
 % --------------------------------------------------------------------------
-\subsection{Muestreo de puntos de entrenamiento}
-\label{subsec:muestreo}
-
-La función de pérdida de la Ecuación~\eqref{eq:compositeLossFn} se evalúa sobre conjuntos finitos de puntos. Como la condición inicial se impone en forma exacta (Sección~\ref{subsec:condiciones}), no se necesita el conjunto $\{\vect{x}_{ic}\}$. Los conjuntos de puntos de frontera $\{\vect{x}_{bc}\}$ y de colocación $\{\vect{x}_r\}$ de la Ecuación~\eqref{eq:residualLoss} no son fijos: se sortean de nuevo en cada paso de entrenamiento, de modo que la red no puede ajustarse a un conjunto particular de puntos.
-
-\paragraph{Puntos de colocación.} El lahar ocupa una fracción muy pequeña del dominio: los cauces miden decenas de metros de ancho en un dominio de \SI{22}{\kilo\metre} de lado, y la fuente actúa durante pocos minutos en una simulación de 2,5~h. Con un muestreo uniforme, cerca del \SI{95}{\percent} de los puntos caería en terreno seco, donde las ecuaciones se cumplen trivialmente. Por eso, cada lote de $N_r = 8192$ puntos $(x,y,t)$ se compone de cinco estratos (Tabla~\ref{tab:estratos}). Los estratos espaciales se construyen sobre una grilla de \SI{25}{\metre}: se elige una celda del estrato al azar y un punto uniforme dentro de ella. En el tiempo, la mitad de los puntos de cada estrato cae en una ventana inicial y la otra mitad en todo el horizonte de entrenamiento $[0, T_{\mathrm{cur}}]$, que crece durante el entrenamiento (Sección~\ref{sec:diseno_pinn}). Los residuos no se reponderan por el área de cada estrato, de modo que el promedio de la pérdida da más peso a las zonas con flujo.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Estratos de los puntos de colocación de cada lote ($N_r = 8192$).}
-    \label{tab:estratos}
-    \small
-    \begin{tabular}{>{\raggedright\arraybackslash}p{0.13\textwidth}
-                    >{\raggedright\arraybackslash}p{0.10\textwidth}
-                    >{\raggedright\arraybackslash}p{0.45\textwidth}
-                    >{\raggedright\arraybackslash}p{0.20\textwidth}}
-        \toprule
-        \textbf{Estrato} & \textbf{Fracción} & \textbf{Región} & \textbf{Ventana temporal} \\
-        \midrule
-        Fuente & \SI{25}{\percent} & Donde la fuente $h_{\mathrm{tot}}$ supera el \SI{5}{\percent} de su máximo & \SI{300}{\second} \\
-        Cauces & \SI{25}{\percent} & Corredor de $\pm\SI{150}{\metre}$ alrededor de los ejes de los cauces y de las líneas de máxima pendiente, fuera de la fuente & \SI{3000}{\second} \\
-        Bordes & \SI{10}{\percent} & Donde el gradiente de $h_{\mathrm{tot}}$ supera el \SI{10}{\percent} de su máximo & \SI{300}{\second} \\
-        Mojado & \SI{15}{\percent} & Puntos $(x,y,t)$ donde la red predice $h > \SI{0,1}{\metre}$, actualizados cada 50 épocas & -- \\
-        Uniforme & \SI{25}{\percent} & Todo el dominio & \SI{120}{\second} (\SI{25}{\percent} de los puntos) \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-El estrato \emph{mojado} sigue a la solución a medida que la red aprende. Cada 50 épocas se evalúa la red en \num{200000} puntos aleatorios y se construye un conjunto de \num{16384} puntos con probabilidad proporcional al espesor predicho (acotado en \SI{2}{\metre}). En cada paso se toman puntos de ese conjunto con una perturbación aleatoria de hasta $\pm\SI{25}{\metre}$ y $\pm\SI{30}{\second}$. El estrato uniforme asegura que el resto del dominio también satisfaga las ecuaciones, es decir, que permanezca seco donde no llega el flujo.
-
-\paragraph{Puntos de frontera.} En cada paso se sortean $N_{bc} = 4096$ puntos, 1024 en cada lado del dominio, con tiempos uniformes en $[0, T_{\max}]$, donde se evalúa la condición de la Ecuación~\eqref{eq:condicion_frontera}.
-
-\paragraph{Puntos de las restricciones.} Las restricciones de velocidad, volumen y alcance, y las de conservación integral de la masa (Sección~\ref{sec:diseno_pinn}), tienen sus propios puntos, que también se sortean en cada paso: 4096 puntos en los corredores de los cauces para la velocidad, 25 puntos a lo ancho de cada sección de control en 150 instantes para el volumen, y una cuadratura aleatoria sobre celdas de \SI{275}{\metre} para la conservación de la masa en el dominio completo.
-
-
-% ==========================================================================
-\section{Diseño de la red neuronal informada por la física}
-\label{sec:diseno_pinn}
-
-En esta sección se describe cómo se construye la PINN que resuelve el sistema de la Sección~\ref{sec:modelo_fisico}: la red y sus entradas, la forma en que sus salidas se transforman en las variables de estado, la función de pérdida y el procedimiento de entrenamiento. Los valores indicados corresponden a la configuración final de este trabajo, a la que se llegó mediante una serie de pruebas sucesivas sobre el mismo dominio. % TODO: decidir si la secuencia de pruebas (pasos 1 a 25) se resume en un anexo.
-
-% --------------------------------------------------------------------------
-\subsection{Arquitectura}
-\label{subsec:arquitectura}
-
-La red es un perceptrón multicapa (Sección~\ref{subsec:perceptron_multicapa}) que recibe un punto $(x,y,t)$ y entrega cinco salidas sin restricciones, $\hat{\vect{z}} = (\hat z_h, \hat z_u, \hat z_v, \hat z_C, \hat z_p)$, que luego se transforman en las variables de estado (Sección~\ref{subsec:ansatz}). Tiene 5 capas ocultas de 192 neuronas cada una, con un total de \num{236357} parámetros entrenables. La Tabla~\ref{tab:arquitectura} resume su configuración.
-
-\paragraph{Entradas.} Las coordenadas $(x,y,t)$ no entran directamente a la red. A partir de ellas se construye un vector de 453 componentes, formado por:
-\begin{itemize}
-    \item las coordenadas espaciales normalizadas $\tilde x, \tilde y \in [-1,1]$ y el tiempo transformado $\tilde t$ (Sección~\ref{subsec:adimensionalizacion});
-    \item la elevación del terreno $\tilde z_b$ y el indicador de valle $\tilde a$ (Sección~\ref{subsec:topografia}), ambos estandarizados con su media y su desviación estándar sobre el dominio;
-    \item 384 características de Fourier espaciales y 64 temporales.
-\end{itemize}
-Las dos entradas topográficas le entregan a la red información que de otra forma tendría que aprender a partir de las coordenadas. El lahar avanza por cauces de pocas decenas de metros de ancho que serpentean a lo largo de más de \SI{10}{\kilo\metre}, y representar esa geometría como una función de $(x,y)$ requiere frecuencias muy altas. Con el indicador de valle, en cambio, basta una función creciente de una sola entrada para distinguir el cauce de las laderas.
-
-Como $\tilde z_b$ y $\tilde a$ se obtienen por interpolación en una grilla, la diferenciación automática no propaga sus derivadas respecto de $x$ e $y$. Por esto, sus derivadas se definen en forma manual a partir del gradiente interpolado de la Sección~\ref{subsec:topografia}. Así, las derivadas espaciales de las salidas que aparecen en los residuos incluyen también la dependencia a través del terreno.
-
-\paragraph{Características de Fourier.} Las redes neuronales tienden a aprender primero las componentes de baja frecuencia de una función, fenómeno conocido como sesgo espectral \cite{rahaman2019spectral}. En una PINN esto se traduce en soluciones demasiado suaves, que no capturan frentes abruptos ni estructuras angostas \cite{wang2021eigenvector}. Una forma de reducir este sesgo es proyectar las coordenadas sobre funciones sinusoidales de distintas frecuencias antes de la primera capa \cite{tancik2020fourier}. Para las coordenadas espaciales se usa
-\begin{equation}
-    \gamma(\vect{x}) = \bigl[\cos(2\pi\,\mathbf{F}\,\hat{\vect{x}}),\; \sin(2\pi\,\mathbf{F}\,\hat{\vect{x}})\bigr],
-    \qquad
-    \hat{\vect{x}} = \frac{\vect{x} - \vect{x}_c}{L},
-    \label{eq:fourier}
-\end{equation}
-donde $\vect{x}_c$ es el centro del dominio, $L = \SI{11}{\kilo\metre}$ es la mitad de su lado y $\mathbf{F}\in\mathbb{R}^{192\times 2}$ es una matriz de frecuencias que se sortea una vez y no se entrena. Siguiendo a \cite{wang2021eigenvector}, las filas de $\mathbf{F}$ se sortean en tres grupos de 64, desde distribuciones normales $\mathcal{N}(0,\sigma^2)$ con $\sigma = 1$, 5 y 20, de modo que la red dispone al mismo tiempo de escalas del tamaño del dominio y de algunos cientos de metros. A diferencia de ese trabajo, que procesa cada escala en una red separada, aquí las tres se concatenan en una sola entrada. Para el tiempo se usa la misma forma sobre $\tilde t$, con dos grupos de 16 frecuencias y $\sigma = 1$ y 10.
-
-\paragraph{Capas ocultas y activación.} Cada capa oculta aplica la transformación de la Ecuación~\eqref{eq:forward_layer} con la función de activación \emph{swish} \cite{ramachandran2017searching},
-\begin{equation}
-    f(x) = x\,\sigma(x) = \frac{x}{1 + e^{-x}},
-    \label{eq:swish}
-\end{equation}
-donde $\sigma$ es la sigmoide de la Ecuación~\eqref{eq_sigmoid}. Aunque el sistema de ecuaciones solo contiene derivadas de primer orden, el entrenamiento deriva esos residuos respecto de los parámetros de la red, lo que involucra la segunda derivada de la función de activación. Como se vio en el Capítulo~\ref{cap:capitulo1}, la segunda derivada de ReLU es nula (Ecuación~\eqref{diffs_relu}), por lo que esa parte del gradiente se pierde. Swish es infinitamente diferenciable, igual que la sigmoide, pero no se satura para entradas positivas, lo que evita los gradientes pequeños que presenta la sigmoide.
-
-\paragraph{Inicialización.} Los pesos de las capas ocultas se inicializan con la distribución uniforme de Glorot \cite{glorot2010understanding} y los sesgos en cero. La capa de salida, en cambio, se inicializa completamente en cero, por lo que al comienzo del entrenamiento $\hat{\vect{z}} = \vect{0}$ en todo el dominio. Como se muestra a continuación, esto hace que la red parta exactamente desde la base de transporte.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Configuración de la red.}
-    \label{tab:arquitectura}
-    \small
-    \begin{tabular}{ll}
-        \toprule
-        \textbf{Elemento} & \textbf{Valor} \\
-        \midrule
-        Entradas directas & $\tilde x$, $\tilde y$, $\tilde t$, $\tilde z_b$, $\tilde a$ \\
-        Características de Fourier espaciales & $3 \times 64$ frecuencias ($\sigma = 1, 5, 20$), 384 entradas \\
-        Características de Fourier temporales & $2 \times 16$ frecuencias ($\sigma = 1, 10$), 64 entradas \\
-        Dimensión de entrada & 453 \\
-        Capas ocultas & $5 \times 192$ neuronas, activación swish \\
-        Capa de salida & 5 neuronas, lineal, inicializada en cero \\
-        Parámetros entrenables & \num{236357} \\
-        \bottomrule
-    \end{tabular}
-    \fuente{Elaboración propia.}
-\end{table}
-
-% --------------------------------------------------------------------------
-\subsection{Construcción de la salida}
-\label{subsec:ansatz}
-
-Las salidas de la red no se interpretan directamente como $(h, u, v, C, p)$, sino que se combinan con la base de transporte (Sección~\ref{subsec:base_transporte}) mediante una transformación fija. Esta transformación garantiza por construcción la condición inicial y el rango físico de cada variable, en lugar de imponerlos mediante términos de la función de pérdida. Esta forma de imponer restricciones se conoce como imposición fuerte y se usa desde los primeros trabajos que resolvieron ecuaciones diferenciales con redes neuronales \cite{lagaris1998artificial}.
-
-Se define primero el factor de encendido
-\begin{equation}
-    \omega(t) = 1 - e^{-t/t_r}, \qquad t_r = \SI{20}{\second},
-    \label{eq:omega}
-\end{equation}
-que vale cero en $t = 0$ y es prácticamente uno después del primer minuto. Las variables de estado se escriben como
-\begin{align}
-    h &= \operatorname{softplus}\bigl(\operatorname{softplus}^{-1}(h_b) + \omega\,h_{\mathrm{s}}\,\hat z_h\bigr), \label{eq:ansatz_h}\\
-    \mathbf{u} &= \mathbf{u}_b + \omega\,u_{\mathrm{s}}\,(\hat z_u, \hat z_v), \label{eq:ansatz_u}\\
-    C &= C_{\mathrm{mat}}, \label{eq:ansatz_C}\\
-    p &= \rho_m\, g\, h\,\Bigl[\lambda_{\min} + (\lambda_{\mathrm{eq,max}} - \lambda_{\min})\,\sigma\bigl(\beta_0 + \omega\,\hat z_p\bigr)\Bigr], \label{eq:ansatz_p}
-\end{align}
-donde $\operatorname{softplus}(z) = \ln(1 + e^{z})$, su inversa es $\operatorname{softplus}^{-1}(h) = h + \ln(1 - e^{-h})$, $h_{\mathrm{s}}$ y $u_{\mathrm{s}}$ son las escalas de la Sección~\ref{subsec:adimensionalizacion}, $h_b$ y $\mathbf{u}_b$ son el espesor y la velocidad de la base, $\lambda_{\min} = \rho_f/\rho_m$ y $\lambda_{\mathrm{eq,max}}$ es el de la Ecuación~\eqref{eq:lambda_max}. La constante $\beta_0$ se elige de modo que $\lambda = \lambda_0 = 0{,}6$ cuando $\hat z_p = 0$.
-
-Esta construcción tiene las siguientes propiedades:
-\begin{itemize}
-    \item \textbf{Condición inicial exacta.} En $t = 0$ se tiene $\omega = 0$ y la base es nula, por lo que $h = 0$, $\mathbf{u} = \mathbf{0}$ y $p = 0$ para cualquier valor de los parámetros. La Ecuación~\eqref{eq:condicion_inicial} se cumple siempre y la pérdida no necesita el término $\mathcal{L}_{ic}$.
-    \item \textbf{Espesor no negativo.} La función softplus es positiva, de modo que $h \geq 0$ en todo el dominio. Cerca de la base, donde $h_b$ es del orden de metros, la corrección es prácticamente aditiva; donde $h_b \approx 0$, el argumento es muy negativo y una corrección pequeña mantiene el terreno seco.
-    \item \textbf{La red parte desde la base.} Con la capa de salida en cero, $h = h_b$ y $\mathbf{u} = \mathbf{u}_b$ en todo el dominio. La base cumple la ecuación de masa en forma exacta (Ecuación~\eqref{eq:base_exacta}), así que la red solo debe aprender la corrección necesaria para cumplir el resto del sistema. Esto es importante en la práctica: si el punto de partida fuera $h = 0$ en todo el dominio, la salida comenzaría en la zona plana de la softplus, con gradiente casi nulo, y la red no lograría generar flujo.
-    \item \textbf{Presión de poros acotada.} La razón $\lambda = p/(\rho_m g h)$ queda entre la presión hidrostática ($\lambda_{\min} = 0{,}556$) y el máximo del cierre de la Ecuación~\eqref{eq:peq} ($\lambda_{\mathrm{eq,max}} \approx 0{,}70$).
-\end{itemize}
-
-\paragraph{Concentración fija.} En una versión anterior, la concentración se construía como $C = C_{\max}\,\sigma(\cdot)$ y la razón $\lambda$ podía llegar hasta uno. Durante el descenso del lahar, la red llevó la concentración desde 0,6 hasta 0,03 y la razón $\lambda$ hasta 1, es decir, a un flujo completamente fluidizado. De esta forma el coeficiente de fricción efectivo bajó de 0,074 a 0,015 y la ecuación de momentum se cumplía con mucha menos resistencia. Esta solución no es física: sin erosión ni depósito, un material de concentración uniforme la conserva (Ecuación~\eqref{eq:concentracion}), y el cierre no permite que $\lambda$ supere $\lambda_{\mathrm{eq,max}}$. Por esto, la concentración se fija en el valor del material, $C_{\mathrm{mat}} = 0{,}60$, y la razón $\lambda$ se acota como en la Ecuación~\eqref{eq:ansatz_p}. Con $C$ constante, la Ecuación~\eqref{eq:concentracion} se cumple en forma exacta y su residuo es nulo, aunque el término se mantiene en la función de pérdida para el caso general.
-
-% --------------------------------------------------------------------------
-\subsection{Escalamiento de variables y residuos}
-\label{subsec:adimensionalizacion}
-
-Las ecuaciones de la Sección~\ref{sec:modelo_fisico} no se reescriben en forma adimensional. En su lugar, las entradas, las salidas y los residuos de la red se llevan a valores de orden uno, para que ningún término domine la función de pérdida por sus unidades \cite{wang2021understanding}:
-\begin{itemize}
-    \item \textbf{Entradas:} las coordenadas espaciales se centran en el centro del dominio y se escalan a $[-1,1]$. El tiempo se transforma como $\tilde t = \ln(1 + t/t_0)/\ln(1 + T_{\max}/t_0)$, con $t_0 = \SI{60}{\second}$, de modo que los primeros \SI{600}{\second}, en que se concentran los pulsos de la fuente, ocupan cerca de la mitad del rango de entrada.
-    \item \textbf{Salidas:} el espesor y la velocidad se escalan con $h_{\mathrm{s}} = \SI{10}{\metre}$ y $u_{\mathrm{s}} = \SI{10}{\metre\per\second}$, y la presión de poros se expresa mediante la razón $\lambda$ de la Ecuación~\eqref{eq:razon_presion}.
-    \item \textbf{Residuos:} cada residuo se divide por una escala característica de su ecuación: $h_{\mathrm{s}}/T_{\max}$ para la masa; $0{,}1\,g\,S_{\mathrm{ref}} \approx \SI{0,053}{\metre\per\second\squared}$ para el momentum, con $S_{\mathrm{ref}} = 0{,}054$ la pendiente mediana a lo largo de las líneas de máxima pendiente del cono; $C_{\max}/T_{\max}$ para la concentración; y $\rho_m g h_{\mathrm{s}}/T_{\max} \approx \SI{19,6}{\pascal\per\second}$ para la presión de poros.
-\end{itemize}
-
-\subsection{Función de pérdida}
-\label{subsec:funcion_perdida}
-
-La función de pérdida de este trabajo es una extensión de la Ecuación~\eqref{eq:compositeLossFn}. Como la condición inicial se cumple por construcción, no contiene el término $\mathcal{L}_{ic}$. En cambio, agrega términos de conservación integral de la masa y las observaciones del evento de 2015 (Sección~\ref{subsec:datos_observacionales}). Se define como,
-\begin{equation}
-    \mathcal{L}(\boldsymbol{\theta}) = \sum_{e} \lambda_e\,\mathcal{L}_{r,e}(\boldsymbol{\theta})
-    + \lambda_{bc}\,\mathcal{L}_{bc}(\boldsymbol{\theta})
-    + \sum_{j} \lambda_j\,\mathcal{L}_{\mathrm{int},j}(\boldsymbol{\theta})
-    + \sum_{k} \lambda_k\,\mathcal{L}_{\mathrm{obs},k}(\boldsymbol{\theta}),
-    \label{eq:perdida_total}
-\end{equation}
-donde $e$ recorre las cinco ecuaciones del sistema (masa, las dos componentes del momentum, concentración y presión de poros), $j$ los cuatro términos de conservación integral y $k$ las ocho restricciones de observación (velocidad y volumen en cada uno de los tres cauces, y dos marcas de alcance). En total son 18 términos, cuyos pesos se muestran en la Tabla~\ref{tab:pesos_perdida}.
-
-\paragraph{Residuos de las ecuaciones.} Sea $\tilde{\mathcal{R}}_e = \mathcal{R}_e/s_e$ el residuo de la ecuación $e$ dividido por su escala (Sección~\ref{subsec:adimensionalizacion}). Para cada ecuación se usa la forma de la Ecuación~\eqref{eq:residualLoss} con un peso por punto,
-\begin{equation}
-    \mathcal{L}_{r,e}(\boldsymbol{\theta}) = \frac{1}{N_r}\sum_{i=1}^{N_r} w_e(h_i)\,\bigl\lvert \tilde{\mathcal{R}}_e(t_r^i,\vect{x}_r^i) \bigr\rvert^2,
-    \qquad
-    w_e(h) =
-    \begin{cases}
-        1, & e = \text{masa},\\[2pt]
-        \epsilon_s + (1 - \epsilon_s)\,\dfrac{h_+}{h_+ + H_{\mathrm{wet}}}, & \text{en otro caso},
-    \end{cases}
-    \label{eq:perdida_residuo}
-\end{equation}
-con $\epsilon_s = 0{,}05$. En las zonas secas, las ecuaciones de momentum, concentración y presión describen un flujo que no existe, y como la mayor parte del dominio está seca, sus residuos dominarían el promedio. Por esto, su peso se reduce al \SI{5}{\percent} donde no hay flujo. La ecuación de masa, en cambio, conserva peso uno en todo el dominio, porque es la que obliga a que el terreno seco siga seco. El peso $w_e$ se calcula sin propagar el gradiente, para que la red no pueda reducir la pérdida secando el dominio. En la práctica, el promedio de la Ecuación~\eqref{eq:perdida_residuo} se calcula por ventanas de tiempo con los pesos causales de la Sección~\ref{subsec:robustez}.
-
-\paragraph{Condición de frontera.} El operador de la Ecuación~\eqref{eq:condicion_frontera} se evalúa en los $N_{bc}$ puntos de frontera, escalado por $h_{\mathrm{s}}u_{\mathrm{s}}$:
-\begin{equation}
-    \mathcal{L}_{bc}(\boldsymbol{\theta}) = \sum_{l=1}^{4}\frac{1}{N_l}\sum_{i=1}^{N_l} \left\lvert \frac{h_i\,\max\bigl(0,\,-\mathbf{u}_i\cdot\mathbf{n}_l\bigr)}{h_{\mathrm{s}}\,u_{\mathrm{s}}} \right\rvert^2,
-    \label{eq:perdida_frontera}
-\end{equation}
-donde $l$ recorre los cuatro lados del dominio, cada uno con $N_l = 1024$ puntos y normal exterior $\mathbf{n}_l$.
-
-\paragraph{Conservación integral de la masa.} El promedio de los residuos al cuadrado mide el error punto a punto, pero no detecta un sesgo pequeño y del mismo signo sobre una región. Un sesgo así cuesta poco en la Ecuación~\eqref{eq:perdida_residuo}, pero acumulado en el tiempo crea o destruye masa, o la traslada de una región a otra. En una de las pruebas, por ejemplo, la red dejó el espesor de los depósitos igual al de la base pero les agregó una velocidad de 0,06 a \SI{0,17}{\metre\per\second}. Con eso trasladó cerca del \SI{40}{\percent} del volumen total entre bloques de \SI{1,1}{\kilo\metre} sin que el residuo de masa lo notara.
-
-Para evitarlo, la ecuación de masa se impone también en forma integral. Para una región $\Omega_R \subset \Omega$ y un intervalo $[t_1, t_2]$ se define el error
-\begin{equation}
-    E_R(t_1,t_2) = \frac{1}{V_0}\left[\int_{\Omega_R} (h - h_b)\,\mathrm{d}A\,\bigg|_{t_1}^{t_2}
-    + \int_{t_1}^{t_2}\!\oint_{\partial\Omega_R} (h\mathbf{u} - \vect{q}_b)\cdot\mathbf{n}\,\mathrm{d}s\,\mathrm{d}t\right],
-    \label{eq:error_integral}
-\end{equation}
-con $V_0 = \SI{7e5}{\cubic\metre}$ el volumen total inyectado. Si la red cumpliera la Ecuación~\eqref{eq:masa} en todo punto, por el teorema de la divergencia y la Ecuación~\eqref{eq:base_exacta} se tendría $E_R = 0$ para cualquier región y cualquier intervalo. Por lo tanto, $E_R$ es la fracción de masa que la red crea o destruye dentro de $\Omega_R$. Como la base cumple la ecuación de masa en forma exacta, en ella $E_R = 0$ sin error de cuadratura. Se usan cuatro términos, que miden el error en distintas escalas:
-\begin{itemize}
-    \item \textbf{Dominio:} $\Omega_R = \Omega$, con $t_1 = 0$ y $t_2$ en 25 instantes de $[0, T_{\mathrm{cur}}]$.
-    \item \textbf{Discos:} círculos de 2,6, 3,5 y \SI{4,5}{\kilo\metre} de radio centrados en el cráter, con los mismos instantes.
-    \item \textbf{Bloques:} una partición del dominio en bloques de $2{,}2 \times \SI{2,2}{\kilo\metre}$. La pérdida suma el error de todos los bloques, de modo que trasladar una fracción $f$ de $V_0$ de un bloque a otro cuesta del orden de $2f^2$.
-    \item \textbf{Volúmenes de control aleatorios:} en cada paso se sortean 64 cuadrados de lado entre 250 y \SI{1100}{\metre} y ventanas de tiempo de 60 a \SI{1200}{\second}, ambos con distribución log-uniforme. La mitad se centra en puntos donde hay flujo (estrato mojado de la Sección~\ref{subsec:muestreo}) y el resto en cualquier punto del dominio.
-\end{itemize}
-Los tres primeros términos son el promedio de $E_R(0,t_2)^2$ sobre los instantes y las regiones. El último es $10^4$ veces el promedio de $E_R(t_1,t_2)^2$ sobre los 64 volúmenes. Como la posición, el tamaño y la ventana cambian en cada paso, no queda ninguna escala ni lugar sin medir. Este término puede verse como una estimación de Monte Carlo de una forma débil de la ecuación de masa: castiga la integral del residuo sobre regiones y no su valor en cada punto. Las integrales de área se calculan con un punto al azar dentro de cada celda de \SI{275}{\metre}, las de contorno con puntos al azar sobre cada tramo de borde y las de tiempo con la regla del trapecio.
-
-\paragraph{Observaciones.} Las restricciones de la Sección~\ref{subsec:datos_observacionales} se escriben como penalizaciones que son nulas dentro del intervalo aceptado. Para la velocidad en el cauce $c$,
-\begin{equation}
-    \mathcal{L}_{\mathrm{vel},c} = \frac{1}{1 + \sum_i \varpi_i}\sum_{i} \varpi_i\,
-    \frac{\bigl[\max(0,\, v_{\min} - u_{\parallel,i}) + \max(0,\, \|\mathbf{u}_i\| - v_{\max})\bigr]^2}{u_{\mathrm{s}}^2},
-    \label{eq:perdida_velocidad}
-\end{equation}
-donde $u_{\parallel} = \mathbf{u}\cdot\vect{t}_c$ es la componente aguas abajo y $\varpi_i = \min\bigl(1, \max(0, (h_i - 0{,}1)/0{,}03)\bigr)$ selecciona los puntos con flujo, sin propagar el gradiente. El uno del denominador evita la división por cero cuando el cauce está seco. Para el volumen que cruza la sección de control (Ecuación~\eqref{eq:volumen_seccion}) se usa
-\begin{equation}
-    \mathcal{L}_{\mathrm{vol},c} = \left[\frac{\max(0,\, V_c - V_{c,\max})}{V_{c,\max}}\right]^2,
-    \label{eq:perdida_volumen}
-\end{equation}
-y para cada marca de alcance se suman dos partes: una penalización de la misma forma cuando el volumen que cruza la sección de la marca es menor que \SI{3e4}{\cubic\metre}, y el promedio de $[\max(0, H_{\min} - h_{\max})/H_{\min}]^2$ sobre las estaciones del eje, con $h_{\max}$ el espesor máximo de cada estación en el tiempo y $H_{\min} = \SI{0,5}{\metre}$.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Pesos de los términos de la función de pérdida.}
-    \label{tab:pesos_perdida}
-    \small
-    \begin{tabular}{llr}
-        \toprule
-        \textbf{Grupo} & \textbf{Término} & \textbf{Peso $\lambda$} \\
-        \midrule
-        Residuos & Masa & 1000 \\
-                 & Momentum ($x$ e $y$, cada uno) & 5 \\
-                 & Concentración & 2 \\
-                 & Presión de poros & 2 \\
-        \midrule
-        Frontera & Sin ingreso de masa & 1 \\
-        \midrule
-        Conservación integral & Dominio, discos, bloques y volúmenes aleatorios (cada uno) & 1000 \\
-        \midrule
-        Observaciones & Velocidad (por cauce) & 0,5 \\
-                      & Volumen por sección (por cauce) & 30 \\
-                      & Alcance (por marca) & 10 \\
-        \bottomrule
-    \end{tabular}
-    \fuente{Elaboración propia.}
-\end{table}
-
-\paragraph{Elección de los pesos.} Los pesos son fijos y se ajustaron a lo largo de las pruebas. El de la ecuación de masa se elevó de 10 a 1000 después de observar el traslado de masa descrito más arriba: con la red de esa prueba, un barrido en la dirección de la corrección mostró que, en el óptimo, quedaba entre el 15 y el \SI{95}{\percent} del sesgo de masa de cada bloque con $\lambda = 10$, y entre el 5 y el \SI{25}{\percent} con $\lambda = 1000$. Los términos de conservación integral tienen el mismo peso alto, porque son los que impiden las soluciones triviales mencionadas en la Sección~\ref{subsec:consideraciones_pinn}. El peso de la velocidad es bajo porque, en el Pedregoso y el Turbio, el intervalo exigido supera la velocidad terminal del modelo de Voellmy, $u_T = \sqrt{\xi\,h\,S}$: con $\xi = 500$, una pendiente de 0,05 y un espesor de \SI{5}{\metre}, $u_T \approx \SI{11}{\metre\per\second}$, menor que los 16 a \SI{25}{\metre\per\second} pedidos. Un peso alto obligaría a la red a violar la ecuación de momentum para cumplir la observación. % TODO: revisar si se mantienen los intervalos de velocidad del Pedregoso y el Turbio (ver la Tabla de datos).
-
-% --------------------------------------------------------------------------
-\subsection{Entrenamiento}
-\label{subsec:entrenamiento}
-
-La red se entrena con el optimizador Adam \cite{kingma2014adam}, con una tasa de aprendizaje que decae en forma exponencial,
-\begin{equation}
-    \eta_k = \eta_0\, 0{,}5^{\,k/2500}, \qquad \eta_0 = 10^{-3},
-    \label{eq:tasa_aprendizaje}
-\end{equation}
-donde $k$ es el número de iteración, de modo que la tasa se reduce a la mitad cada 2500 iteraciones y termina en $\eta \approx 1{,}9\times 10^{-4}$. En cada iteración se sortea un lote nuevo de puntos (Sección~\ref{subsec:muestreo}), se evalúa la pérdida de la Ecuación~\eqref{eq:perdida_total} y se da un paso de Adam. Por lo tanto, a diferencia del gradiente descendente de la Ecuación~\eqref{eq:gd}, el gradiente se estima sobre una muestra distinta en cada paso, y en este trabajo una época corresponde a una sola iteración. El entrenamiento dura 6000 iteraciones y no tiene otro criterio de detención. Tampoco se usa un refinamiento final con L-BFGS, que supone una función de pérdida fija y no es compatible con el remuestreo de los puntos en cada paso. Los pesos de la red se guardan cada 500 iteraciones y al final del entrenamiento.
-
-\paragraph{Horizonte temporal creciente.} El entrenamiento no comienza sobre todo el intervalo $[0, T_{\max}]$. Los puntos de colocación y de las restricciones se sortean en $[0, T_{\mathrm{cur}}]$, donde el horizonte $T_{\mathrm{cur}}$ crece durante el entrenamiento: de 60 a \SI{600}{\second} durante las primeras 1800 iteraciones, de 600 a \SI{9000}{\second} durante las 2400 siguientes, y se mantiene en $T_{\max}$ durante las últimas 1800. Esta estrategia, conocida como aprendizaje por currículo, facilita el entrenamiento de PINNs en problemas donde una optimización directa falla \cite{krishnapriyan2021characterizing}. En este caso, los primeros \SI{600}{\second} contienen los dos pulsos principales de la fuente y el inicio del descenso, y la red debe aprender a sacar el material de las cabeceras antes de resolver el resto del evento. Las cotas inferiores de las restricciones de alcance y de volumen se activan solo desde la iteración 4200, cuando el horizonte llega a $T_{\max}$, porque antes el flujo no ha tenido tiempo de alcanzar las secciones.
-
-% TODO: agregar la figura del horizonte T_cur y de la tasa de aprendizaje en función de la iteración.
-% \begin{figure}[htbp]
-%     \centering
-%     \includegraphics[width=0.8\textwidth]{curriculo.png}
-%     \caption{Horizonte de entrenamiento $T_{\mathrm{cur}}$ y tasa de aprendizaje en función de la iteración.}
-%     \label{fig:curriculo}
-%     \fuente{Elaboración propia.}
-% \end{figure}
-
-La Tabla~\ref{tab:hiperparametros} resume los hiperparámetros del entrenamiento.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Hiperparámetros del entrenamiento.}
-    \label{tab:hiperparametros}
-    \small
-    \begin{tabular}{ll}
-        \toprule
-        \textbf{Hiperparámetro} & \textbf{Valor} \\
-        \midrule
-        Optimizador & Adam \\
-        Tasa de aprendizaje inicial & $10^{-3}$ \\
-        Decaimiento & $\times 0{,}5$ cada 2500 iteraciones (continuo) \\
-        Iteraciones & 6000 \\
-        Puntos de colocación por iteración & 8192 \\
-        Puntos de frontera por iteración & 4096 \\
-        Horizonte $T_{\mathrm{cur}}$ & $60 \to 600$~s (iter. 1--1800); $600 \to 9000$~s (iter. 1800--4200) \\
-        Ventanas causales & 32, de ancho creciente ($\gamma = 5$) \\
-        Tolerancias causales $\varepsilon$ & $10^{-5}$, $3\times10^{-5}$, $10^{-4}$, $3\times10^{-4}$ \\
-        Umbral para aumentar $\varepsilon$ & $\min_i w_i > 0{,}9$ (promedio de 20 iteraciones) \\
-        Actualización del estrato mojado & cada 50 iteraciones \\
-        Semilla & 7 (red y muestreo), 1234 (características de Fourier) \\
-        \bottomrule
-    \end{tabular}
-    \fuente{Elaboración propia.}
-\end{table}
-
-% --------------------------------------------------------------------------
-\subsection{Métodos de robustez}
-\label{subsec:robustez}
-
-Las PINNs han emergido como una herramienta prometedora para resolver problemas complejos en los que las redes neuronales comunes no tienen datos suficientes para aprender. Sin embargo, es bien sabido que a menudo enfrentan severas dificultades de entrenamiento y suelen fallar en problemas donde la solución presenta alta no linealidad, varias escalas o comportamiento caótico \cite{wang2024respecting,krishnapriyan2021characterizing,wang2022when}. El lahar reúne varias de estas características (Sección~\ref{subsec:consideraciones_pinn}). Además de las decisiones ya descritas, como las características de Fourier, la construcción de la salida y el escalamiento de los residuos, en este trabajo se usan las técnicas que se describen a continuación.
-% TODO: confirmar que wang2022when y krishnapriyan2021characterizing corresponden a las referencias 9 y 10 de wang2024respecting.
-
-\paragraph{Pesos causales.} Wang et al.~\cite{wang2024respecting} muestran que el entrenamiento usual de una PINN puede violar la causalidad del problema: la red reduce el residuo en tiempos tardíos antes de haber resuelto los tiempos tempranos, y puede converger a una solución incorrecta que de todos modos tiene un residuo bajo. Para evitarlo, el intervalo de tiempo se divide en $N_t$ ventanas y la pérdida residual se reemplaza por
-\begin{equation}
-    \mathcal{L}_r(\boldsymbol{\theta}) = \frac{1}{N_t}\sum_{i=1}^{N_t} w_i\,\mathcal{L}_r(t_i,\boldsymbol{\theta}),
-    \qquad
-    w_i = \exp\Bigl(-\varepsilon\sum_{k=1}^{i-1}\mathcal{L}_r(t_k,\boldsymbol{\theta})\Bigr),
-    \label{eq:pesos_causales}
-\end{equation}
-donde $\mathcal{L}_r(t_i,\boldsymbol{\theta})$ es la pérdida residual de los puntos que caen en la ventana $i$ y los pesos $w_i$ se tratan como constantes, es decir, sin propagar el gradiente. Una ventana solo recibe peso cuando todas las anteriores tienen un residuo pequeño, de modo que la red resuelve el problema en orden temporal. La tolerancia $\varepsilon$ controla qué tan estricta es esta condición. Se parte con un valor pequeño y se aumenta cuando todos los pesos superan un umbral $\delta$, es decir, cuando la red ya cumple la condición con la tolerancia actual.
-
-En este trabajo, $\mathcal{L}_r(t_i,\boldsymbol{\theta})$ es la suma ponderada $\sum_e \lambda_e \mathcal{L}_{r,e}$ de las cinco ecuaciones en la ventana $i$. Se usan $N_t = 32$ ventanas sobre $[0, T_{\mathrm{cur}}]$, con $\delta = 0{,}9$ y la secuencia de tolerancias de la Tabla~\ref{tab:hiperparametros}. A diferencia de \cite{wang2024respecting}, las ventanas no tienen el mismo ancho. Sus límites son
-\begin{equation}
-    t_i = T_{\mathrm{cur}}\,\frac{e^{\gamma i/N_t} - 1}{e^{\gamma} - 1}, \qquad i = 0, \dots, N_t, \qquad \gamma = 5,
-    \label{eq:ventanas_causales}
-\end{equation}
-de modo que, con $T_{\mathrm{cur}} = T_{\max}$, la primera ventana dura cerca de \SI{10}{\second} y la última cerca de \SI{1300}{\second}. Así, las ventanas son más finas al comienzo del evento, donde los pulsos de la fuente cambian la solución en pocos segundos.
-
-\paragraph{Puntos y cuadraturas aleatorias.} Una penalización evaluada siempre en los mismos puntos puede cumplirse solo en esos puntos. Esto se observó en dos pruebas. Con una cuadratura fija para las integrales de volumen, la red aprendió a poner en los nodos un espesor 1,5 veces mayor que el promedio de su celda, de modo que la cuadratura medía el volumen completo cuando en realidad quedaba el \SI{65}{\percent}. Con estaciones fijas para la restricción de alcance, la condición se cumplía en el 88 a \SI{90}{\percent} de las estaciones, pero solo en el 24 a \SI{26}{\percent} de los puntos intermedios. Por esto, todos los puntos de la función de pérdida se sortean de nuevo en cada iteración: los de colocación, los de frontera, los de las cuadraturas, las secciones de control y las estaciones del alcance. De esta forma, cada término es un estimador sin sesgo de su valor sobre la región completa, y la red no puede aprender dónde se mide.
-
-\paragraph{Pesos adaptativos.} También se probó ajustar los pesos durante el entrenamiento con el método de \cite{wang2021understanding}, que iguala la magnitud del gradiente de cada restricción con la del gradiente de los residuos. Cada 50 iteraciones se calculaba
-\begin{equation}
-    \hat\lambda_j = \frac{\overline{\lvert\nabla_{\boldsymbol{\theta}}\mathcal{L}_r\rvert}}{\overline{\lvert\nabla_{\boldsymbol{\theta}}\mathcal{L}_j\rvert}},
-    \qquad
-    \lambda_j \leftarrow 0{,}9\,\lambda_j + 0{,}1\,\hat\lambda_j,
-    \label{eq:lra}
-\end{equation}
-donde la barra indica el promedio sobre los parámetros. El método original usa el máximo en el numerador; aquí se usó el promedio, porque con el máximo todas las restricciones pedían pesos cercanos a $10^5$ y los residuos quedaban en cerca del \SI{1}{\percent} de la pérdida. El resultado no fue bueno. Con la red recién inicializada las restricciones integrales se cumplen casi solas, su gradiente es muy pequeño y $\hat\lambda_j$ resulta enorme: los pesos de conservación llegaron al tope permitido (100 veces el valor inicial) cerca de la iteración 800 y el lahar no salió de la fuente. Por esto, la configuración final usa los pesos fijos de la Tabla~\ref{tab:pesos_perdida}.
-
-
-% ==========================================================================
-\section{Estrategia de validación}
-\label{sec:estrategia_validacion}
-
-Una PINN entrega siempre una solución, aunque el entrenamiento haya fallado: la pérdida puede bajar mientras la red encuentra una forma de cumplir las penalizaciones que no corresponde al fenómeno, como borrar la masa, dejarla quieta o trasladarla de un lugar a otro sin que fluya (Sección~\ref{subsec:consideraciones_pinn}). Un valor bajo de la pérdida, por lo tanto, no basta para decir que la solución es correcta. La validación de este trabajo se organiza en tres niveles, cada uno de los cuales responde una pregunta distinta:
-\begin{enumerate}
-    \item \textbf{Verificación de la implementación:} ¿el código calcula lo que se cree que calcula? Se responde antes de entrenar, con campos analíticos cuya respuesta se conoce (Sección~\ref{subsec:pruebas}).
-    \item \textbf{Verificación de la solución:} ¿la red cumple las ecuaciones del modelo? Se responde con métricas de conservación y de consistencia del flujo, evaluadas sobre una grilla independiente de los puntos de entrenamiento (Sección~\ref{subsec:metricas}), y con una solución numérica de referencia de las mismas ecuaciones (Sección~\ref{subsec:referencia}).
-    \item \textbf{Validación con el evento de 2015:} ¿la solución se parece a lo observado? Se responde con los datos de la Tabla~\ref{tab:datos_evento} que no intervienen en el entrenamiento (Sección~\ref{subsec:metricas}).
-\end{enumerate}
-% TODO: el esqueleto proponía partir con casos simplificados (rotura de presa 1D con solución de Ritter y un caso 2D con
-% topografía sintética). El código actual no los tiene: la verificación se hace con campos analíticos sobre el DEM real y
-% con la referencia de volúmenes finitos. Decidir si se agregan esos casos o si se elimina esta nota.
-
-% --------------------------------------------------------------------------
-\subsection{Verificación de la implementación}
-\label{subsec:pruebas}
-
-Cada término de la función de pérdida se construye con varias operaciones: derivadas automáticas, cuadraturas aleatorias, máscaras, interpolaciones y cambios de escala. Un error en cualquiera de ellas no detiene el entrenamiento, sino que hace que la red optimice algo distinto de lo que se busca. Por esto, antes de cada entrenamiento se ejecuta un conjunto de 40 pruebas automáticas, que tardan unos segundos. En cada prueba, la pérdida o el residuo se evalúa sobre campos $(h, \mathbf{u}, C, p)$ definidos en forma analítica, cuyo resultado se conoce de antemano, en lugar de sobre la red.
-
-Las pruebas son de tres tipos:
-\begin{itemize}
-    \item \textbf{Respuesta exacta:} campos que cumplen una ecuación o una restricción en forma exacta. El resultado debe ser cero, o un valor conocido, salvo el error de redondeo de la aritmética de precisión simple. Por ejemplo, un lago en reposo ($h + z_b$ constante, $\mathbf{u} = \mathbf{0}$) debe dar residuo nulo en las cinco ecuaciones.
-    \item \textbf{Respuesta aproximada:} campos que cumplen la restricción salvo el error de la cuadratura aleatoria, como un cuerpo de material que se traslada sin deformarse. El resultado debe ser pequeño.
-    \item \textbf{Trampas:} campos que reproducen una forma de engañar a la pérdida, como hacer desaparecer la masa en el cono y aparecer a \SI{10}{\kilo\metre} sin fluir entre ambos lugares. El resultado debe ser grande, es decir, la penalización debe detectar la trampa.
-\end{itemize}
-La Tabla~\ref{tab:pruebas} resume los grupos de pruebas. Las trampas se agregaron a medida que la red las encontró durante el desarrollo: cada vez que una corrida mostró una forma nueva de cumplir la pérdida sin transportar el material, se escribió un campo analítico que la reproduce y se verificó que la versión corregida de la pérdida la castiga.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Grupos de pruebas de la implementación, ejecutadas antes de cada entrenamiento.}
-    \label{tab:pruebas}
-    \small
-    \begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth}
-                    >{\raggedright\arraybackslash}p{0.68\textwidth}}
-        \toprule
-        \textbf{Grupo} & \textbf{Campos de prueba y resultado esperado} \\
-        \midrule
-        Condición inicial & La red, con la última capa al azar, vale la condición inicial en $t = 0$ \\
-        Derivadas & Las derivadas calculadas por la cinta de diferenciación automática coinciden con las de la regla del producto \\
-        Residuos & Lago en reposo: residuo nulo en las cinco ecuaciones. Cuerpo que se traslada: residuo nulo en masa y concentración. Cuerpo que crece sin flujo: residuo de masa igual a su tasa de crecimiento \\
-        Fricción con reposo & Depósito quieto bajo el umbral: residuo nulo. Sobre el umbral: residuo igual al empuje que sobra. Flujo a \SI{5}{\metre\per\second}: la ley de Coulomb regularizada \\
-        Conservación integral & Reposo: cero exacto. Traslación: pequeño. Creación de masa, teletransporte a 1 y \SI{10}{\kilo\metre}, y masa concentrada en los nodos de la cuadratura: grande \\
-        Secciones y alcance & Pulso de volumen conocido que cruza la sección: se mide ese volumen. Caudal solo en la sección central o espesor solo junto a las estaciones: grande \\
-        Frontera & Flujo que sale: cero. Flujo que entra: valor exacto conocido \\
-        Fuente y base & La base de transporte cumple la ecuación de masa con su fuente; con la red en cero, todas las restricciones integrales valen cero; borrar la base o trasladarla \SI{1}{\kilo\metre} sin flujo: grande \\
-        Cierre fijo & Con la última capa al azar, $C = C_{\mathrm{mat}}$ y $\lambda \in [\lambda_{\min}, \lambda_{\mathrm{eq,max}}]$ \\
-        Indicador de valle & En un terreno sintético con depresiones, toda celda drena después del relleno, y la derivada del indicador coincide con sus diferencias finitas \\
-        \bottomrule
-    \end{tabular}
-    \fuente{Elaboración propia.}
-\end{table}
-
-% --------------------------------------------------------------------------
-\subsection{Métricas de evaluación}
-\label{subsec:metricas}
-
-Terminado el entrenamiento, la red se evalúa sobre una grilla regular de \SI{25}{\metre}, con los campos cada \SI{30}{\second} y los caudales a través de los bordes, los discos y los bloques cada \SI{5}{\second}. Esta grilla es independiente de los puntos de entrenamiento y es mucho más densa que las cuadraturas aleatorias de la pérdida, de modo que mide lo que la red hace en todo el dominio y no solo donde se le exigió algo. A partir de esta evaluación se calculan las métricas de la Tabla~\ref{tab:scorecard}. Cada métrica tiene un umbral fijo y se informa como aprobada o reprobada. Las métricas y los umbrales son los mismos para todas las corridas, lo que permite comparar configuraciones distintas con un mismo criterio. % TODO: justificar la elección de los umbrales.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Métricas de evaluación de una corrida y su umbral de aprobación.}
-    \label{tab:scorecard}
-    \small
-    \begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth}
-                    >{\raggedright\arraybackslash}p{0.58\textwidth}
-                    >{\raggedright\arraybackslash}p{0.13\textwidth}}
-        \toprule
-        \textbf{Métrica} & \textbf{Qué mide} & \textbf{Umbral} \\
-        \midrule
-        Balance global & Máximo en el tiempo de $\lvert V + V_{\mathrm{sal}} - V_{\mathrm{iny}} \rvert / V_0$, con $V$ el volumen en el dominio, $V_{\mathrm{sal}}$ el que salió por los bordes y $V_{\mathrm{iny}}$ el inyectado hasta $t$ & $\leq 0{,}05$ \\
-        Discos & El mismo balance en discos de 2,6, 3,5 y \SI{4,5}{\kilo\metre} de radio centrados en el cráter & $\leq 0{,}05$ \\
-        Bloques & El mismo balance en bloques de $2{,}2 \times \SI{2,2}{\kilo\metre}$; detecta masa trasladada entre regiones & $\leq 0{,}02$ \\
-        Huecos & Tramo seco ($h_{\max} < \SI{0,1}{\metre}$) más largo a lo largo de cada cauce, entre la cabecera y el punto mojado más lejano; detecta masa que aparece aguas abajo sin haber pasado por aguas arriba & $\leq \SI{0,5}{\kilo\metre}$ \\
-        Secciones & Fracción de cauces cuyo volumen $V_c$ en $T_{\max}$ (Ecuación~\eqref{eq:volumen_seccion}) está dentro de su intervalo & $= 1$ \\
-        Cinemática & Diferencia media entre la tasa de cambio de la distancia media al cráter, ponderada por el espesor, y la velocidad radial media del flujo con la misma ponderación (descontada la masa que entra por la fuente), mientras ha salido menos del \SI{1}{\percent} de $V_0$; la masa solo puede alejarse del cráter si el material fluye & $\leq \SI{0,5}{\metre\per\second}$ \\
-        Masa aislada & Máximo en el tiempo del volumen en manchas con $h > \SI{0,1}{\metre}$ que no están conectadas, en el espacio y el tiempo, con el material que viene de la fuente, dividido por $V_0$ & $\leq 0{,}05$ \\
-        Salida rastreada & Fracción del volumen que sale por los bordes que proviene de manchas conectadas con la fuente; solo se evalúa si sale más del \SI{1}{\percent} de $V_0$ & $\geq 0{,}8$ \\
-        \bottomrule
-    \end{tabular}
-    \fuente{Elaboración propia.}
-\end{table}
-
-Las tres primeras métricas verifican la conservación de la masa en distintas escalas, y las de huecos, cinemática, masa aislada y salida rastreada verifican que la masa llegue a cada lugar fluyendo desde la fuente. Esta segunda familia es necesaria porque la conservación por sí sola no descarta las trampas: una red que borra masa en un lugar y la crea en otro puede tener un balance global perfecto. Para el rastreo, en cada instante se identifican las manchas conectadas con $h > \SI{0,1}{\metre}$, y una mancha se considera conectada con la fuente si toca a una mancha conectada del instante anterior, dilatada en la distancia que el flujo alcanza a recorrer en ese intervalo.
-
-Junto a estas métricas se informan, sin umbral, otros indicadores: el volumen final en el dominio, el alcance de cada cauce, la fracción de las estaciones del eje que cumplen la restricción de alcance y la fracción de los puntos intermedios entre ellas que la cumplen, la velocidad mediana del flujo en cada cauce y el apartamiento de la base de transporte,
-\begin{equation}
-    \Delta_b(t) = \frac{\int_\Omega \lvert h - h_b \rvert\,\mathrm{d}A}{\int_\Omega h_b\,\mathrm{d}A},
-    \label{eq:aparta_base}
-\end{equation}
-que vale cero si la red no corrigió la base. Este último indicador es importante, porque una solución muy cercana a la base hereda sus supuestos (Sección~\ref{subsec:base_transporte}) en lugar de reflejar las ecuaciones del modelo.
-
-\paragraph{Comparación con el evento de 2015.} La solución se compara con los datos de validación de la Tabla~\ref{tab:datos_evento}, que no intervienen en el entrenamiento. Para ello, a lo largo de cada cauce se trazan secciones transversales cada \SI{500}{\metre}, de $\pm\SI{300}{\metre}$ de ancho, y en cada una se calculan, con instantes cada \SI{15}{\second}, el espesor máximo, el área máxima de la sección mojada, el caudal máximo, la velocidad media en ese caudal (caudal dividido por área), el ancho mojado y el espesor final del depósito. Estos valores se comparan con los caudales, áreas, anchos, marcas de altura, velocidades y espesores de depósito reportados por \cite{vera2018origen}, y con la velocidad del pulso inicial de \cite{johnson2015lahar}. Como la mayoría de los puntos de \cite{vera2018origen} no tiene una distancia al cráter publicada, la comparación se hace por rangos en cada cauce y no punto a punto. Los datos que sí se usan como restricción (velocidad, volumen por sección y alcance) también se informan, pero no constituyen una validación independiente.
-
-% --------------------------------------------------------------------------
-\subsection{Modelo de referencia}
-\label{subsec:referencia}
-
-Del evento de 2015 no existen mediciones de los campos de espesor y velocidad en el tiempo, de modo que no es posible calcular un error de la solución respecto del flujo real. Además, cuando la PINN no reproduce una observación, la diferencia puede deberse al modelo físico (las ecuaciones, los parámetros o la fuente) o a la red (que no logró resolver esas ecuaciones). Para separar ambas causas se usa como referencia una solución numérica de \emph{las mismas} cinco ecuaciones (Sección~\ref{sec:modelo_fisico}), con el mismo modelo de elevación y la misma fuente, calculada con un esquema de volúmenes finitos de segundo orden (reconstrucción MUSCL y flujo numérico de Rusanov) sobre celdas de \SI{50}{\metre}. % TODO: citar MUSCL (van Leer 1979) y Rusanov (1961) o un texto como LeVeque (2002).
-Con celdas de 100 y \SI{200}{\metre} se obtienen los mismos resultados globales.
-
-La referencia ya resultó útil durante el desarrollo. En una etapa anterior, el lahar de la PINN se detenía antes de los \SI{2000}{\second}, mientras que en la solución de volúmenes finitos el flujo se encauzaba en quebradas de 100 a \SI{200}{\metre} de ancho y seguía bajando durante las 2,5 horas, con el \SI{71}{\percent} de la masa a más de \SI{8}{\kilo\metre} del cráter a los \SI{2000}{\second}. Eso mostró que la detención temprana no era una propiedad de las ecuaciones, sino una falla de la red para representar los cauces, lo que motivó el indicador de valle de la Sección~\ref{subsec:topografia}.
-
-Con la referencia se comparan cantidades integrales que no dependen de la resolución: la fracción de la masa a más de \SI{8}{\kilo\metre} del cráter en el tiempo, el hidrograma en cada sección de control, el alcance de cada cauce y el área inundada. % TODO: definir si además se calcula un error L2 relativo de h_max sobre la grilla de 50 m.
-No se usa como referencia un código de flujos de detritos como D-Claw \cite{george2025d} o LaharFlow, porque resuelven un modelo físico distinto, con evolución de la concentración, dilatancia y erosión. La diferencia con la PINN mezclaría entonces el efecto del modelo con el del método de solución.
-% TODO: (1) volver a correr la referencia de volúmenes finitos con la fuente y la fricción del paso 25 (las cifras
-% anteriores son de fuentes previas); (2) agregar el código de volúmenes finitos al repositorio (hoy no está versionado).
-
-\paragraph{Costo computacional.} Al comparar el costo de la PINN con el de un método numérico hay que distinguir dos etapas. El entrenamiento de la configuración final, de 6000 iteraciones, tarda cerca de \SI{57}{\minute} en una GPU NVIDIA GeForce RTX 5070 Ti, con un uso máximo de memoria de \SI{10,6}{\gibi\byte}. Una vez entrenada, la red entrega la solución en cualquier punto $(x,y,t)$ con una sola evaluación, sin integrar en el tiempo, por lo que la inferencia es mucho más rápida que el entrenamiento. Sin embargo, una red entrenada resuelve un solo escenario: si cambia la fuente o un parámetro del modelo, hay que entrenarla de nuevo, mientras que el método de volúmenes finitos solo debe volver a integrar. % TODO: medir el tiempo de la solución de volúmenes finitos y el de evaluar la red en la grilla de 25 m.
-
-
-% ==========================================================================
-\section{Entorno de implementación}
-\label{sec:implementacion}
-
-El modelo se implementó en Python~3.12.10 con TensorFlow~2.21.0 y Keras~3.15.1. Las derivadas de los residuos respecto de $x$, $y$ y $t$ y los gradientes respecto de los parámetros se calculan con la diferenciación automática de TensorFlow (\texttt{tf.GradientTape}), y cada iteración del entrenamiento se compila como un grafo (\texttt{tf.function}). El preprocesamiento del modelo de elevación usa rasterio~1.5.2 y SciPy~1.18.1, y el análisis de resultados NumPy~2.5.4, pandas~3.0.6 y Matplotlib~3.11.2. Todos los cálculos se hacen en precisión simple.
-
-Los entrenamientos se ejecutaron en un computador personal con una GPU NVIDIA GeForce RTX 5070 Ti de \SI{16}{\giga\byte} de memoria, sobre Arch Linux en el subsistema de Windows para Linux (WSL2). % TODO: agregar el procesador y la memoria RAM.
-Como la versión de TensorFlow utilizada no incluye código compilado para la arquitectura de esta GPU, los núcleos de CUDA se compilan al iniciar la primera sesión, lo que agrega un tiempo fijo que no se incluye en los tiempos de entrenamiento informados.
-
-El código se organiza como un paquete de Python, \texttt{lahar}, con un módulo por cada parte de la metodología: la configuración, la topografía, la fuente, la base de transporte, la red, los residuos de las ecuaciones, las restricciones de la función de pérdida, el muestreo, el entrenamiento, la evaluación, los gráficos y las pruebas de la Sección~\ref{subsec:pruebas}. Cada prueba del desarrollo se ejecuta desde un cuaderno de Jupyter que solo define los cambios de configuración respecto de la prueba anterior. Al entrenar, cada corrida guarda en su propia carpeta la configuración completa, las cantidades derivadas (como $S_{\mathrm{ref}}$ y las ubicaciones de las cabeceras), la pérdida de cada término en cada iteración, los pesos causales, los pesos de la red y el resultado de la evaluación. Junto con las semillas fijas de la Tabla~\ref{tab:hiperparametros}, esto permite reproducir y comparar cualquier corrida. % TODO: indicar si el repositorio será público y su dirección.
-
-
-% ==========================================================================
-\section{Resultados preliminares}
-\label{sec:resultados_preliminares}
-
-En esta sección se presentan los resultados de la configuración final descrita en la Sección~\ref{sec:diseno_pinn}, que corresponde a la última de una serie de pruebas sobre el evento de 2015. Se informan el comportamiento del entrenamiento, las métricas de verificación de la Sección~\ref{subsec:metricas} y la comparación con las observaciones. Son resultados preliminares: la solución todavía no aprueba todas las métricas y aún no se compara con la referencia de volúmenes finitos (Sección~\ref{subsec:referencia}).
-% TODO: si se agrega un caso de verificación simplificado (p. ej. rotura de presa), presentarlo antes que el caso real.
-
-% --------------------------------------------------------------------------
-\subsection{Entrenamiento}
-\label{subsec:res_entrenamiento}
-
-El entrenamiento de 6000 iteraciones tardó \SI{57}{\minute}, con un promedio de \SI{0,57}{\second} por iteración. La pérdida total bajó de \num{2331} en la primera iteración a \num{1567} en la última. La Figura~\ref{fig:res_perdidas} muestra la evolución de cada término. Los residuos de momentum son los que más aportan a la pérdida: al final del entrenamiento, ponderados por sus pesos, representan cerca de \SI{85}{\percent} del total. Su valor medio por punto, sin los pesos causales, bajó de cerca de 790 a 170 en la componente $x$ y de 660 a 90 en la componente $y$, sin estabilizarse, lo que indica que el entrenamiento no había convergido al terminar. El residuo de concentración es nulo durante todo el entrenamiento, como se esperaba con la concentración fija (Sección~\ref{subsec:ansatz}), y la condición de frontera se cumple a nivel del error de redondeo.
-
-Los términos de conservación integral parten en cero, porque la red inicial es la base de transporte, y crecen a medida que la red la corrige, hasta estabilizarse en valores entre $10^{-5}$ y $10^{-2}$. Las restricciones de volumen por sección y de alcance se activan cuando el flujo llega a las secciones, entre las iteraciones 2000 y 2700, y sus cotas inferiores desde la iteración 4200. La restricción de alcance en el tramo Pedregoso--Turbio a \SI{16}{\kilo\metre} salta a un valor cercano a uno en ese momento y no vuelve a bajar: la red no logra cumplirla. Lo mismo ocurre con las restricciones de velocidad en el Pedregoso y el Turbio, que aumentan a medida que crece el horizonte y se estabilizan en valores altos, lo que es coherente con que sus intervalos superan la velocidad terminal del modelo (Sección~\ref{subsec:funcion_perdida}).
-
-Los pesos causales tampoco alcanzaron el criterio para endurecer la tolerancia: el peso mínimo $\min_i w_i$ se mantuvo cerca de 0,5, por debajo del umbral $\delta = 0{,}9$, y la tolerancia se quedó en su primer valor, $\varepsilon = 10^{-5}$, durante todo el entrenamiento. Es decir, la red nunca llegó a cumplir las ecuaciones en las primeras ventanas de tiempo con la precisión que exige el método de \cite{wang2024respecting}.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{res_perdidas.png}
-    \caption{Evolución de cada término de la función de pérdida (sin multiplicar por su peso $\lambda$) durante el entrenamiento. En los residuos, la línea continua es el promedio por punto y la segmentada el promedio con los pesos causales, que es el que se optimiza. Las líneas verticales marcan el fin de la primera etapa del horizonte ($T_{\mathrm{cur}} = \SI{600}{\second}$, iteración 1800) y el momento en que el horizonte llega a $T_{\max}$ (iteración 4200).}
-    \label{fig:res_perdidas}
-    \fuente{Elaboración propia.}
-\end{figure}
-
-% --------------------------------------------------------------------------
-\subsection{Verificación de la solución}
-\label{subsec:res_verificacion}
-
-La Figura~\ref{fig:res_inundacion} muestra el espesor y la rapidez máximos que alcanza el flujo en cada punto durante la simulación. El material desciende por los tres cauces, encauzado, y llega a 15,8~km de distancia de recorrido en el Correntoso, a 14,3~km en el Pedregoso y a 21,9~km en el Turbio, cuya cabecera está más abajo en el eje (Sección~\ref{subsec:fuente}). Ningún flujo alcanza los bordes del dominio: el volumen que sale es menor que $2\times10^{-5}\,V_0$. El espesor máximo va de 1 a \SI{4}{\metre} a lo largo de los cauces y sube hasta \SI{6,6}{\metre} en el frente detenido del Correntoso. La rapidez máxima es de \SI{17,7}{\metre\per\second}, en el tramo alto de los cauces.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{res_inundacion.png}
-    \caption{Espesor máximo (izquierda) y rapidez máxima (derecha) de la solución de la PINN en $[0, T_{\max}]$, donde $h > \SI{0,1}{\metre}$. Los círculos marcan las cabeceras de la fuente, el triángulo el cráter y el rectángulo rojo el dominio de cálculo. Coordenadas UTM zona 19 sur.}
-    \label{fig:res_inundacion}
-    \fuente{Elaboración propia.}
-\end{figure}
-
-La Tabla~\ref{tab:res_scorecard} resume las métricas de la Sección~\ref{subsec:metricas}. La solución aprueba 4 de las 8.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Métricas de evaluación de la configuración final.}
-    \label{tab:res_scorecard}
-    \small
-    \begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth}
-                    >{\raggedleft\arraybackslash}p{0.11\textwidth}
-                    >{\raggedleft\arraybackslash}p{0.11\textwidth}
-                    >{\centering\arraybackslash}p{0.10\textwidth}
-                    >{\raggedright\arraybackslash}p{0.33\textwidth}}
-        \toprule
-        \textbf{Métrica} & \textbf{Valor} & \textbf{Umbral} & \textbf{Aprueba} & \textbf{Observación} \\
-        \midrule
-        Balance global & 0,125 & $\leq 0{,}05$ & No & Máximo a los \SI{630}{\second}; al final, 0,057 \\
-        Discos & 0,042 & $\leq 0{,}05$ & Sí & Peor en el disco de \SI{2,6}{\kilo\metre}, al final \\
-        Bloques & 0,047 & $\leq 0{,}02$ & No & Bloque junto a la cabecera del Turbio, al final \\
-        Huecos & \SI{2,4}{\kilo\metre} & $\leq \SI{0,5}{\kilo\metre}$ & No & Turbio; los demás cauces, 0 \\
-        Secciones & 0,33 & $= 1$ & No & Correntoso \SI{3,06e5}{\cubic\metre} y Turbio \SI{2,11e5}{\cubic\metre}, sobre su cota \\
-        Cinemática & \SI{0,14}{\metre\per\second} & $\leq \SI{0,5}{\metre\per\second}$ & Sí & \\
-        Masa aislada & 0,043 & $\leq 0{,}05$ & Sí & Máximo a los \SI{3810}{\second} \\
-        Salida rastreada & -- & $\geq 0{,}8$ & Sí & No aplica: no sale flujo del dominio \\
-        \bottomrule
-    \end{tabular}
-    \fuente{Elaboración propia.}
-\end{table}
-
-\paragraph{Conservación de la masa.} La Figura~\ref{fig:res_masa} muestra el volumen en el dominio y el balance en el dominio y en los discos. El volumen sigue a lo inyectado, pero con un exceso: durante los dos pulsos principales la red crea masa, hasta un \SI{12,5}{\percent} de $V_0$ a los \SI{630}{\second}, y al final de la simulación el exceso es de \SI{5,7}{\percent}. Los discos cumplen su umbral, pero los bloques muestran que parte de la masa se traslada entre regiones: la suma de los errores de los bloques de \SI{2,2}{\kilo\metre} equivale a mover el \SI{12}{\percent} de $V_0$, y en bloques de \SI{1,1}{\kilo\metre}, el \SI{30}{\percent}. El peor bloque está junto a la cabecera del Turbio, y en ese mismo cauce aparece la única mancha de material desconectada de aguas arriba (el hueco de \SI{2,4}{\kilo\metre} de la tabla), cerca de los \SI{21,7}{\kilo\metre} de distancia de recorrido. Ambos son síntomas de masa trasladada sin flujo, del tipo que las restricciones integrales buscan evitar.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{res_masa.png}
-    \caption{Izquierda: volumen en el dominio, dividido por $V_0$, separado en lahar ($h > \SI{0,1}{\metre}$), película ($h \leq \SI{0,1}{\metre}$) y material dentro de los cauces de 2015. Centro: volumen que sale por cada borde. Derecha: (volumen dentro + volumen que salió) dividido por lo inyectado, en el dominio y en tres discos centrados en el cráter; el valor correcto es uno.}
-    \label{fig:res_masa}
-    \fuente{Elaboración propia.}
-\end{figure}
-
-\paragraph{Apartamiento de la base.} El indicador de la Ecuación~\eqref{eq:aparta_base} alcanza su máximo, 0,72, a los \SI{120}{\second}, cuando la base todavía tiene poco volumen, y termina en 0,064. Es decir, al final de la simulación el espesor de la PINN difiere del de la base en solo un \SI{6}{\percent}. Esto se ve también en la Figura~\ref{fig:res_secciones}, donde los perfiles de la red (líneas continuas) y los de la base sola (líneas segmentadas) casi coinciden.
-
-% --------------------------------------------------------------------------
-\subsection{Comparación con el evento de 2015}
-\label{subsec:res_observaciones}
-
-\paragraph{Caudal y volumen.} La Figura~\ref{fig:res_hidrogramas} muestra los hidrogramas y el volumen acumulado en las secciones de control. El caudal máximo es de cerca de \SI{2000}{\cubic\metre\per\second} en el Correntoso y de \SI{1900}{\cubic\metre\per\second} en el Pedregoso, ambos dentro de los rangos reportados por \cite{vera2018origen} (661 a 5057 y 717 a \SI{3006}{\cubic\metre\per\second}). Los caudales máximos se producen con el paso de las dos avalanchas principales, en los primeros \SI{600}{\second}, y las avalanchas menores aparecen después como pulsos aislados. El volumen que cruza cada sección queda cerca de lo inyectado en su cabecera, aunque en el Correntoso y el Turbio lo supera en un 2 y un \SI{5}{\percent}, respectivamente.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{res_hidrogramas.png}
-    \caption{Caudal (izquierda) y volumen acumulado (derecha) en las secciones de control de cada cauce. Las franjas indican el rango de caudales máximos de \cite{vera2018origen} y la cota superior de volumen.}
-    \label{fig:res_hidrogramas}
-    \fuente{Elaboración propia.}
-\end{figure}
-
-\paragraph{Secciones de los cauces.} La Figura~\ref{fig:res_secciones} compara las secciones transversales de la PINN con los datos de \cite{vera2018origen}. El espesor máximo, el área de la sección y el caudal máximo caen en general dentro de los rangos medidos. La velocidad media en el caudal máximo está entre 9 y \SI{15}{\metre\per\second} entre los 3 y los \SI{5}{\kilo\metre} del cráter, dentro del rango de 9 a \SI{17}{\metre\per\second} estimado por superelevación, pero baja a cerca de \SI{5}{\metre\per\second} a los \SI{10}{\kilo\metre}. En cambio, el ancho mojado, de cerca de \SI{100}{\metre}, es mayor que los 19 a \SI{67}{\metre} medidos, y los depósitos finales son más delgados que los observados: la PINN deja menos de \SI{0,6}{\metre} en la mayor parte del recorrido, y solo acumula espesores mayores cerca del frente, mientras que \cite{vera2018origen} reportan de 1,4 a \SI{2,0}{\metre} entre los 4 y los \SI{5}{\kilo\metre} del Pedregoso.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{res_secciones_vera.png}
-    \caption{Secciones transversales cada \SI{500}{\metre} a lo largo de cada cauce, comparadas con \cite{vera2018origen} (franjas grises y puntos). Líneas continuas: PINN; líneas segmentadas: base de transporte sola.}
-    \label{fig:res_secciones}
-    \fuente{Elaboración propia.}
-\end{figure}
-% TODO: regenerar esta figura sin el nombre interno de la corrida en el título.
-
-\paragraph{Velocidad y duración.} La velocidad del pulso inicial de $38 \pm \SI{1}{\metre\per\second}$ reportada por \cite{johnson2015lahar} no se alcanza: la rapidez máxima de la PINN es de \SI{17,7}{\metre\per\second}. La velocidad mediana aguas abajo en los corredores de los cauces, que mide la restricción de velocidad, es de apenas 0,014 a \SI{0,017}{\metre\per\second}. Este valor no representa al flujo en movimiento: solo el 5 a \SI{8}{\percent} de los puntos $(x,y,t)$ de los corredores tiene $h > \SI{0,1}{\metre}$, y la mayoría de ellos corresponde a depósitos ya detenidos. En cuanto a la duración, el material deja de moverse a los \SI{5400}{\second} en el Turbio, a los \SI{5640}{\second} en el Pedregoso y a los \SI{6120}{\second} en el Correntoso, es decir, después de 1,5 a 1,7~horas, mientras que la señal de infrasonido mostró actividad durante cerca de 2,5~horas.
-
-\paragraph{Alcance.} En el Pedregoso, el flujo llega a \SI{14,3}{\kilo\metre} de distancia de recorrido, en concordancia con el puente destruido a \SI{14,5}{\kilo\metre}. En el tramo Pedregoso--Turbio se detiene a \SI{14,6}{\kilo\metre}, antes de la marca de \SI{16}{\kilo\metre} de \cite{johnson2015lahar}, de modo que esa restricción no se cumple.
-
-% --------------------------------------------------------------------------
-\subsection{Discusión preliminar}
-\label{subsec:discusion_preliminar}
-
-Los resultados permiten concluir que la PINN, con la base de transporte, el indicador de valle y las restricciones descritas, produce una solución con un comportamiento físicamente razonable en sus rasgos generales: el material desciende encauzado por los tres cauces, sus caudales máximos y sus espesores están en el orden de lo observado en 2015, y el alcance en el Pedregoso coincide con el reportado. Esto no se lograba en las primeras pruebas de este trabajo, en las que el lahar se extendía como una película delgada que se detenía en los primeros kilómetros.
-
-Sin embargo, estos resultados deben leerse con cautela, por tres razones:
-\begin{itemize}
-    \item \textbf{La solución está muy cerca de la base.} Con un apartamiento final de \SI{6}{\percent}, gran parte de lo que se observa (el encauzamiento, el ancho de los cauces y el alcance) proviene de la construcción de la base y no de lo que la red aprendió de las ecuaciones. En particular, el ancho mojado de \SI{100}{\metre} refleja el supuesto de ancho de la base. Con el peso alto de la ecuación de masa, el costo de apartarse de la base es grande, y la red prefiere corregirla poco.
-    \item \textbf{La red no cumple todavía las ecuaciones.} El residuo de momentum sigue siendo el término dominante de la pérdida y no se estabilizó, los pesos causales nunca permitieron endurecer la tolerancia y la masa no se conserva dentro de los umbrales (exceso de \SI{12,5}{\percent} durante los pulsos y traslado de masa entre bloques). Sin la comparación con volúmenes finitos no es posible saber qué parte de las diferencias con las observaciones se debe a la red y qué parte al modelo físico.
-    \item \textbf{Algunas observaciones son incompatibles con el modelo actual.} Con la resistencia de Voellmy ($\xi = 500$) y los espesores del orden de metros, la velocidad terminal del flujo es del orden de \SI{10}{\metre\per\second}, por lo que ni la velocidad del pulso inicial de \cite{johnson2015lahar} ni los intervalos del Pedregoso y el Turbio pueden cumplirse sin violar la ecuación de momentum. De forma similar, sin erosión ni depósito explícito el modelo no puede reproducir la duración del evento ni el espesor de los depósitos más que de forma aproximada.
-\end{itemize}
-
-Las principales dificultades encontradas durante el desarrollo, y que explican la secuencia de decisiones de las Secciones~\ref{sec:modelo_fisico} a~\ref{sec:diseno_pinn}, fueron las soluciones triviales (borrar o detener la masa), las trampas en la conservación de la masa (crearla en un lugar y destruirla en otro, o concentrarla en los puntos donde se mide), la incapacidad de la red para representar cauces angostos a partir de las coordenadas, y el uso de la concentración y la presión de poros para reducir la fricción. Cada una se resolvió con un cambio específico, verificado con las pruebas de la Sección~\ref{subsec:pruebas}. Los problemas abiertos, que orientan el trabajo restante (Sección~\ref{sec:trabajo_futuro}), son la conservación de la masa durante los pulsos, la dependencia de la solución respecto de la base de transporte y la compatibilidad entre las observaciones de velocidad y la resistencia del modelo.
-
-
-% ==========================================================================
-\section{Trabajo futuro y plan de actividades}
-\label{sec:trabajo_futuro}
-% - Pasos pendientes hasta llegar al caso real de Villarrica.
-% - Carta Gantt o tabla de actividades con fechas (si tu programa lo pide
-%   en esta etapa de la tesis).
+%\subsection{Muestreo de puntos de entrenamiento}
+%\label{subsec:muestreo}
+%
+%La función de pérdida de la Ecuación~\eqref{eq:compositeLossFn} se evalúa sobre conjuntos finitos de puntos. Como la condición inicial se impone en forma exacta (Sección~\ref{subsec:condiciones}), no se necesita el conjunto $\{\vect{x}_{ic}\}$. Los conjuntos de puntos de frontera $\{\vect{x}_{bc}\}$ y de colocación $\{\vect{x}_r\}$ de la Ecuación~\eqref{eq:residualLoss} no son fijos: se sortean de nuevo en cada paso de entrenamiento, de modo que la red no puede ajustarse a un conjunto particular de puntos.
+%
+%\paragraph{Puntos de colocación.} El lahar ocupa una fracción muy pequeña del dominio: los cauces miden decenas de metros de ancho en un dominio de \SI{22}{\kilo\metre} de lado, y la fuente actúa durante pocos minutos en una simulación de 2,5~h. Con un muestreo uniforme, cerca del \SI{95}{\percent} de los puntos caería en terreno seco, donde las ecuaciones se cumplen trivialmente. Por eso, cada lote de $N_r = 8192$ puntos $(x,y,t)$ se compone de cinco estratos (Tabla~\ref{tab:estratos}). Los estratos espaciales se construyen sobre una grilla de \SI{25}{\metre}: se elige una celda del estrato al azar y un punto uniforme dentro de ella. En el tiempo, la mitad de los puntos de cada estrato cae en una ventana inicial y la otra mitad en todo el horizonte de entrenamiento $[0, T_{\mathrm{cur}}]$, que crece durante el entrenamiento (Sección~\ref{sec:diseno_pinn}). Los residuos no se reponderan por el área de cada estrato, de modo que el promedio de la pérdida da más peso a las zonas con flujo.
+%
+%\begin{table}[htbp]
+%    \centering
+%    \caption{Estratos de los puntos de colocación de cada lote ($N_r = 8192$).}
+%    \label{tab:estratos}
+%    \small
+%    \begin{tabular}{>{\raggedright\arraybackslash}p{0.13\textwidth}
+%                    >{\raggedright\arraybackslash}p{0.10\textwidth}
+%                    >{\raggedright\arraybackslash}p{0.45\textwidth}
+%                    >{\raggedright\arraybackslash}p{0.20\textwidth}}
+%        \toprule
+%        \textbf{Estrato} & \textbf{Fracción} & \textbf{Región} & \textbf{Ventana temporal} \\
+%        \midrule
+%        Fuente & \SI{25}{\percent} & Donde la fuente $h_{\mathrm{tot}}$ supera el \SI{5}{\percent} de su máximo & \SI{300}{\second} \\
+%        Cauces & \SI{25}{\percent} & Corredor de $\pm\SI{150}{\metre}$ alrededor de los ejes de los cauces y de las líneas de máxima pendiente, fuera de la fuente & \SI{3000}{\second} \\
+%        Bordes & \SI{10}{\percent} & Donde el gradiente de $h_{\mathrm{tot}}$ supera el \SI{10}{\percent} de su máximo & \SI{300}{\second} \\
+%        Mojado & \SI{15}{\percent} & Puntos $(x,y,t)$ donde la red predice $h > \SI{0,1}{\metre}$, actualizados cada 50 épocas & -- \\
+%        Uniforme & \SI{25}{\percent} & Todo el dominio & \SI{120}{\second} (\SI{25}{\percent} de los puntos) \\
+%        \bottomrule
+%    \end{tabular}
+%\end{table}
+%
+%El estrato \emph{mojado} sigue a la solución a medida que la red aprende. Cada 50 épocas se evalúa la red en \num{200000} puntos aleatorios y se construye un conjunto de \num{16384} puntos con probabilidad proporcional al espesor predicho (acotado en \SI{2}{\metre}). En cada paso se toman puntos de ese conjunto con una perturbación aleatoria de hasta $\pm\SI{25}{\metre}$ y $\pm\SI{30}{\second}$. El estrato uniforme asegura que el resto del dominio también satisfaga las ecuaciones, es decir, que permanezca seco donde no llega el flujo.
+%
+%\paragraph{Puntos de frontera.} En cada paso se sortean $N_{bc} = 4096$ puntos, 1024 en cada lado del dominio, con tiempos uniformes en $[0, T_{\max}]$, donde se evalúa la condición de la Ecuación~\eqref{eq:condicion_frontera}.
+%
+%\paragraph{Puntos de las restricciones.} Las restricciones de velocidad, volumen y alcance, y las de conservación integral de la masa (Sección~\ref{sec:diseno_pinn}), tienen sus propios puntos, que también se sortean en cada paso: 4096 puntos en los corredores de los cauces para la velocidad, 25 puntos a lo ancho de cada sección de control en 150 instantes para el volumen, y una cuadratura aleatoria sobre celdas de \SI{275}{\metre} para la conservación de la masa en el dominio completo.
+%
+%
+%% ==========================================================================
+%\section{Diseño de la red neuronal informada por la física}
+%\label{sec:diseno_pinn}
+%
+%En esta sección se describe cómo se construye la PINN que resuelve el sistema de la Sección~\ref{sec:modelo_fisico}: la red y sus entradas, la forma en que sus salidas se transforman en las variables de estado, la función de pérdida y el procedimiento de entrenamiento. Los valores indicados corresponden a la configuración final de este trabajo, a la que se llegó mediante una serie de pruebas sucesivas sobre el mismo dominio. % TODO: decidir si la secuencia de pruebas (pasos 1 a 25) se resume en un anexo.
+%
+%% --------------------------------------------------------------------------
+%\subsection{Arquitectura}
+%\label{subsec:arquitectura}
+%
+%La red es un perceptrón multicapa (Sección~\ref{subsec:perceptron_multicapa}) que recibe un punto $(x,y,t)$ y entrega cinco salidas sin restricciones, $\hat{\vect{z}} = (\hat z_h, \hat z_u, \hat z_v, \hat z_C, \hat z_p)$, que luego se transforman en las variables de estado (Sección~\ref{subsec:ansatz}). Tiene 5 capas ocultas de 192 neuronas cada una, con un total de \num{236357} parámetros entrenables. La Tabla~\ref{tab:arquitectura} resume su configuración.
+%
+%\paragraph{Entradas.} Las coordenadas $(x,y,t)$ no entran directamente a la red. A partir de ellas se construye un vector de 453 componentes, formado por:
+%\begin{itemize}
+%    \item las coordenadas espaciales normalizadas $\tilde x, \tilde y \in [-1,1]$ y el tiempo transformado $\tilde t$ (Sección~\ref{subsec:adimensionalizacion});
+%    \item la elevación del terreno $\tilde z_b$ y el indicador de valle $\tilde a$ (Sección~\ref{subsec:topografia}), ambos estandarizados con su media y su desviación estándar sobre el dominio;
+%    \item 384 características de Fourier espaciales y 64 temporales.
+%\end{itemize}
+%Las dos entradas topográficas le entregan a la red información que de otra forma tendría que aprender a partir de las coordenadas. El lahar avanza por cauces de pocas decenas de metros de ancho que serpentean a lo largo de más de \SI{10}{\kilo\metre}, y representar esa geometría como una función de $(x,y)$ requiere frecuencias muy altas. Con el indicador de valle, en cambio, basta una función creciente de una sola entrada para distinguir el cauce de las laderas.
+%
+%Como $\tilde z_b$ y $\tilde a$ se obtienen por interpolación en una grilla, la diferenciación automática no propaga sus derivadas respecto de $x$ e $y$. Por esto, sus derivadas se definen en forma manual a partir del gradiente interpolado de la Sección~\ref{subsec:topografia}. Así, las derivadas espaciales de las salidas que aparecen en los residuos incluyen también la dependencia a través del terreno.
+%
+%\paragraph{Características de Fourier.} Las redes neuronales tienden a aprender primero las componentes de baja frecuencia de una función, fenómeno conocido como sesgo espectral \cite{rahaman2019spectral}. En una PINN esto se traduce en soluciones demasiado suaves, que no capturan frentes abruptos ni estructuras angostas \cite{wang2021eigenvector}. Una forma de reducir este sesgo es proyectar las coordenadas sobre funciones sinusoidales de distintas frecuencias antes de la primera capa \cite{tancik2020fourier}. Para las coordenadas espaciales se usa
+%\begin{equation}
+%    \gamma(\vect{x}) = \bigl[\cos(2\pi\,\mathbf{F}\,\hat{\vect{x}}),\; \sin(2\pi\,\mathbf{F}\,\hat{\vect{x}})\bigr],
+%    \qquad
+%    \hat{\vect{x}} = \frac{\vect{x} - \vect{x}_c}{L},
+%    \label{eq:fourier}
+%\end{equation}
+%donde $\vect{x}_c$ es el centro del dominio, $L = \SI{11}{\kilo\metre}$ es la mitad de su lado y $\mathbf{F}\in\mathbb{R}^{192\times 2}$ es una matriz de frecuencias que se sortea una vez y no se entrena. Siguiendo a \cite{wang2021eigenvector}, las filas de $\mathbf{F}$ se sortean en tres grupos de 64, desde distribuciones normales $\mathcal{N}(0,\sigma^2)$ con $\sigma = 1$, 5 y 20, de modo que la red dispone al mismo tiempo de escalas del tamaño del dominio y de algunos cientos de metros. A diferencia de ese trabajo, que procesa cada escala en una red separada, aquí las tres se concatenan en una sola entrada. Para el tiempo se usa la misma forma sobre $\tilde t$, con dos grupos de 16 frecuencias y $\sigma = 1$ y 10.
+%
+%\paragraph{Capas ocultas y activación.} Cada capa oculta aplica la transformación de la Ecuación~\eqref{eq:forward_layer} con la función de activación \emph{swish} \cite{ramachandran2017searching},
+%\begin{equation}
+%    f(x) = x\,\sigma(x) = \frac{x}{1 + e^{-x}},
+%    \label{eq:swish}
+%\end{equation}
+%donde $\sigma$ es la sigmoide de la Ecuación~\eqref{eq_sigmoid}. Aunque el sistema de ecuaciones solo contiene derivadas de primer orden, el entrenamiento deriva esos residuos respecto de los parámetros de la red, lo que involucra la segunda derivada de la función de activación. Como se vio en el Capítulo~\ref{cap:capitulo1}, la segunda derivada de ReLU es nula (Ecuación~\eqref{diffs_relu}), por lo que esa parte del gradiente se pierde. Swish es infinitamente diferenciable, igual que la sigmoide, pero no se satura para entradas positivas, lo que evita los gradientes pequeños que presenta la sigmoide.
+%
+%\paragraph{Inicialización.} Los pesos de las capas ocultas se inicializan con la distribución uniforme de Glorot \cite{glorot2010understanding} y los sesgos en cero. La capa de salida, en cambio, se inicializa completamente en cero, por lo que al comienzo del entrenamiento $\hat{\vect{z}} = \vect{0}$ en todo el dominio. Como se muestra a continuación, esto hace que la red parta exactamente desde la base de transporte.
+%
+%\begin{table}[htbp]
+%    \centering
+%    \caption{Configuración de la red.}
+%    \label{tab:arquitectura}
+%    \small
+%    \begin{tabular}{ll}
+%        \toprule
+%        \textbf{Elemento} & \textbf{Valor} \\
+%        \midrule
+%        Entradas directas & $\tilde x$, $\tilde y$, $\tilde t$, $\tilde z_b$, $\tilde a$ \\
+%        Características de Fourier espaciales & $3 \times 64$ frecuencias ($\sigma = 1, 5, 20$), 384 entradas \\
+%        Características de Fourier temporales & $2 \times 16$ frecuencias ($\sigma = 1, 10$), 64 entradas \\
+%        Dimensión de entrada & 453 \\
+%        Capas ocultas & $5 \times 192$ neuronas, activación swish \\
+%        Capa de salida & 5 neuronas, lineal, inicializada en cero \\
+%        Parámetros entrenables & \num{236357} \\
+%        \bottomrule
+%    \end{tabular}
+%    \fuente{Elaboración propia.}
+%\end{table}
+%
+%% --------------------------------------------------------------------------
+%\subsection{Construcción de la salida}
+%\label{subsec:ansatz}
+%
+%Las salidas de la red no se interpretan directamente como $(h, u, v, C, p)$, sino que se combinan con la base de transporte (Sección~\ref{subsec:base_transporte}) mediante una transformación fija. Esta transformación garantiza por construcción la condición inicial y el rango físico de cada variable, en lugar de imponerlos mediante términos de la función de pérdida. Esta forma de imponer restricciones se conoce como imposición fuerte y se usa desde los primeros trabajos que resolvieron ecuaciones diferenciales con redes neuronales \cite{lagaris1998artificial}.
+%
+%Se define primero el factor de encendido
+%\begin{equation}
+%    \omega(t) = 1 - e^{-t/t_r}, \qquad t_r = \SI{20}{\second},
+%    \label{eq:omega}
+%\end{equation}
+%que vale cero en $t = 0$ y es prácticamente uno después del primer minuto. Las variables de estado se escriben como
+%\begin{align}
+%    h &= \operatorname{softplus}\bigl(\operatorname{softplus}^{-1}(h_b) + \omega\,h_{\mathrm{s}}\,\hat z_h\bigr), \label{eq:ansatz_h}\\
+%    \mathbf{u} &= \mathbf{u}_b + \omega\,u_{\mathrm{s}}\,(\hat z_u, \hat z_v), \label{eq:ansatz_u}\\
+%    C &= C_{\mathrm{mat}}, \label{eq:ansatz_C}\\
+%    p &= \rho_m\, g\, h\,\Bigl[\lambda_{\min} + (\lambda_{\mathrm{eq,max}} - \lambda_{\min})\,\sigma\bigl(\beta_0 + \omega\,\hat z_p\bigr)\Bigr], \label{eq:ansatz_p}
+%\end{align}
+%donde $\operatorname{softplus}(z) = \ln(1 + e^{z})$, su inversa es $\operatorname{softplus}^{-1}(h) = h + \ln(1 - e^{-h})$, $h_{\mathrm{s}}$ y $u_{\mathrm{s}}$ son las escalas de la Sección~\ref{subsec:adimensionalizacion}, $h_b$ y $\mathbf{u}_b$ son el espesor y la velocidad de la base, $\lambda_{\min} = \rho_f/\rho_m$ y $\lambda_{\mathrm{eq,max}}$ es el de la Ecuación~\eqref{eq:lambda_max}. La constante $\beta_0$ se elige de modo que $\lambda = \lambda_0 = 0{,}6$ cuando $\hat z_p = 0$.
+%
+%Esta construcción tiene las siguientes propiedades:
+%\begin{itemize}
+%    \item \textbf{Condición inicial exacta.} En $t = 0$ se tiene $\omega = 0$ y la base es nula, por lo que $h = 0$, $\mathbf{u} = \mathbf{0}$ y $p = 0$ para cualquier valor de los parámetros. La Ecuación~\eqref{eq:condicion_inicial} se cumple siempre y la pérdida no necesita el término $\mathcal{L}_{ic}$.
+%    \item \textbf{Espesor no negativo.} La función softplus es positiva, de modo que $h \geq 0$ en todo el dominio. Cerca de la base, donde $h_b$ es del orden de metros, la corrección es prácticamente aditiva; donde $h_b \approx 0$, el argumento es muy negativo y una corrección pequeña mantiene el terreno seco.
+%    \item \textbf{La red parte desde la base.} Con la capa de salida en cero, $h = h_b$ y $\mathbf{u} = \mathbf{u}_b$ en todo el dominio. La base cumple la ecuación de masa en forma exacta (Ecuación~\eqref{eq:base_exacta}), así que la red solo debe aprender la corrección necesaria para cumplir el resto del sistema. Esto es importante en la práctica: si el punto de partida fuera $h = 0$ en todo el dominio, la salida comenzaría en la zona plana de la softplus, con gradiente casi nulo, y la red no lograría generar flujo.
+%    \item \textbf{Presión de poros acotada.} La razón $\lambda = p/(\rho_m g h)$ queda entre la presión hidrostática ($\lambda_{\min} = 0{,}556$) y el máximo del cierre de la Ecuación~\eqref{eq:peq} ($\lambda_{\mathrm{eq,max}} \approx 0{,}70$).
+%\end{itemize}
+%
+%\paragraph{Concentración fija.} En una versión anterior, la concentración se construía como $C = C_{\max}\,\sigma(\cdot)$ y la razón $\lambda$ podía llegar hasta uno. Durante el descenso del lahar, la red llevó la concentración desde 0,6 hasta 0,03 y la razón $\lambda$ hasta 1, es decir, a un flujo completamente fluidizado. De esta forma el coeficiente de fricción efectivo bajó de 0,074 a 0,015 y la ecuación de momentum se cumplía con mucha menos resistencia. Esta solución no es física: sin erosión ni depósito, un material de concentración uniforme la conserva (Ecuación~\eqref{eq:concentracion}), y el cierre no permite que $\lambda$ supere $\lambda_{\mathrm{eq,max}}$. Por esto, la concentración se fija en el valor del material, $C_{\mathrm{mat}} = 0{,}60$, y la razón $\lambda$ se acota como en la Ecuación~\eqref{eq:ansatz_p}. Con $C$ constante, la Ecuación~\eqref{eq:concentracion} se cumple en forma exacta y su residuo es nulo, aunque el término se mantiene en la función de pérdida para el caso general.
+%
+%% --------------------------------------------------------------------------
+%\subsection{Escalamiento de variables y residuos}
+%\label{subsec:adimensionalizacion}
+%
+%Las ecuaciones de la Sección~\ref{sec:modelo_fisico} no se reescriben en forma adimensional. En su lugar, las entradas, las salidas y los residuos de la red se llevan a valores de orden uno, para que ningún término domine la función de pérdida por sus unidades \cite{wang2021understanding}:
+%\begin{itemize}
+%    \item \textbf{Entradas:} las coordenadas espaciales se centran en el centro del dominio y se escalan a $[-1,1]$. El tiempo se transforma como $\tilde t = \ln(1 + t/t_0)/\ln(1 + T_{\max}/t_0)$, con $t_0 = \SI{60}{\second}$, de modo que los primeros \SI{600}{\second}, en que se concentran los pulsos de la fuente, ocupan cerca de la mitad del rango de entrada.
+%    \item \textbf{Salidas:} el espesor y la velocidad se escalan con $h_{\mathrm{s}} = \SI{10}{\metre}$ y $u_{\mathrm{s}} = \SI{10}{\metre\per\second}$, y la presión de poros se expresa mediante la razón $\lambda$ de la Ecuación~\eqref{eq:razon_presion}.
+%    \item \textbf{Residuos:} cada residuo se divide por una escala característica de su ecuación: $h_{\mathrm{s}}/T_{\max}$ para la masa; $0{,}1\,g\,S_{\mathrm{ref}} \approx \SI{0,053}{\metre\per\second\squared}$ para el momentum, con $S_{\mathrm{ref}} = 0{,}054$ la pendiente mediana a lo largo de las líneas de máxima pendiente del cono; $C_{\max}/T_{\max}$ para la concentración; y $\rho_m g h_{\mathrm{s}}/T_{\max} \approx \SI{19,6}{\pascal\per\second}$ para la presión de poros.
+%\end{itemize}
+%
+%\subsection{Función de pérdida}
+%\label{subsec:funcion_perdida}
+%
+%La función de pérdida de este trabajo es una extensión de la Ecuación~\eqref{eq:compositeLossFn}. Como la condición inicial se cumple por construcción, no contiene el término $\mathcal{L}_{ic}$. En cambio, agrega términos de conservación integral de la masa y las observaciones del evento de 2015 (Sección~\ref{subsec:datos_observacionales}). Se define como,
+%\begin{equation}
+%    \mathcal{L}(\boldsymbol{\theta}) = \sum_{e} \lambda_e\,\mathcal{L}_{r,e}(\boldsymbol{\theta})
+%    + \lambda_{bc}\,\mathcal{L}_{bc}(\boldsymbol{\theta})
+%    + \sum_{j} \lambda_j\,\mathcal{L}_{\mathrm{int},j}(\boldsymbol{\theta})
+%    + \sum_{k} \lambda_k\,\mathcal{L}_{\mathrm{obs},k}(\boldsymbol{\theta}),
+%    \label{eq:perdida_total}
+%\end{equation}
+%donde $e$ recorre las cinco ecuaciones del sistema (masa, las dos componentes del momentum, concentración y presión de poros), $j$ los cuatro términos de conservación integral y $k$ las ocho restricciones de observación (velocidad y volumen en cada uno de los tres cauces, y dos marcas de alcance). En total son 18 términos, cuyos pesos se muestran en la Tabla~\ref{tab:pesos_perdida}.
+%
+%\paragraph{Residuos de las ecuaciones.} Sea $\tilde{\mathcal{R}}_e = \mathcal{R}_e/s_e$ el residuo de la ecuación $e$ dividido por su escala (Sección~\ref{subsec:adimensionalizacion}). Para cada ecuación se usa la forma de la Ecuación~\eqref{eq:residualLoss} con un peso por punto,
+%\begin{equation}
+%    \mathcal{L}_{r,e}(\boldsymbol{\theta}) = \frac{1}{N_r}\sum_{i=1}^{N_r} w_e(h_i)\,\bigl\lvert \tilde{\mathcal{R}}_e(t_r^i,\vect{x}_r^i) \bigr\rvert^2,
+%    \qquad
+%    w_e(h) =
+%    \begin{cases}
+%        1, & e = \text{masa},\\[2pt]
+%        \epsilon_s + (1 - \epsilon_s)\,\dfrac{h_+}{h_+ + H_{\mathrm{wet}}}, & \text{en otro caso},
+%    \end{cases}
+%    \label{eq:perdida_residuo}
+%\end{equation}
+%con $\epsilon_s = 0{,}05$. En las zonas secas, las ecuaciones de momentum, concentración y presión describen un flujo que no existe, y como la mayor parte del dominio está seca, sus residuos dominarían el promedio. Por esto, su peso se reduce al \SI{5}{\percent} donde no hay flujo. La ecuación de masa, en cambio, conserva peso uno en todo el dominio, porque es la que obliga a que el terreno seco siga seco. El peso $w_e$ se calcula sin propagar el gradiente, para que la red no pueda reducir la pérdida secando el dominio. En la práctica, el promedio de la Ecuación~\eqref{eq:perdida_residuo} se calcula por ventanas de tiempo con los pesos causales de la Sección~\ref{subsec:robustez}.
+%
+%\paragraph{Condición de frontera.} El operador de la Ecuación~\eqref{eq:condicion_frontera} se evalúa en los $N_{bc}$ puntos de frontera, escalado por $h_{\mathrm{s}}u_{\mathrm{s}}$:
+%\begin{equation}
+%    \mathcal{L}_{bc}(\boldsymbol{\theta}) = \sum_{l=1}^{4}\frac{1}{N_l}\sum_{i=1}^{N_l} \left\lvert \frac{h_i\,\max\bigl(0,\,-\mathbf{u}_i\cdot\mathbf{n}_l\bigr)}{h_{\mathrm{s}}\,u_{\mathrm{s}}} \right\rvert^2,
+%    \label{eq:perdida_frontera}
+%\end{equation}
+%donde $l$ recorre los cuatro lados del dominio, cada uno con $N_l = 1024$ puntos y normal exterior $\mathbf{n}_l$.
+%
+%\paragraph{Conservación integral de la masa.} El promedio de los residuos al cuadrado mide el error punto a punto, pero no detecta un sesgo pequeño y del mismo signo sobre una región. Un sesgo así cuesta poco en la Ecuación~\eqref{eq:perdida_residuo}, pero acumulado en el tiempo crea o destruye masa, o la traslada de una región a otra. En una de las pruebas, por ejemplo, la red dejó el espesor de los depósitos igual al de la base pero les agregó una velocidad de 0,06 a \SI{0,17}{\metre\per\second}. Con eso trasladó cerca del \SI{40}{\percent} del volumen total entre bloques de \SI{1,1}{\kilo\metre} sin que el residuo de masa lo notara.
+%
+%Para evitarlo, la ecuación de masa se impone también en forma integral. Para una región $\Omega_R \subset \Omega$ y un intervalo $[t_1, t_2]$ se define el error
+%\begin{equation}
+%    E_R(t_1,t_2) = \frac{1}{V_0}\left[\int_{\Omega_R} (h - h_b)\,\mathrm{d}A\,\bigg|_{t_1}^{t_2}
+%    + \int_{t_1}^{t_2}\!\oint_{\partial\Omega_R} (h\mathbf{u} - \vect{q}_b)\cdot\mathbf{n}\,\mathrm{d}s\,\mathrm{d}t\right],
+%    \label{eq:error_integral}
+%\end{equation}
+%con $V_0 = \SI{7e5}{\cubic\metre}$ el volumen total inyectado. Si la red cumpliera la Ecuación~\eqref{eq:masa} en todo punto, por el teorema de la divergencia y la Ecuación~\eqref{eq:base_exacta} se tendría $E_R = 0$ para cualquier región y cualquier intervalo. Por lo tanto, $E_R$ es la fracción de masa que la red crea o destruye dentro de $\Omega_R$. Como la base cumple la ecuación de masa en forma exacta, en ella $E_R = 0$ sin error de cuadratura. Se usan cuatro términos, que miden el error en distintas escalas:
+%\begin{itemize}
+%    \item \textbf{Dominio:} $\Omega_R = \Omega$, con $t_1 = 0$ y $t_2$ en 25 instantes de $[0, T_{\mathrm{cur}}]$.
+%    \item \textbf{Discos:} círculos de 2,6, 3,5 y \SI{4,5}{\kilo\metre} de radio centrados en el cráter, con los mismos instantes.
+%    \item \textbf{Bloques:} una partición del dominio en bloques de $2{,}2 \times \SI{2,2}{\kilo\metre}$. La pérdida suma el error de todos los bloques, de modo que trasladar una fracción $f$ de $V_0$ de un bloque a otro cuesta del orden de $2f^2$.
+%    \item \textbf{Volúmenes de control aleatorios:} en cada paso se sortean 64 cuadrados de lado entre 250 y \SI{1100}{\metre} y ventanas de tiempo de 60 a \SI{1200}{\second}, ambos con distribución log-uniforme. La mitad se centra en puntos donde hay flujo (estrato mojado de la Sección~\ref{subsec:muestreo}) y el resto en cualquier punto del dominio.
+%\end{itemize}
+%Los tres primeros términos son el promedio de $E_R(0,t_2)^2$ sobre los instantes y las regiones. El último es $10^4$ veces el promedio de $E_R(t_1,t_2)^2$ sobre los 64 volúmenes. Como la posición, el tamaño y la ventana cambian en cada paso, no queda ninguna escala ni lugar sin medir. Este término puede verse como una estimación de Monte Carlo de una forma débil de la ecuación de masa: castiga la integral del residuo sobre regiones y no su valor en cada punto. Las integrales de área se calculan con un punto al azar dentro de cada celda de \SI{275}{\metre}, las de contorno con puntos al azar sobre cada tramo de borde y las de tiempo con la regla del trapecio.
+%
+%\paragraph{Observaciones.} Las restricciones de la Sección~\ref{subsec:datos_observacionales} se escriben como penalizaciones que son nulas dentro del intervalo aceptado. Para la velocidad en el cauce $c$,
+%\begin{equation}
+%    \mathcal{L}_{\mathrm{vel},c} = \frac{1}{1 + \sum_i \varpi_i}\sum_{i} \varpi_i\,
+%    \frac{\bigl[\max(0,\, v_{\min} - u_{\parallel,i}) + \max(0,\, \|\mathbf{u}_i\| - v_{\max})\bigr]^2}{u_{\mathrm{s}}^2},
+%    \label{eq:perdida_velocidad}
+%\end{equation}
+%donde $u_{\parallel} = \mathbf{u}\cdot\vect{t}_c$ es la componente aguas abajo y $\varpi_i = \min\bigl(1, \max(0, (h_i - 0{,}1)/0{,}03)\bigr)$ selecciona los puntos con flujo, sin propagar el gradiente. El uno del denominador evita la división por cero cuando el cauce está seco. Para el volumen que cruza la sección de control (Ecuación~\eqref{eq:volumen_seccion}) se usa
+%\begin{equation}
+%    \mathcal{L}_{\mathrm{vol},c} = \left[\frac{\max(0,\, V_c - V_{c,\max})}{V_{c,\max}}\right]^2,
+%    \label{eq:perdida_volumen}
+%\end{equation}
+%y para cada marca de alcance se suman dos partes: una penalización de la misma forma cuando el volumen que cruza la sección de la marca es menor que \SI{3e4}{\cubic\metre}, y el promedio de $[\max(0, H_{\min} - h_{\max})/H_{\min}]^2$ sobre las estaciones del eje, con $h_{\max}$ el espesor máximo de cada estación en el tiempo y $H_{\min} = \SI{0,5}{\metre}$.
+%
+%\begin{table}[htbp]
+%    \centering
+%    \caption{Pesos de los términos de la función de pérdida.}
+%    \label{tab:pesos_perdida}
+%    \small
+%    \begin{tabular}{llr}
+%        \toprule
+%        \textbf{Grupo} & \textbf{Término} & \textbf{Peso $\lambda$} \\
+%        \midrule
+%        Residuos & Masa & 1000 \\
+%                 & Momentum ($x$ e $y$, cada uno) & 5 \\
+%                 & Concentración & 2 \\
+%                 & Presión de poros & 2 \\
+%        \midrule
+%        Frontera & Sin ingreso de masa & 1 \\
+%        \midrule
+%        Conservación integral & Dominio, discos, bloques y volúmenes aleatorios (cada uno) & 1000 \\
+%        \midrule
+%        Observaciones & Velocidad (por cauce) & 0,5 \\
+%                      & Volumen por sección (por cauce) & 30 \\
+%                      & Alcance (por marca) & 10 \\
+%        \bottomrule
+%    \end{tabular}
+%    \fuente{Elaboración propia.}
+%\end{table}
+%
+%\paragraph{Elección de los pesos.} Los pesos son fijos y se ajustaron a lo largo de las pruebas. El de la ecuación de masa se elevó de 10 a 1000 después de observar el traslado de masa descrito más arriba: con la red de esa prueba, un barrido en la dirección de la corrección mostró que, en el óptimo, quedaba entre el 15 y el \SI{95}{\percent} del sesgo de masa de cada bloque con $\lambda = 10$, y entre el 5 y el \SI{25}{\percent} con $\lambda = 1000$. Los términos de conservación integral tienen el mismo peso alto, porque son los que impiden las soluciones triviales mencionadas en la Sección~\ref{subsec:consideraciones_pinn}. El peso de la velocidad es bajo porque, en el Pedregoso y el Turbio, el intervalo exigido supera la velocidad terminal del modelo de Voellmy, $u_T = \sqrt{\xi\,h\,S}$: con $\xi = 500$, una pendiente de 0,05 y un espesor de \SI{5}{\metre}, $u_T \approx \SI{11}{\metre\per\second}$, menor que los 16 a \SI{25}{\metre\per\second} pedidos. Un peso alto obligaría a la red a violar la ecuación de momentum para cumplir la observación. % TODO: revisar si se mantienen los intervalos de velocidad del Pedregoso y el Turbio (ver la Tabla de datos).
+%
+%% --------------------------------------------------------------------------
+%\subsection{Entrenamiento}
+%\label{subsec:entrenamiento}
+%
+%La red se entrena con el optimizador Adam \cite{kingma2014adam}, con una tasa de aprendizaje que decae en forma exponencial,
+%\begin{equation}
+%    \eta_k = \eta_0\, 0{,}5^{\,k/2500}, \qquad \eta_0 = 10^{-3},
+%    \label{eq:tasa_aprendizaje}
+%\end{equation}
+%donde $k$ es el número de iteración, de modo que la tasa se reduce a la mitad cada 2500 iteraciones y termina en $\eta \approx 1{,}9\times 10^{-4}$. En cada iteración se sortea un lote nuevo de puntos (Sección~\ref{subsec:muestreo}), se evalúa la pérdida de la Ecuación~\eqref{eq:perdida_total} y se da un paso de Adam. Por lo tanto, a diferencia del gradiente descendente de la Ecuación~\eqref{eq:gd}, el gradiente se estima sobre una muestra distinta en cada paso, y en este trabajo una época corresponde a una sola iteración. El entrenamiento dura 6000 iteraciones y no tiene otro criterio de detención. Tampoco se usa un refinamiento final con L-BFGS, que supone una función de pérdida fija y no es compatible con el remuestreo de los puntos en cada paso. Los pesos de la red se guardan cada 500 iteraciones y al final del entrenamiento.
+%
+%\paragraph{Horizonte temporal creciente.} El entrenamiento no comienza sobre todo el intervalo $[0, T_{\max}]$. Los puntos de colocación y de las restricciones se sortean en $[0, T_{\mathrm{cur}}]$, donde el horizonte $T_{\mathrm{cur}}$ crece durante el entrenamiento: de 60 a \SI{600}{\second} durante las primeras 1800 iteraciones, de 600 a \SI{9000}{\second} durante las 2400 siguientes, y se mantiene en $T_{\max}$ durante las últimas 1800. Esta estrategia, conocida como aprendizaje por currículo, facilita el entrenamiento de PINNs en problemas donde una optimización directa falla \cite{krishnapriyan2021characterizing}. En este caso, los primeros \SI{600}{\second} contienen los dos pulsos principales de la fuente y el inicio del descenso, y la red debe aprender a sacar el material de las cabeceras antes de resolver el resto del evento. Las cotas inferiores de las restricciones de alcance y de volumen se activan solo desde la iteración 4200, cuando el horizonte llega a $T_{\max}$, porque antes el flujo no ha tenido tiempo de alcanzar las secciones.
+%
+%% TODO: agregar la figura del horizonte T_cur y de la tasa de aprendizaje en función de la iteración.
+%% \begin{figure}[htbp]
+%%     \centering
+%%     \includegraphics[width=0.8\textwidth]{curriculo.png}
+%%     \caption{Horizonte de entrenamiento $T_{\mathrm{cur}}$ y tasa de aprendizaje en función de la iteración.}
+%%     \label{fig:curriculo}
+%%     \fuente{Elaboración propia.}
+%% \end{figure}
+%
+%La Tabla~\ref{tab:hiperparametros} resume los hiperparámetros del entrenamiento.
+%
+%\begin{table}[htbp]
+%    \centering
+%    \caption{Hiperparámetros del entrenamiento.}
+%    \label{tab:hiperparametros}
+%    \small
+%    \begin{tabular}{ll}
+%        \toprule
+%        \textbf{Hiperparámetro} & \textbf{Valor} \\
+%        \midrule
+%        Optimizador & Adam \\
+%        Tasa de aprendizaje inicial & $10^{-3}$ \\
+%        Decaimiento & $\times 0{,}5$ cada 2500 iteraciones (continuo) \\
+%        Iteraciones & 6000 \\
+%        Puntos de colocación por iteración & 8192 \\
+%        Puntos de frontera por iteración & 4096 \\
+%        Horizonte $T_{\mathrm{cur}}$ & $60 \to 600$~s (iter. 1--1800); $600 \to 9000$~s (iter. 1800--4200) \\
+%        Ventanas causales & 32, de ancho creciente ($\gamma = 5$) \\
+%        Tolerancias causales $\varepsilon$ & $10^{-5}$, $3\times10^{-5}$, $10^{-4}$, $3\times10^{-4}$ \\
+%        Umbral para aumentar $\varepsilon$ & $\min_i w_i > 0{,}9$ (promedio de 20 iteraciones) \\
+%        Actualización del estrato mojado & cada 50 iteraciones \\
+%        Semilla & 7 (red y muestreo), 1234 (características de Fourier) \\
+%        \bottomrule
+%    \end{tabular}
+%    \fuente{Elaboración propia.}
+%\end{table}
+%
+%% --------------------------------------------------------------------------
+%\subsection{Métodos de robustez}
+%\label{subsec:robustez}
+%
+%Las PINNs han emergido como una herramienta prometedora para resolver problemas complejos en los que las redes neuronales comunes no tienen datos suficientes para aprender. Sin embargo, es bien sabido que a menudo enfrentan severas dificultades de entrenamiento y suelen fallar en problemas donde la solución presenta alta no linealidad, varias escalas o comportamiento caótico \cite{wang2024respecting,krishnapriyan2021characterizing,wang2022when}. El lahar reúne varias de estas características (Sección~\ref{subsec:consideraciones_pinn}). Además de las decisiones ya descritas, como las características de Fourier, la construcción de la salida y el escalamiento de los residuos, en este trabajo se usan las técnicas que se describen a continuación.
+%% TODO: confirmar que wang2022when y krishnapriyan2021characterizing corresponden a las referencias 9 y 10 de wang2024respecting.
+%
+%\paragraph{Pesos causales.} Wang et al.~\cite{wang2024respecting} muestran que el entrenamiento usual de una PINN puede violar la causalidad del problema: la red reduce el residuo en tiempos tardíos antes de haber resuelto los tiempos tempranos, y puede converger a una solución incorrecta que de todos modos tiene un residuo bajo. Para evitarlo, el intervalo de tiempo se divide en $N_t$ ventanas y la pérdida residual se reemplaza por
+%\begin{equation}
+%    \mathcal{L}_r(\boldsymbol{\theta}) = \frac{1}{N_t}\sum_{i=1}^{N_t} w_i\,\mathcal{L}_r(t_i,\boldsymbol{\theta}),
+%    \qquad
+%    w_i = \exp\Bigl(-\varepsilon\sum_{k=1}^{i-1}\mathcal{L}_r(t_k,\boldsymbol{\theta})\Bigr),
+%    \label{eq:pesos_causales}
+%\end{equation}
+%donde $\mathcal{L}_r(t_i,\boldsymbol{\theta})$ es la pérdida residual de los puntos que caen en la ventana $i$ y los pesos $w_i$ se tratan como constantes, es decir, sin propagar el gradiente. Una ventana solo recibe peso cuando todas las anteriores tienen un residuo pequeño, de modo que la red resuelve el problema en orden temporal. La tolerancia $\varepsilon$ controla qué tan estricta es esta condición. Se parte con un valor pequeño y se aumenta cuando todos los pesos superan un umbral $\delta$, es decir, cuando la red ya cumple la condición con la tolerancia actual.
+%
+%En este trabajo, $\mathcal{L}_r(t_i,\boldsymbol{\theta})$ es la suma ponderada $\sum_e \lambda_e \mathcal{L}_{r,e}$ de las cinco ecuaciones en la ventana $i$. Se usan $N_t = 32$ ventanas sobre $[0, T_{\mathrm{cur}}]$, con $\delta = 0{,}9$ y la secuencia de tolerancias de la Tabla~\ref{tab:hiperparametros}. A diferencia de \cite{wang2024respecting}, las ventanas no tienen el mismo ancho. Sus límites son
+%\begin{equation}
+%    t_i = T_{\mathrm{cur}}\,\frac{e^{\gamma i/N_t} - 1}{e^{\gamma} - 1}, \qquad i = 0, \dots, N_t, \qquad \gamma = 5,
+%    \label{eq:ventanas_causales}
+%\end{equation}
+%de modo que, con $T_{\mathrm{cur}} = T_{\max}$, la primera ventana dura cerca de \SI{10}{\second} y la última cerca de \SI{1300}{\second}. Así, las ventanas son más finas al comienzo del evento, donde los pulsos de la fuente cambian la solución en pocos segundos.
+%
+%\paragraph{Puntos y cuadraturas aleatorias.} Una penalización evaluada siempre en los mismos puntos puede cumplirse solo en esos puntos. Esto se observó en dos pruebas. Con una cuadratura fija para las integrales de volumen, la red aprendió a poner en los nodos un espesor 1,5 veces mayor que el promedio de su celda, de modo que la cuadratura medía el volumen completo cuando en realidad quedaba el \SI{65}{\percent}. Con estaciones fijas para la restricción de alcance, la condición se cumplía en el 88 a \SI{90}{\percent} de las estaciones, pero solo en el 24 a \SI{26}{\percent} de los puntos intermedios. Por esto, todos los puntos de la función de pérdida se sortean de nuevo en cada iteración: los de colocación, los de frontera, los de las cuadraturas, las secciones de control y las estaciones del alcance. De esta forma, cada término es un estimador sin sesgo de su valor sobre la región completa, y la red no puede aprender dónde se mide.
+%
+%\paragraph{Pesos adaptativos.} También se probó ajustar los pesos durante el entrenamiento con el método de \cite{wang2021understanding}, que iguala la magnitud del gradiente de cada restricción con la del gradiente de los residuos. Cada 50 iteraciones se calculaba
+%\begin{equation}
+%    \hat\lambda_j = \frac{\overline{\lvert\nabla_{\boldsymbol{\theta}}\mathcal{L}_r\rvert}}{\overline{\lvert\nabla_{\boldsymbol{\theta}}\mathcal{L}_j\rvert}},
+%    \qquad
+%    \lambda_j \leftarrow 0{,}9\,\lambda_j + 0{,}1\,\hat\lambda_j,
+%    \label{eq:lra}
+%\end{equation}
+%donde la barra indica el promedio sobre los parámetros. El método original usa el máximo en el numerador; aquí se usó el promedio, porque con el máximo todas las restricciones pedían pesos cercanos a $10^5$ y los residuos quedaban en cerca del \SI{1}{\percent} de la pérdida. El resultado no fue bueno. Con la red recién inicializada las restricciones integrales se cumplen casi solas, su gradiente es muy pequeño y $\hat\lambda_j$ resulta enorme: los pesos de conservación llegaron al tope permitido (100 veces el valor inicial) cerca de la iteración 800 y el lahar no salió de la fuente. Por esto, la configuración final usa los pesos fijos de la Tabla~\ref{tab:pesos_perdida}.
+%
+%
+%% ==========================================================================
+%\section{Estrategia de validación}
+%\label{sec:estrategia_validacion}
+%
+%Una PINN entrega siempre una solución, aunque el entrenamiento haya fallado: la pérdida puede bajar mientras la red encuentra una forma de cumplir las penalizaciones que no corresponde al fenómeno, como borrar la masa, dejarla quieta o trasladarla de un lugar a otro sin que fluya (Sección~\ref{subsec:consideraciones_pinn}). Un valor bajo de la pérdida, por lo tanto, no basta para decir que la solución es correcta. La validación de este trabajo se organiza en tres niveles, cada uno de los cuales responde una pregunta distinta:
+%\begin{enumerate}
+%    \item \textbf{Verificación de la implementación:} ¿el código calcula lo que se cree que calcula? Se responde antes de entrenar, con campos analíticos cuya respuesta se conoce (Sección~\ref{subsec:pruebas}).
+%    \item \textbf{Verificación de la solución:} ¿la red cumple las ecuaciones del modelo? Se responde con métricas de conservación y de consistencia del flujo, evaluadas sobre una grilla independiente de los puntos de entrenamiento (Sección~\ref{subsec:metricas}), y con una solución numérica de referencia de las mismas ecuaciones (Sección~\ref{subsec:referencia}).
+%    \item \textbf{Validación con el evento de 2015:} ¿la solución se parece a lo observado? Se responde con los datos de la Tabla~\ref{tab:datos_evento} que no intervienen en el entrenamiento (Sección~\ref{subsec:metricas}).
+%\end{enumerate}
+%% TODO: el esqueleto proponía partir con casos simplificados (rotura de presa 1D con solución de Ritter y un caso 2D con
+%% topografía sintética). El código actual no los tiene: la verificación se hace con campos analíticos sobre el DEM real y
+%% con la referencia de volúmenes finitos. Decidir si se agregan esos casos o si se elimina esta nota.
+%
+%% --------------------------------------------------------------------------
+%\subsection{Verificación de la implementación}
+%\label{subsec:pruebas}
+%
+%Cada término de la función de pérdida se construye con varias operaciones: derivadas automáticas, cuadraturas aleatorias, máscaras, interpolaciones y cambios de escala. Un error en cualquiera de ellas no detiene el entrenamiento, sino que hace que la red optimice algo distinto de lo que se busca. Por esto, antes de cada entrenamiento se ejecuta un conjunto de 40 pruebas automáticas, que tardan unos segundos. En cada prueba, la pérdida o el residuo se evalúa sobre campos $(h, \mathbf{u}, C, p)$ definidos en forma analítica, cuyo resultado se conoce de antemano, en lugar de sobre la red.
+%
+%Las pruebas son de tres tipos:
+%\begin{itemize}
+%    \item \textbf{Respuesta exacta:} campos que cumplen una ecuación o una restricción en forma exacta. El resultado debe ser cero, o un valor conocido, salvo el error de redondeo de la aritmética de precisión simple. Por ejemplo, un lago en reposo ($h + z_b$ constante, $\mathbf{u} = \mathbf{0}$) debe dar residuo nulo en las cinco ecuaciones.
+%    \item \textbf{Respuesta aproximada:} campos que cumplen la restricción salvo el error de la cuadratura aleatoria, como un cuerpo de material que se traslada sin deformarse. El resultado debe ser pequeño.
+%    \item \textbf{Trampas:} campos que reproducen una forma de engañar a la pérdida, como hacer desaparecer la masa en el cono y aparecer a \SI{10}{\kilo\metre} sin fluir entre ambos lugares. El resultado debe ser grande, es decir, la penalización debe detectar la trampa.
+%\end{itemize}
+%La Tabla~\ref{tab:pruebas} resume los grupos de pruebas. Las trampas se agregaron a medida que la red las encontró durante el desarrollo: cada vez que una corrida mostró una forma nueva de cumplir la pérdida sin transportar el material, se escribió un campo analítico que la reproduce y se verificó que la versión corregida de la pérdida la castiga.
+%
+%\begin{table}[htbp]
+%    \centering
+%    \caption{Grupos de pruebas de la implementación, ejecutadas antes de cada entrenamiento.}
+%    \label{tab:pruebas}
+%    \small
+%    \begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth}
+%                    >{\raggedright\arraybackslash}p{0.68\textwidth}}
+%        \toprule
+%        \textbf{Grupo} & \textbf{Campos de prueba y resultado esperado} \\
+%        \midrule
+%        Condición inicial & La red, con la última capa al azar, vale la condición inicial en $t = 0$ \\
+%        Derivadas & Las derivadas calculadas por la cinta de diferenciación automática coinciden con las de la regla del producto \\
+%        Residuos & Lago en reposo: residuo nulo en las cinco ecuaciones. Cuerpo que se traslada: residuo nulo en masa y concentración. Cuerpo que crece sin flujo: residuo de masa igual a su tasa de crecimiento \\
+%        Fricción con reposo & Depósito quieto bajo el umbral: residuo nulo. Sobre el umbral: residuo igual al empuje que sobra. Flujo a \SI{5}{\metre\per\second}: la ley de Coulomb regularizada \\
+%        Conservación integral & Reposo: cero exacto. Traslación: pequeño. Creación de masa, teletransporte a 1 y \SI{10}{\kilo\metre}, y masa concentrada en los nodos de la cuadratura: grande \\
+%        Secciones y alcance & Pulso de volumen conocido que cruza la sección: se mide ese volumen. Caudal solo en la sección central o espesor solo junto a las estaciones: grande \\
+%        Frontera & Flujo que sale: cero. Flujo que entra: valor exacto conocido \\
+%        Fuente y base & La base de transporte cumple la ecuación de masa con su fuente; con la red en cero, todas las restricciones integrales valen cero; borrar la base o trasladarla \SI{1}{\kilo\metre} sin flujo: grande \\
+%        Cierre fijo & Con la última capa al azar, $C = C_{\mathrm{mat}}$ y $\lambda \in [\lambda_{\min}, \lambda_{\mathrm{eq,max}}]$ \\
+%        Indicador de valle & En un terreno sintético con depresiones, toda celda drena después del relleno, y la derivada del indicador coincide con sus diferencias finitas \\
+%        \bottomrule
+%    \end{tabular}
+%    \fuente{Elaboración propia.}
+%\end{table}
+%
+%% --------------------------------------------------------------------------
+%\subsection{Métricas de evaluación}
+%\label{subsec:metricas}
+%
+%Terminado el entrenamiento, la red se evalúa sobre una grilla regular de \SI{25}{\metre}, con los campos cada \SI{30}{\second} y los caudales a través de los bordes, los discos y los bloques cada \SI{5}{\second}. Esta grilla es independiente de los puntos de entrenamiento y es mucho más densa que las cuadraturas aleatorias de la pérdida, de modo que mide lo que la red hace en todo el dominio y no solo donde se le exigió algo. A partir de esta evaluación se calculan las métricas de la Tabla~\ref{tab:scorecard}. Cada métrica tiene un umbral fijo y se informa como aprobada o reprobada. Las métricas y los umbrales son los mismos para todas las corridas, lo que permite comparar configuraciones distintas con un mismo criterio. % TODO: justificar la elección de los umbrales.
+%
+%\begin{table}[htbp]
+%    \centering
+%    \caption{Métricas de evaluación de una corrida y su umbral de aprobación.}
+%    \label{tab:scorecard}
+%    \small
+%    \begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+%                    >{\raggedright\arraybackslash}p{0.58\textwidth}
+%                    >{\raggedright\arraybackslash}p{0.13\textwidth}}
+%        \toprule
+%        \textbf{Métrica} & \textbf{Qué mide} & \textbf{Umbral} \\
+%        \midrule
+%        Balance global & Máximo en el tiempo de $\lvert V + V_{\mathrm{sal}} - V_{\mathrm{iny}} \rvert / V_0$, con $V$ el volumen en el dominio, $V_{\mathrm{sal}}$ el que salió por los bordes y $V_{\mathrm{iny}}$ el inyectado hasta $t$ & $\leq 0{,}05$ \\
+%        Discos & El mismo balance en discos de 2,6, 3,5 y \SI{4,5}{\kilo\metre} de radio centrados en el cráter & $\leq 0{,}05$ \\
+%        Bloques & El mismo balance en bloques de $2{,}2 \times \SI{2,2}{\kilo\metre}$; detecta masa trasladada entre regiones & $\leq 0{,}02$ \\
+%        Huecos & Tramo seco ($h_{\max} < \SI{0,1}{\metre}$) más largo a lo largo de cada cauce, entre la cabecera y el punto mojado más lejano; detecta masa que aparece aguas abajo sin haber pasado por aguas arriba & $\leq \SI{0,5}{\kilo\metre}$ \\
+%        Secciones & Fracción de cauces cuyo volumen $V_c$ en $T_{\max}$ (Ecuación~\eqref{eq:volumen_seccion}) está dentro de su intervalo & $= 1$ \\
+%        Cinemática & Diferencia media entre la tasa de cambio de la distancia media al cráter, ponderada por el espesor, y la velocidad radial media del flujo con la misma ponderación (descontada la masa que entra por la fuente), mientras ha salido menos del \SI{1}{\percent} de $V_0$; la masa solo puede alejarse del cráter si el material fluye & $\leq \SI{0,5}{\metre\per\second}$ \\
+%        Masa aislada & Máximo en el tiempo del volumen en manchas con $h > \SI{0,1}{\metre}$ que no están conectadas, en el espacio y el tiempo, con el material que viene de la fuente, dividido por $V_0$ & $\leq 0{,}05$ \\
+%        Salida rastreada & Fracción del volumen que sale por los bordes que proviene de manchas conectadas con la fuente; solo se evalúa si sale más del \SI{1}{\percent} de $V_0$ & $\geq 0{,}8$ \\
+%        \bottomrule
+%    \end{tabular}
+%    \fuente{Elaboración propia.}
+%\end{table}
+%
+%Las tres primeras métricas verifican la conservación de la masa en distintas escalas, y las de huecos, cinemática, masa aislada y salida rastreada verifican que la masa llegue a cada lugar fluyendo desde la fuente. Esta segunda familia es necesaria porque la conservación por sí sola no descarta las trampas: una red que borra masa en un lugar y la crea en otro puede tener un balance global perfecto. Para el rastreo, en cada instante se identifican las manchas conectadas con $h > \SI{0,1}{\metre}$, y una mancha se considera conectada con la fuente si toca a una mancha conectada del instante anterior, dilatada en la distancia que el flujo alcanza a recorrer en ese intervalo.
+%
+%Junto a estas métricas se informan, sin umbral, otros indicadores: el volumen final en el dominio, el alcance de cada cauce, la fracción de las estaciones del eje que cumplen la restricción de alcance y la fracción de los puntos intermedios entre ellas que la cumplen, la velocidad mediana del flujo en cada cauce y el apartamiento de la base de transporte,
+%\begin{equation}
+%    \Delta_b(t) = \frac{\int_\Omega \lvert h - h_b \rvert\,\mathrm{d}A}{\int_\Omega h_b\,\mathrm{d}A},
+%    \label{eq:aparta_base}
+%\end{equation}
+%que vale cero si la red no corrigió la base. Este último indicador es importante, porque una solución muy cercana a la base hereda sus supuestos (Sección~\ref{subsec:base_transporte}) en lugar de reflejar las ecuaciones del modelo.
+%
+%\paragraph{Comparación con el evento de 2015.} La solución se compara con los datos de validación de la Tabla~\ref{tab:datos_evento}, que no intervienen en el entrenamiento. Para ello, a lo largo de cada cauce se trazan secciones transversales cada \SI{500}{\metre}, de $\pm\SI{300}{\metre}$ de ancho, y en cada una se calculan, con instantes cada \SI{15}{\second}, el espesor máximo, el área máxima de la sección mojada, el caudal máximo, la velocidad media en ese caudal (caudal dividido por área), el ancho mojado y el espesor final del depósito. Estos valores se comparan con los caudales, áreas, anchos, marcas de altura, velocidades y espesores de depósito reportados por \cite{vera2018origen}, y con la velocidad del pulso inicial de \cite{johnson2015lahar}. Como la mayoría de los puntos de \cite{vera2018origen} no tiene una distancia al cráter publicada, la comparación se hace por rangos en cada cauce y no punto a punto. Los datos que sí se usan como restricción (velocidad, volumen por sección y alcance) también se informan, pero no constituyen una validación independiente.
+%
+%% --------------------------------------------------------------------------
+%\subsection{Modelo de referencia}
+%\label{subsec:referencia}
+%
+%Del evento de 2015 no existen mediciones de los campos de espesor y velocidad en el tiempo, de modo que no es posible calcular un error de la solución respecto del flujo real. Además, cuando la PINN no reproduce una observación, la diferencia puede deberse al modelo físico (las ecuaciones, los parámetros o la fuente) o a la red (que no logró resolver esas ecuaciones). Para separar ambas causas se usa como referencia una solución numérica de \emph{las mismas} cinco ecuaciones (Sección~\ref{sec:modelo_fisico}), con el mismo modelo de elevación y la misma fuente, calculada con un esquema de volúmenes finitos de segundo orden (reconstrucción MUSCL y flujo numérico de Rusanov) sobre celdas de \SI{50}{\metre}. % TODO: citar MUSCL (van Leer 1979) y Rusanov (1961) o un texto como LeVeque (2002).
+%Con celdas de 100 y \SI{200}{\metre} se obtienen los mismos resultados globales.
+%
+%La referencia ya resultó útil durante el desarrollo. En una etapa anterior, el lahar de la PINN se detenía antes de los \SI{2000}{\second}, mientras que en la solución de volúmenes finitos el flujo se encauzaba en quebradas de 100 a \SI{200}{\metre} de ancho y seguía bajando durante las 2,5 horas, con el \SI{71}{\percent} de la masa a más de \SI{8}{\kilo\metre} del cráter a los \SI{2000}{\second}. Eso mostró que la detención temprana no era una propiedad de las ecuaciones, sino una falla de la red para representar los cauces, lo que motivó el indicador de valle de la Sección~\ref{subsec:topografia}.
+%
+%Con la referencia se comparan cantidades integrales que no dependen de la resolución: la fracción de la masa a más de \SI{8}{\kilo\metre} del cráter en el tiempo, el hidrograma en cada sección de control, el alcance de cada cauce y el área inundada. % TODO: definir si además se calcula un error L2 relativo de h_max sobre la grilla de 50 m.
+%No se usa como referencia un código de flujos de detritos como D-Claw \cite{george2025d} o LaharFlow, porque resuelven un modelo físico distinto, con evolución de la concentración, dilatancia y erosión. La diferencia con la PINN mezclaría entonces el efecto del modelo con el del método de solución.
+%% TODO: (1) volver a correr la referencia de volúmenes finitos con la fuente y la fricción del paso 25 (las cifras
+%% anteriores son de fuentes previas); (2) agregar el código de volúmenes finitos al repositorio (hoy no está versionado).
+%
+%\paragraph{Costo computacional.} Al comparar el costo de la PINN con el de un método numérico hay que distinguir dos etapas. El entrenamiento de la configuración final, de 6000 iteraciones, tarda cerca de \SI{57}{\minute} en una GPU NVIDIA GeForce RTX 5070 Ti, con un uso máximo de memoria de \SI{10,6}{\gibi\byte}. Una vez entrenada, la red entrega la solución en cualquier punto $(x,y,t)$ con una sola evaluación, sin integrar en el tiempo, por lo que la inferencia es mucho más rápida que el entrenamiento. Sin embargo, una red entrenada resuelve un solo escenario: si cambia la fuente o un parámetro del modelo, hay que entrenarla de nuevo, mientras que el método de volúmenes finitos solo debe volver a integrar. % TODO: medir el tiempo de la solución de volúmenes finitos y el de evaluar la red en la grilla de 25 m.
+%
+%
+%% ==========================================================================
+%\section{Entorno de implementación}
+%\label{sec:implementacion}
+%
+%El modelo se implementó en Python~3.12.10 con TensorFlow~2.21.0 y Keras~3.15.1. Las derivadas de los residuos respecto de $x$, $y$ y $t$ y los gradientes respecto de los parámetros se calculan con la diferenciación automática de TensorFlow (\texttt{tf.GradientTape}), y cada iteración del entrenamiento se compila como un grafo (\texttt{tf.function}). El preprocesamiento del modelo de elevación usa rasterio~1.5.2 y SciPy~1.18.1, y el análisis de resultados NumPy~2.5.4, pandas~3.0.6 y Matplotlib~3.11.2. Todos los cálculos se hacen en precisión simple.
+%
+%Los entrenamientos se ejecutaron en un computador personal con una GPU NVIDIA GeForce RTX 5070 Ti de \SI{16}{\giga\byte} de memoria, sobre Arch Linux en el subsistema de Windows para Linux (WSL2). % TODO: agregar el procesador y la memoria RAM.
+%Como la versión de TensorFlow utilizada no incluye código compilado para la arquitectura de esta GPU, los núcleos de CUDA se compilan al iniciar la primera sesión, lo que agrega un tiempo fijo que no se incluye en los tiempos de entrenamiento informados.
+%
+%El código se organiza como un paquete de Python, \texttt{lahar}, con un módulo por cada parte de la metodología: la configuración, la topografía, la fuente, la base de transporte, la red, los residuos de las ecuaciones, las restricciones de la función de pérdida, el muestreo, el entrenamiento, la evaluación, los gráficos y las pruebas de la Sección~\ref{subsec:pruebas}. Cada prueba del desarrollo se ejecuta desde un cuaderno de Jupyter que solo define los cambios de configuración respecto de la prueba anterior. Al entrenar, cada corrida guarda en su propia carpeta la configuración completa, las cantidades derivadas (como $S_{\mathrm{ref}}$ y las ubicaciones de las cabeceras), la pérdida de cada término en cada iteración, los pesos causales, los pesos de la red y el resultado de la evaluación. Junto con las semillas fijas de la Tabla~\ref{tab:hiperparametros}, esto permite reproducir y comparar cualquier corrida. % TODO: indicar si el repositorio será público y su dirección.
+%
+%
+%% ==========================================================================
+%\section{Resultados preliminares}
+%\label{sec:resultados_preliminares}
+%
+%En esta sección se presentan los resultados de la configuración final descrita en la Sección~\ref{sec:diseno_pinn}, que corresponde a la última de una serie de pruebas sobre el evento de 2015. Se informan el comportamiento del entrenamiento, las métricas de verificación de la Sección~\ref{subsec:metricas} y la comparación con las observaciones. Son resultados preliminares: la solución todavía no aprueba todas las métricas y aún no se compara con la referencia de volúmenes finitos (Sección~\ref{subsec:referencia}).
+%% TODO: si se agrega un caso de verificación simplificado (p. ej. rotura de presa), presentarlo antes que el caso real.
+%
+%% --------------------------------------------------------------------------
+%\subsection{Entrenamiento}
+%\label{subsec:res_entrenamiento}
+%
+%El entrenamiento de 6000 iteraciones tardó \SI{57}{\minute}, con un promedio de \SI{0,57}{\second} por iteración. La pérdida total bajó de \num{2331} en la primera iteración a \num{1567} en la última. La Figura~\ref{fig:res_perdidas} muestra la evolución de cada término. Los residuos de momentum son los que más aportan a la pérdida: al final del entrenamiento, ponderados por sus pesos, representan cerca de \SI{85}{\percent} del total. Su valor medio por punto, sin los pesos causales, bajó de cerca de 790 a 170 en la componente $x$ y de 660 a 90 en la componente $y$, sin estabilizarse, lo que indica que el entrenamiento no había convergido al terminar. El residuo de concentración es nulo durante todo el entrenamiento, como se esperaba con la concentración fija (Sección~\ref{subsec:ansatz}), y la condición de frontera se cumple a nivel del error de redondeo.
+%
+%Los términos de conservación integral parten en cero, porque la red inicial es la base de transporte, y crecen a medida que la red la corrige, hasta estabilizarse en valores entre $10^{-5}$ y $10^{-2}$. Las restricciones de volumen por sección y de alcance se activan cuando el flujo llega a las secciones, entre las iteraciones 2000 y 2700, y sus cotas inferiores desde la iteración 4200. La restricción de alcance en el tramo Pedregoso--Turbio a \SI{16}{\kilo\metre} salta a un valor cercano a uno en ese momento y no vuelve a bajar: la red no logra cumplirla. Lo mismo ocurre con las restricciones de velocidad en el Pedregoso y el Turbio, que aumentan a medida que crece el horizonte y se estabilizan en valores altos, lo que es coherente con que sus intervalos superan la velocidad terminal del modelo (Sección~\ref{subsec:funcion_perdida}).
+%
+%Los pesos causales tampoco alcanzaron el criterio para endurecer la tolerancia: el peso mínimo $\min_i w_i$ se mantuvo cerca de 0,5, por debajo del umbral $\delta = 0{,}9$, y la tolerancia se quedó en su primer valor, $\varepsilon = 10^{-5}$, durante todo el entrenamiento. Es decir, la red nunca llegó a cumplir las ecuaciones en las primeras ventanas de tiempo con la precisión que exige el método de \cite{wang2024respecting}.
+%
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[width=\textwidth]{res_perdidas.png}
+%    \caption{Evolución de cada término de la función de pérdida (sin multiplicar por su peso $\lambda$) durante el entrenamiento. En los residuos, la línea continua es el promedio por punto y la segmentada el promedio con los pesos causales, que es el que se optimiza. Las líneas verticales marcan el fin de la primera etapa del horizonte ($T_{\mathrm{cur}} = \SI{600}{\second}$, iteración 1800) y el momento en que el horizonte llega a $T_{\max}$ (iteración 4200).}
+%    \label{fig:res_perdidas}
+%    \fuente{Elaboración propia.}
+%\end{figure}
+%
+%% --------------------------------------------------------------------------
+%\subsection{Verificación de la solución}
+%\label{subsec:res_verificacion}
+%
+%La Figura~\ref{fig:res_inundacion} muestra el espesor y la rapidez máximos que alcanza el flujo en cada punto durante la simulación. El material desciende por los tres cauces, encauzado, y llega a 15,8~km de distancia de recorrido en el Correntoso, a 14,3~km en el Pedregoso y a 21,9~km en el Turbio, cuya cabecera está más abajo en el eje (Sección~\ref{subsec:fuente}). Ningún flujo alcanza los bordes del dominio: el volumen que sale es menor que $2\times10^{-5}\,V_0$. El espesor máximo va de 1 a \SI{4}{\metre} a lo largo de los cauces y sube hasta \SI{6,6}{\metre} en el frente detenido del Correntoso. La rapidez máxima es de \SI{17,7}{\metre\per\second}, en el tramo alto de los cauces.
+%
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[width=\textwidth]{res_inundacion.png}
+%    \caption{Espesor máximo (izquierda) y rapidez máxima (derecha) de la solución de la PINN en $[0, T_{\max}]$, donde $h > \SI{0,1}{\metre}$. Los círculos marcan las cabeceras de la fuente, el triángulo el cráter y el rectángulo rojo el dominio de cálculo. Coordenadas UTM zona 19 sur.}
+%    \label{fig:res_inundacion}
+%    \fuente{Elaboración propia.}
+%\end{figure}
+%
+%La Tabla~\ref{tab:res_scorecard} resume las métricas de la Sección~\ref{subsec:metricas}. La solución aprueba 4 de las 8.
+%
+%\begin{table}[htbp]
+%    \centering
+%    \caption{Métricas de evaluación de la configuración final.}
+%    \label{tab:res_scorecard}
+%    \small
+%    \begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+%                    >{\raggedleft\arraybackslash}p{0.11\textwidth}
+%                    >{\raggedleft\arraybackslash}p{0.11\textwidth}
+%                    >{\centering\arraybackslash}p{0.10\textwidth}
+%                    >{\raggedright\arraybackslash}p{0.33\textwidth}}
+%        \toprule
+%        \textbf{Métrica} & \textbf{Valor} & \textbf{Umbral} & \textbf{Aprueba} & \textbf{Observación} \\
+%        \midrule
+%        Balance global & 0,125 & $\leq 0{,}05$ & No & Máximo a los \SI{630}{\second}; al final, 0,057 \\
+%        Discos & 0,042 & $\leq 0{,}05$ & Sí & Peor en el disco de \SI{2,6}{\kilo\metre}, al final \\
+%        Bloques & 0,047 & $\leq 0{,}02$ & No & Bloque junto a la cabecera del Turbio, al final \\
+%        Huecos & \SI{2,4}{\kilo\metre} & $\leq \SI{0,5}{\kilo\metre}$ & No & Turbio; los demás cauces, 0 \\
+%        Secciones & 0,33 & $= 1$ & No & Correntoso \SI{3,06e5}{\cubic\metre} y Turbio \SI{2,11e5}{\cubic\metre}, sobre su cota \\
+%        Cinemática & \SI{0,14}{\metre\per\second} & $\leq \SI{0,5}{\metre\per\second}$ & Sí & \\
+%        Masa aislada & 0,043 & $\leq 0{,}05$ & Sí & Máximo a los \SI{3810}{\second} \\
+%        Salida rastreada & -- & $\geq 0{,}8$ & Sí & No aplica: no sale flujo del dominio \\
+%        \bottomrule
+%    \end{tabular}
+%    \fuente{Elaboración propia.}
+%\end{table}
+%
+%\paragraph{Conservación de la masa.} La Figura~\ref{fig:res_masa} muestra el volumen en el dominio y el balance en el dominio y en los discos. El volumen sigue a lo inyectado, pero con un exceso: durante los dos pulsos principales la red crea masa, hasta un \SI{12,5}{\percent} de $V_0$ a los \SI{630}{\second}, y al final de la simulación el exceso es de \SI{5,7}{\percent}. Los discos cumplen su umbral, pero los bloques muestran que parte de la masa se traslada entre regiones: la suma de los errores de los bloques de \SI{2,2}{\kilo\metre} equivale a mover el \SI{12}{\percent} de $V_0$, y en bloques de \SI{1,1}{\kilo\metre}, el \SI{30}{\percent}. El peor bloque está junto a la cabecera del Turbio, y en ese mismo cauce aparece la única mancha de material desconectada de aguas arriba (el hueco de \SI{2,4}{\kilo\metre} de la tabla), cerca de los \SI{21,7}{\kilo\metre} de distancia de recorrido. Ambos son síntomas de masa trasladada sin flujo, del tipo que las restricciones integrales buscan evitar.
+%
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[width=\textwidth]{res_masa.png}
+%    \caption{Izquierda: volumen en el dominio, dividido por $V_0$, separado en lahar ($h > \SI{0,1}{\metre}$), película ($h \leq \SI{0,1}{\metre}$) y material dentro de los cauces de 2015. Centro: volumen que sale por cada borde. Derecha: (volumen dentro + volumen que salió) dividido por lo inyectado, en el dominio y en tres discos centrados en el cráter; el valor correcto es uno.}
+%    \label{fig:res_masa}
+%    \fuente{Elaboración propia.}
+%\end{figure}
+%
+%\paragraph{Apartamiento de la base.} El indicador de la Ecuación~\eqref{eq:aparta_base} alcanza su máximo, 0,72, a los \SI{120}{\second}, cuando la base todavía tiene poco volumen, y termina en 0,064. Es decir, al final de la simulación el espesor de la PINN difiere del de la base en solo un \SI{6}{\percent}. Esto se ve también en la Figura~\ref{fig:res_secciones}, donde los perfiles de la red (líneas continuas) y los de la base sola (líneas segmentadas) casi coinciden.
+%
+%% --------------------------------------------------------------------------
+%\subsection{Comparación con el evento de 2015}
+%\label{subsec:res_observaciones}
+%
+%\paragraph{Caudal y volumen.} La Figura~\ref{fig:res_hidrogramas} muestra los hidrogramas y el volumen acumulado en las secciones de control. El caudal máximo es de cerca de \SI{2000}{\cubic\metre\per\second} en el Correntoso y de \SI{1900}{\cubic\metre\per\second} en el Pedregoso, ambos dentro de los rangos reportados por \cite{vera2018origen} (661 a 5057 y 717 a \SI{3006}{\cubic\metre\per\second}). Los caudales máximos se producen con el paso de las dos avalanchas principales, en los primeros \SI{600}{\second}, y las avalanchas menores aparecen después como pulsos aislados. El volumen que cruza cada sección queda cerca de lo inyectado en su cabecera, aunque en el Correntoso y el Turbio lo supera en un 2 y un \SI{5}{\percent}, respectivamente.
+%
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[width=0.9\textwidth]{res_hidrogramas.png}
+%    \caption{Caudal (izquierda) y volumen acumulado (derecha) en las secciones de control de cada cauce. Las franjas indican el rango de caudales máximos de \cite{vera2018origen} y la cota superior de volumen.}
+%    \label{fig:res_hidrogramas}
+%    \fuente{Elaboración propia.}
+%\end{figure}
+%
+%\paragraph{Secciones de los cauces.} La Figura~\ref{fig:res_secciones} compara las secciones transversales de la PINN con los datos de \cite{vera2018origen}. El espesor máximo, el área de la sección y el caudal máximo caen en general dentro de los rangos medidos. La velocidad media en el caudal máximo está entre 9 y \SI{15}{\metre\per\second} entre los 3 y los \SI{5}{\kilo\metre} del cráter, dentro del rango de 9 a \SI{17}{\metre\per\second} estimado por superelevación, pero baja a cerca de \SI{5}{\metre\per\second} a los \SI{10}{\kilo\metre}. En cambio, el ancho mojado, de cerca de \SI{100}{\metre}, es mayor que los 19 a \SI{67}{\metre} medidos, y los depósitos finales son más delgados que los observados: la PINN deja menos de \SI{0,6}{\metre} en la mayor parte del recorrido, y solo acumula espesores mayores cerca del frente, mientras que \cite{vera2018origen} reportan de 1,4 a \SI{2,0}{\metre} entre los 4 y los \SI{5}{\kilo\metre} del Pedregoso.
+%
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[width=\textwidth]{res_secciones_vera.png}
+%    \caption{Secciones transversales cada \SI{500}{\metre} a lo largo de cada cauce, comparadas con \cite{vera2018origen} (franjas grises y puntos). Líneas continuas: PINN; líneas segmentadas: base de transporte sola.}
+%    \label{fig:res_secciones}
+%    \fuente{Elaboración propia.}
+%\end{figure}
+%% TODO: regenerar esta figura sin el nombre interno de la corrida en el título.
+%
+%\paragraph{Velocidad y duración.} La velocidad del pulso inicial de $38 \pm \SI{1}{\metre\per\second}$ reportada por \cite{johnson2015lahar} no se alcanza: la rapidez máxima de la PINN es de \SI{17,7}{\metre\per\second}. La velocidad mediana aguas abajo en los corredores de los cauces, que mide la restricción de velocidad, es de apenas 0,014 a \SI{0,017}{\metre\per\second}. Este valor no representa al flujo en movimiento: solo el 5 a \SI{8}{\percent} de los puntos $(x,y,t)$ de los corredores tiene $h > \SI{0,1}{\metre}$, y la mayoría de ellos corresponde a depósitos ya detenidos. En cuanto a la duración, el material deja de moverse a los \SI{5400}{\second} en el Turbio, a los \SI{5640}{\second} en el Pedregoso y a los \SI{6120}{\second} en el Correntoso, es decir, después de 1,5 a 1,7~horas, mientras que la señal de infrasonido mostró actividad durante cerca de 2,5~horas.
+%
+%\paragraph{Alcance.} En el Pedregoso, el flujo llega a \SI{14,3}{\kilo\metre} de distancia de recorrido, en concordancia con el puente destruido a \SI{14,5}{\kilo\metre}. En el tramo Pedregoso--Turbio se detiene a \SI{14,6}{\kilo\metre}, antes de la marca de \SI{16}{\kilo\metre} de \cite{johnson2015lahar}, de modo que esa restricción no se cumple.
+%
+%% --------------------------------------------------------------------------
+%\subsection{Discusión preliminar}
+%\label{subsec:discusion_preliminar}
+%
+%Los resultados permiten concluir que la PINN, con la base de transporte, el indicador de valle y las restricciones descritas, produce una solución con un comportamiento físicamente razonable en sus rasgos generales: el material desciende encauzado por los tres cauces, sus caudales máximos y sus espesores están en el orden de lo observado en 2015, y el alcance en el Pedregoso coincide con el reportado. Esto no se lograba en las primeras pruebas de este trabajo, en las que el lahar se extendía como una película delgada que se detenía en los primeros kilómetros.
+%
+%Sin embargo, estos resultados deben leerse con cautela, por tres razones:
+%\begin{itemize}
+%    \item \textbf{La solución está muy cerca de la base.} Con un apartamiento final de \SI{6}{\percent}, gran parte de lo que se observa (el encauzamiento, el ancho de los cauces y el alcance) proviene de la construcción de la base y no de lo que la red aprendió de las ecuaciones. En particular, el ancho mojado de \SI{100}{\metre} refleja el supuesto de ancho de la base. Con el peso alto de la ecuación de masa, el costo de apartarse de la base es grande, y la red prefiere corregirla poco.
+%    \item \textbf{La red no cumple todavía las ecuaciones.} El residuo de momentum sigue siendo el término dominante de la pérdida y no se estabilizó, los pesos causales nunca permitieron endurecer la tolerancia y la masa no se conserva dentro de los umbrales (exceso de \SI{12,5}{\percent} durante los pulsos y traslado de masa entre bloques). Sin la comparación con volúmenes finitos no es posible saber qué parte de las diferencias con las observaciones se debe a la red y qué parte al modelo físico.
+%    \item \textbf{Algunas observaciones son incompatibles con el modelo actual.} Con la resistencia de Voellmy ($\xi = 500$) y los espesores del orden de metros, la velocidad terminal del flujo es del orden de \SI{10}{\metre\per\second}, por lo que ni la velocidad del pulso inicial de \cite{johnson2015lahar} ni los intervalos del Pedregoso y el Turbio pueden cumplirse sin violar la ecuación de momentum. De forma similar, sin erosión ni depósito explícito el modelo no puede reproducir la duración del evento ni el espesor de los depósitos más que de forma aproximada.
+%\end{itemize}
+%
+%Las principales dificultades encontradas durante el desarrollo, y que explican la secuencia de decisiones de las Secciones~\ref{sec:modelo_fisico} a~\ref{sec:diseno_pinn}, fueron las soluciones triviales (borrar o detener la masa), las trampas en la conservación de la masa (crearla en un lugar y destruirla en otro, o concentrarla en los puntos donde se mide), la incapacidad de la red para representar cauces angostos a partir de las coordenadas, y el uso de la concentración y la presión de poros para reducir la fricción. Cada una se resolvió con un cambio específico, verificado con las pruebas de la Sección~\ref{subsec:pruebas}. Los problemas abiertos, que orientan el trabajo restante (Sección~\ref{sec:trabajo_futuro}), son la conservación de la masa durante los pulsos, la dependencia de la solución respecto de la base de transporte y la compatibilidad entre las observaciones de velocidad y la resistencia del modelo.
+%
+%
+%% ==========================================================================
+%\section{Trabajo futuro y plan de actividades}
+%\label{sec:trabajo_futuro}
+%% - Pasos pendientes hasta llegar al caso real de Villarrica.
+%% - Carta Gantt o tabla de actividades con fechas (si tu programa lo pide
+%%   en esta etapa de la tesis).
