@@ -723,41 +723,64 @@ celdas de \SI{275}{\metre} para la conservación de masa en el dominio completo.
 \section{Diseño de la red neuronal informada por la física}
 \label{sec:diseno_pinn}
 
-En esta sección se describe cómo se construye la PINN que resuelve el sistema de la Sección~\ref{sec:modelo_fisico}: la red y sus entradas, la forma en que sus salidas se transforman en las variables de estado, la función de pérdida y el procedimiento de entrenamiento. Los valores indicados corresponden a la configuración final de este trabajo, a la que se llegó mediante una serie de pruebas sucesivas sobre el mismo dominio. % TODO: decidir si la secuencia de pruebas (pasos 1 a 25) se resume en un anexo.
+En esta sección se describe la construcción de la PINN que resuelve el sistema de la sección~\ref{sec:modelo_fisico}. Se describe en detalle la red y sus entradas, la forma en que sus salidas se transforman en las variables de estado, 
+la función de pérdida y el procedimiento de entrenamiento. Los valores indicados corresponden a la configuración final de este trabajo, a la que se llegó mediante una serie de pruebas sucesivas y exhaustivas sobre el mismo dominio. % TODO: decidir si la secuencia de pruebas (pasos 1 a 25) se resume en un anexo.
 
 % --------------------------------------------------------------------------
 \subsection{Arquitectura}
 \label{subsec:arquitectura}
 
-La red es un perceptrón multicapa (Sección~\ref{subsec:perceptron_multicapa}) que recibe un punto $(x,y,t)$ y entrega cinco salidas sin restricciones, $\hat{\vect{z}} = (\hat z_h, \hat z_u, \hat z_v, \hat z_C, \hat z_p)$, que luego se transforman en las variables de estado (Sección~\ref{subsec:ansatz}). Tiene 5 capas ocultas de 192 neuronas cada una, con un total de \num{236357} parámetros entrenables. La Tabla~\ref{tab:arquitectura} resume su configuración.
+La red es un perceptrón multicapa (sección~\ref{subsec:perceptron_multicapa}) que recibe un punto $(x,y,t)$ y entrega cinco salidas sin restricciones: $\hat{\vect{z}} = (\hat z_h, \hat z_u, \hat z_v, \hat z_C, \hat z_p)$, 
+que luego se transforman en las variables de estado (sección~\ref{subsec:ansatz}). Tiene 5 capas ocultas de 192 neuronas cada una, con un total de \num{236.357} parámetros entrenables. 
+La tabla~\ref{tab:arquitectura} resume su configuración.
 
-\paragraph{Entradas.} Las coordenadas $(x,y,t)$ no entran directamente a la red. A partir de ellas se construye un vector de 453 componentes, formado por:
+\textit{ENTRADAS.} 
+
+Las coordenadas $(x,y,t)$ no entran directamente a la red, sino que se construye un vector de 453 componentes a partir de ellas, formado por:
+
 \begin{itemize}
-    \item las coordenadas espaciales normalizadas $\tilde x, \tilde y \in [-1,1]$ y el tiempo transformado $\tilde t$ (Sección~\ref{subsec:adimensionalizacion});
-    \item la elevación del terreno $\tilde z_b$ y el indicador de valle $\tilde a$ (Sección~\ref{subsec:topografia}), ambos estandarizados con su media y su desviación estándar sobre el dominio;
+    \item las coordenadas espaciales normalizadas $\tilde x, \tilde y \in [-1,1]$ y el tiempo transformado $\tilde t$ (sección~\ref{subsec:adimensionalizacion});
+    \item la elevación del terreno $\tilde z_b$ y el indicador de valle $\tilde a$ (sección~\ref{subsec:topografia}), ambos estandarizados con su media y su desviación estándar sobre el dominio;
     \item 384 características de Fourier espaciales y 64 temporales.
 \end{itemize}
-Las dos entradas topográficas le entregan a la red información que de otra forma tendría que aprender a partir de las coordenadas. El lahar avanza por cauces de pocas decenas de metros de ancho que serpentean a lo largo de más de \SI{10}{\kilo\metre}, y representar esa geometría como una función de $(x,y)$ requiere frecuencias muy altas. Con el indicador de valle, en cambio, basta una función creciente de una sola entrada para distinguir el cauce de las laderas.
+Las dos entradas topográficas le entregan a la red información que de otra forma tendría que aprender a partir de las coordenadas. El lahar avanza por cauces de pocas decenas de metros de ancho que serpentean a lo largo 
+de más de \SI{10}{\kilo\metre}, y representar esa geometría como una función de $(x,y)$ requiere frecuencias muy altas que se aprenden en tiempos tardíos de entrenamiento. Con el indicador de valle, en cambio, 
+basta una función creciente de una sola entrada para distinguir el cauce de las laderas.
 
-Como $\tilde z_b$ y $\tilde a$ se obtienen por interpolación en una grilla, la diferenciación automática no propaga sus derivadas respecto de $x$ e $y$. Por esto, sus derivadas se definen en forma manual a partir del gradiente interpolado de la Sección~\ref{subsec:topografia}. Así, las derivadas espaciales de las salidas que aparecen en los residuos incluyen también la dependencia a través del terreno.
+Como $\tilde z_b$ y $\tilde a$ se obtienen por interpolación en una grilla, la diferenciación automática no propaga sus derivadas respecto de $x$ e $y$. Por esto, sus derivadas se definen en forma manual a partir del 
+gradiente interpolado de la sección~\ref{subsec:topografia}. Así, las derivadas espaciales de las salidas que aparecen en los residuos incluyen también la dependencia a través del terreno.
 
-\paragraph{Características de Fourier.} Las redes neuronales tienden a aprender primero las componentes de baja frecuencia de una función, fenómeno conocido como sesgo espectral \cite{rahaman2019spectral}. En una PINN esto se traduce en soluciones demasiado suaves, que no capturan frentes abruptos ni estructuras angostas \cite{wang2021eigenvector}. Una forma de reducir este sesgo es proyectar las coordenadas sobre funciones sinusoidales de distintas frecuencias antes de la primera capa \cite{tancik2020fourier}. Para las coordenadas espaciales se usa
+\textit{CARACTERÍSTICAS DE FOURIER.}
+
+Las redes neuronales tienden a aprender primero las componentes de baja frecuencia de una función, este fenómeno se conoce como sesgo espectral y fue descubierto por Rahaman et al. en 2019 \cite{rahaman2019spectral}. 
+En una PINN esto se traduce en soluciones demasiado suaves, que no capturan pendientes bruscas ni estructuras angostas \cite{wang2021eigenvector}. Una forma de reducir este sesgo es proyectar las coordenadas sobre 
+funciones sinusoidales de distintas frecuencias antes de la primera capa \cite{tancik2020fourier}. Para las coordenadas espaciales se usa,
 \begin{equation}
     \gamma(\vect{x}) = \bigl[\cos(2\pi\,\mathbf{F}\,\hat{\vect{x}}),\; \sin(2\pi\,\mathbf{F}\,\hat{\vect{x}})\bigr],
     \qquad
     \hat{\vect{x}} = \frac{\vect{x} - \vect{x}_c}{L},
     \label{eq:fourier}
 \end{equation}
-donde $\vect{x}_c$ es el centro del dominio, $L = \SI{11}{\kilo\metre}$ es la mitad de su lado y $\mathbf{F}\in\mathbb{R}^{192\times 2}$ es una matriz de frecuencias que se sortea una vez y no se entrena. Siguiendo a \cite{wang2021eigenvector}, las filas de $\mathbf{F}$ se sortean en tres grupos de 64, desde distribuciones normales $\mathcal{N}(0,\sigma^2)$ con $\sigma = 1$, 5 y 20, de modo que la red dispone al mismo tiempo de escalas del tamaño del dominio y de algunos cientos de metros. A diferencia de ese trabajo, que procesa cada escala en una red separada, aquí las tres se concatenan en una sola entrada. Para el tiempo se usa la misma forma sobre $\tilde t$, con dos grupos de 16 frecuencias y $\sigma = 1$ y 10.
+donde $\vect{x}_c$ es el centro del dominio, $L = \SI{11}{\kilo\metre}$ es la mitad de su lado y $\mathbf{F}\in\mathbb{R}^{192\times 2}$ es una matriz de frecuencias no entrenable que se sortea una vez. 
+Siguiendo a Wang \cite{wang2021eigenvector}, las filas de $\mathbf{F}$ se sortean en tres grupos de 64, desde distribuciones normales $\mathcal{N}(0,\sigma^2)$, con $\sigma = 1$, $5$ y $20$,
+de modo que la red dispone al mismo tiempo de escalas del tamaño del dominio y de algunos cientos de metros. A diferencia de ese trabajo, que procesa cada escala en una red separada, aquí las tres se concatenan en una sola entrada. 
+Para el tiempo se usa la misma forma sobre $\tilde t$, con dos grupos de 16 frecuencias y $\sigma = 1$ y $10$.
 
-\paragraph{Capas ocultas y activación.} Cada capa oculta aplica la transformación de la Ecuación~\eqref{eq:forward_layer} con la función de activación \emph{swish} \cite{ramachandran2017searching},
+\textit{Capas ocultas y activación.} 
+
+Cada capa oculta aplica la transformación de la ecuación~\eqref{eq:forward_layer} con la función de activación \emph{swish} \cite{ramachandran2017searching},
 \begin{equation}
     f(x) = x\,\sigma(x) = \frac{x}{1 + e^{-x}},
     \label{eq:swish}
 \end{equation}
-donde $\sigma$ es la sigmoide de la Ecuación~\eqref{eq_sigmoid}. Aunque el sistema de ecuaciones solo contiene derivadas de primer orden, el entrenamiento deriva esos residuos respecto de los parámetros de la red, lo que involucra la segunda derivada de la función de activación. Como se vio en el Capítulo~\ref{cap:capitulo1}, la segunda derivada de ReLU es nula (Ecuación~\eqref{diffs_relu}), por lo que esa parte del gradiente se pierde. Swish es infinitamente diferenciable, igual que la sigmoide, pero no se satura para entradas positivas, lo que evita los gradientes pequeños que presenta la sigmoide.
+donde $\sigma$ es la sigmoide de la Ecuación~\eqref{eq_sigmoid}. Aunque el sistema de ecuaciones solo contiene derivadas de primer orden, el entrenamiento deriva esos residuos respecto de los parámetros de la red, 
+lo que involucra la segunda derivada de la función de activación. Tal como se vio en el capítulo~\ref{cap:capitulo1}, la segunda derivada de ReLU es nula (ecuación~\eqref{diffs_relu}), 
+por lo que esa parte del gradiente se pierde. En cambio, Swish es infinitamente diferenciable, igual que la sigmoide, pero sin saturación para entradas positivas, lo que evita los gradientes pequeños que presenta la sigmoide.
 
-\paragraph{Inicialización.} Los pesos de las capas ocultas se inicializan con la distribución uniforme de Glorot \cite{glorot2010understanding} y los sesgos en cero. La capa de salida, en cambio, se inicializa completamente en cero, por lo que al comienzo del entrenamiento $\hat{\vect{z}} = \vect{0}$ en todo el dominio. Como se muestra a continuación, esto hace que la red parta exactamente desde la base de transporte.
+\textit{INICIALIZACIÓN.} 
+
+Los pesos de las capas ocultas se inicializan con la distribución uniforme de Glorot \cite{glorot2010understanding} y sus sesgos en cero. Distinto de las capas ocultas, la capa de salida se inicializa completamente en cero, 
+por lo que al comienzo del entrenamiento $\hat{\vect{z}} = \vect{0}$ en todo el dominio. Como se muestra a continuación, esto hace que la red parta exactamente desde la base de transporte.
 
 \begin{table}[htbp]
     \centering
@@ -769,12 +792,12 @@ donde $\sigma$ es la sigmoide de la Ecuación~\eqref{eq_sigmoid}. Aunque el sist
         \textbf{Elemento} & \textbf{Valor} \\
         \midrule
         Entradas directas & $\tilde x$, $\tilde y$, $\tilde t$, $\tilde z_b$, $\tilde a$ \\
-        Características de Fourier espaciales & $3 \times 64$ frecuencias ($\sigma = 1, 5, 20$), 384 entradas \\
-        Características de Fourier temporales & $2 \times 16$ frecuencias ($\sigma = 1, 10$), 64 entradas \\
-        Dimensión de entrada & 453 \\
+        Características de Fourier espaciales & $3 \times 64$ frecuencias ($\sigma = 1, 5, 20$), $384$ entradas \\
+        Características de Fourier temporales & $2 \times 16$ frecuencias ($\sigma = 1, 10$), $64$ entradas \\
+        Dimensión de entrada & $453$ \\
         Capas ocultas & $5 \times 192$ neuronas, activación swish \\
-        Capa de salida & 5 neuronas, lineal, inicializada en cero \\
-        Parámetros entrenables & \num{236357} \\
+        Capa de salida & $5$ neuronas, lineal, inicializada en cero \\
+        Parámetros entrenables & \num{236.357} \\
         \bottomrule
     \end{tabular}
     \fuente{Elaboración propia.}

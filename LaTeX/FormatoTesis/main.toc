@@ -41,10 +41,6 @@
 \contentsline {subsection}{\numberline {3.3.4}Muestreo de puntos de entrenamiento}{45}{subsection.3.3.4}%
 \contentsline {section}{\numberline {3.4}Diseño de la red neuronal informada por la física}{47}{section.3.4}%
 \contentsline {subsection}{\numberline {3.4.1}Arquitectura}{48}{subsection.3.4.1}%
-\contentsline {paragraph}{Entradas.}{48}{subsection.3.4.1}%
-\contentsline {paragraph}{Características de Fourier.}{48}{subsection.3.4.1}%
-\contentsline {paragraph}{Capas ocultas y activación.}{49}{equation.3.32}%
-\contentsline {paragraph}{Inicialización.}{49}{equation.3.33}%
 \contentsline {subsection}{\numberline {3.4.2}Construcción de la salida}{50}{subsection.3.4.2}%
 \contentsline {paragraph}{Concentración fija.}{51}{equation.3.38}%
 \contentsline {subsection}{\numberline {3.4.3}Escalamiento de variables y residuos}{51}{subsection.3.4.3}%
