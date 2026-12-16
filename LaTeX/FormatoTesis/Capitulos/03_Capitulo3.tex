@@ -807,9 +807,11 @@ por lo que al comienzo del entrenamiento $\hat{\vect{z}} = \vect{0}$ en todo el 
 \subsection{Construcción de la salida}
 \label{subsec:ansatz}
 
-Las salidas de la red no se interpretan directamente como $(h, u, v, C, p)$, sino que se combinan con la base de transporte (Sección~\ref{subsec:base_transporte}) mediante una transformación fija. Esta transformación garantiza por construcción la condición inicial y el rango físico de cada variable, en lugar de imponerlos mediante términos de la función de pérdida. Esta forma de imponer restricciones se conoce como imposición fuerte y se usa desde los primeros trabajos que resolvieron ecuaciones diferenciales con redes neuronales \cite{lagaris1998artificial}.
+Las salidas de la red no se interpretan directamente como $(h, u, v, C, p)$, sino que se combinan con la base de transporte (sección~\ref{subsec:base_transporte}) mediante una transformación fija. 
+Esta transformación garantiza por construcción la condición inicial y el rango físico de cada variable, en lugar de imponerlos mediante términos de la función de pérdida. Esta forma de imponer restricciones 
+se conoce como imposición fuerte (\textit{Hard constraints}) y se usa desde los primeros trabajos que resolvieron ecuaciones diferenciales con redes neuronales \cite{lagaris1998artificial}.
 
-Se define primero el factor de encendido
+Se define primero el factor de encendido,
 \begin{equation}
     \omega(t) = 1 - e^{-t/t_r}, \qquad t_r = \SI{20}{\second},
     \label{eq:omega}
@@ -821,27 +823,39 @@ que vale cero en $t = 0$ y es prácticamente uno después del primer minuto. Las
     C &= C_{\mathrm{mat}}, \label{eq:ansatz_C}\\
     p &= \rho_m\, g\, h\,\Bigl[\lambda_{\min} + (\lambda_{\mathrm{eq,max}} - \lambda_{\min})\,\sigma\bigl(\beta_0 + \omega\,\hat z_p\bigr)\Bigr], \label{eq:ansatz_p}
 \end{align}
-donde $\operatorname{softplus}(z) = \ln(1 + e^{z})$, su inversa es $\operatorname{softplus}^{-1}(h) = h + \ln(1 - e^{-h})$, $h_{\mathrm{s}}$ y $u_{\mathrm{s}}$ son las escalas de la Sección~\ref{subsec:adimensionalizacion}, $h_b$ y $\mathbf{u}_b$ son el espesor y la velocidad de la base, $\lambda_{\min} = \rho_f/\rho_m$ y $\lambda_{\mathrm{eq,max}}$ es el de la Ecuación~\eqref{eq:lambda_max}. La constante $\beta_0$ se elige de modo que $\lambda = \lambda_0 = 0{,}6$ cuando $\hat z_p = 0$.
+donde, 
+\begin{equation}
+    \operatorname{softplus}(z) = \ln(1 + e^{z}), \qquad \operatorname{softplus}^{-1}(h) = h + \ln(1 - e^{-h}), h_{\mathrm{s}} y u_{\mathrm{s}}
+\end{equation}
+
+y su inversa son las escalas de la sección~\ref{subsec:adimensionalizacion}, $h_b$ y $\mathbf{u}_b$ son el espesor y la velocidad de la base, $\lambda_{\min} = \rho_f/\rho_m$ y $\lambda_{\mathrm{eq,max}}$ es el de la ecuación~\eqref{eq:lambda_max}. 
+La constante $\beta_0$ se elige de modo que $\lambda = \lambda_0 = 0{,}6$ cuando $\hat z_p = 0$.
 
 Esta construcción tiene las siguientes propiedades:
 \begin{itemize}
-    \item \textbf{Condición inicial exacta.} En $t = 0$ se tiene $\omega = 0$ y la base es nula, por lo que $h = 0$, $\mathbf{u} = \mathbf{0}$ y $p = 0$ para cualquier valor de los parámetros. La Ecuación~\eqref{eq:condicion_inicial} se cumple siempre y la pérdida no necesita el término $\mathcal{L}_{ic}$.
-    \item \textbf{Espesor no negativo.} La función softplus es positiva, de modo que $h \geq 0$ en todo el dominio. Cerca de la base, donde $h_b$ es del orden de metros, la corrección es prácticamente aditiva; donde $h_b \approx 0$, el argumento es muy negativo y una corrección pequeña mantiene el terreno seco.
-    \item \textbf{La red parte desde la base.} Con la capa de salida en cero, $h = h_b$ y $\mathbf{u} = \mathbf{u}_b$ en todo el dominio. La base cumple la ecuación de masa en forma exacta (Ecuación~\eqref{eq:base_exacta}), así que la red solo debe aprender la corrección necesaria para cumplir el resto del sistema. Esto es importante en la práctica: si el punto de partida fuera $h = 0$ en todo el dominio, la salida comenzaría en la zona plana de la softplus, con gradiente casi nulo, y la red no lograría generar flujo.
-    \item \textbf{Presión de poros acotada.} La razón $\lambda = p/(\rho_m g h)$ queda entre la presión hidrostática ($\lambda_{\min} = 0{,}556$) y el máximo del cierre de la Ecuación~\eqref{eq:peq} ($\lambda_{\mathrm{eq,max}} \approx 0{,}70$).
+    \item \textit{Condición inicial exacta.} Para $t = 0$ se tiene $\omega = 0$ y la base nula, por lo que $h = 0$, $\mathbf{u} = \mathbf{0}$ y $p = 0$ para cualquier valor de los parámetros. La ecuación~\eqref{eq:condicion_inicial} 
+    se cumple siempre.
+    \item \textit{Espesor no negativo.} La función softplus es positiva, de modo que $h \geq 0$ en todo el dominio. Cerca de la base, donde $h_b$ es del orden de metros, la corrección es prácticamente aditiva y donde $h_b 
+    \approx 0$, el argumento es muy negativo y una corrección pequeña mantiene el terreno seco.
+    \item \textit{La red parte desde la base.} La capa de salida inicializada en cero permite que $h = h_b$ y $\mathbf{u} = \mathbf{u}_b$ en todo el dominio. La base cumple la ecuación de masa en forma exacta (ecuación~\eqref{eq:base_exacta}), 
+    así que la red solo debe aprender la corrección necesaria para cumplir el resto del sistema.
+    \item \textit{Presión de poros acotada.} La razón $\lambda = p/(\rho_m g h)$ queda entre la presión hidrostática ($\lambda_{\min} = 0{,}556$) y el máximo del cierre de la ecuación~\eqref{eq:peq} ($\lambda_{\mathrm{eq,max}} \approx 0{,}70$).
 \end{itemize}
 
-\paragraph{Concentración fija.} En una versión anterior, la concentración se construía como $C = C_{\max}\,\sigma(\cdot)$ y la razón $\lambda$ podía llegar hasta uno. Durante el descenso del lahar, la red llevó la concentración desde 0,6 hasta 0,03 y la razón $\lambda$ hasta 1, es decir, a un flujo completamente fluidizado. De esta forma el coeficiente de fricción efectivo bajó de 0,074 a 0,015 y la ecuación de momentum se cumplía con mucha menos resistencia. Esta solución no es física: sin erosión ni depósito, un material de concentración uniforme la conserva (Ecuación~\eqref{eq:concentracion}), y el cierre no permite que $\lambda$ supere $\lambda_{\mathrm{eq,max}}$. Por esto, la concentración se fija en el valor del material, $C_{\mathrm{mat}} = 0{,}60$, y la razón $\lambda$ se acota como en la Ecuación~\eqref{eq:ansatz_p}. Con $C$ constante, la Ecuación~\eqref{eq:concentracion} se cumple en forma exacta y su residuo es nulo, aunque el término se mantiene en la función de pérdida para el caso general.
+\textit{Concentración fija.}\textbf{PENDIENTE VER LA EXPLICACION.}  
+
+En una versión anterior, la concentración se construía como $C = C_{\max}\,\sigma(\cdot)$ y la razón $\lambda$ podía llegar hasta uno. Durante el descenso del lahar, la red llevó la concentración desde 0,6 hasta 0,03 y la razón $\lambda$ hasta 1, es decir, a un flujo completamente fluidizado. De esta forma el coeficiente de fricción efectivo bajó de 0,074 a 0,015 y la ecuación de momentum se cumplía con mucha menos resistencia. Esta solución no es física: sin erosión ni depósito, un material de concentración uniforme la conserva (Ecuación~\eqref{eq:concentracion}), y el cierre no permite que $\lambda$ supere $\lambda_{\mathrm{eq,max}}$. Por esto, la concentración se fija en el valor del material, $C_{\mathrm{mat}} = 0{,}60$, y la razón $\lambda$ se acota como en la Ecuación~\eqref{eq:ansatz_p}. Con $C$ constante, la Ecuación~\eqref{eq:concentracion} se cumple en forma exacta y su residuo es nulo, aunque el término se mantiene en la función de pérdida para el caso general.
 
 % --------------------------------------------------------------------------
 \subsection{Escalamiento de variables y residuos}
 \label{subsec:adimensionalizacion}
 
-Las ecuaciones de la Sección~\ref{sec:modelo_fisico} no se reescriben en forma adimensional. En su lugar, las entradas, las salidas y los residuos de la red se llevan a valores de orden uno, para que ningún término domine la función de pérdida por sus unidades \cite{wang2021understanding}:
+Las ecuaciones de la sección~\ref{sec:modelo_fisico} no se reescriben en forma adimensional. En su lugar, las entradas, las salidas y los residuos de la red se llevan a valores de orden uno, para que ningún término domine la función de pérdida por sus unidades \cite{wang2021understanding}:
 \begin{itemize}
-    \item \textbf{Entradas:} las coordenadas espaciales se centran en el centro del dominio y se escalan a $[-1,1]$. El tiempo se transforma como $\tilde t = \ln(1 + t/t_0)/\ln(1 + T_{\max}/t_0)$, con $t_0 = \SI{60}{\second}$, de modo que los primeros \SI{600}{\second}, en que se concentran los pulsos de la fuente, ocupan cerca de la mitad del rango de entrada.
-    \item \textbf{Salidas:} el espesor y la velocidad se escalan con $h_{\mathrm{s}} = \SI{10}{\metre}$ y $u_{\mathrm{s}} = \SI{10}{\metre\per\second}$, y la presión de poros se expresa mediante la razón $\lambda$ de la Ecuación~\eqref{eq:razon_presion}.
-    \item \textbf{Residuos:} cada residuo se divide por una escala característica de su ecuación: $h_{\mathrm{s}}/T_{\max}$ para la masa; $0{,}1\,g\,S_{\mathrm{ref}} \approx \SI{0,053}{\metre\per\second\squared}$ para el momentum, con $S_{\mathrm{ref}} = 0{,}054$ la pendiente mediana a lo largo de las líneas de máxima pendiente del cono; $C_{\max}/T_{\max}$ para la concentración; y $\rho_m g h_{\mathrm{s}}/T_{\max} \approx \SI{19,6}{\pascal\per\second}$ para la presión de poros.
+    \item \textit{Entradas:} las coordenadas espaciales se centran en el centro del dominio y se escalan a $[-1,1]$. El tiempo se transforma a $\tilde t = \ln(1 + t/t_0)/\ln(1 + T_{\max}/t_0)$, tal que $t_0 = \SI{60}{\second}$, 
+    así los primeros \SI{600}{\second} se concentran en los pulsos y ocupan cerca de la mitad del rango de entrada.
+    \item \textit{Salidas:} el espesor y la velocidad se escalan con $h_{\mathrm{s}} = \SI{10}{\metre}$ y $u_{\mathrm{s}} = \SI{10}{\metre\per\second}$, y la presión de poros se expresa mediante la razón $\lambda$ de la ecuación~\eqref{eq:razon_presion}.
+    \item \textit{Residuos:}\textbf{PENDIENTE.} cada residuo se divide por una escala característica de su ecuación: $h_{\mathrm{s}}/T_{\max}$ para la masa; $0{,}1\,g\,S_{\mathrm{ref}} \approx \SI{0,053}{\metre\per\second\squared}$ para el momentum, con $S_{\mathrm{ref}} = 0{,}054$ la pendiente mediana a lo largo de las líneas de máxima pendiente del cono; $C_{\max}/T_{\max}$ para la concentración; y $\rho_m g h_{\mathrm{s}}/T_{\max} \approx \SI{19,6}{\pascal\per\second}$ para la presión de poros.
 \end{itemize}
 
 \subsection{Función de pérdida}

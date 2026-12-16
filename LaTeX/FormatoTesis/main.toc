@@ -42,36 +42,35 @@
 \contentsline {section}{\numberline {3.4}Diseño de la red neuronal informada por la física}{47}{section.3.4}%
 \contentsline {subsection}{\numberline {3.4.1}Arquitectura}{48}{subsection.3.4.1}%
 \contentsline {subsection}{\numberline {3.4.2}Construcción de la salida}{50}{subsection.3.4.2}%
-\contentsline {paragraph}{Concentración fija.}{51}{equation.3.38}%
 \contentsline {subsection}{\numberline {3.4.3}Escalamiento de variables y residuos}{51}{subsection.3.4.3}%
 \contentsline {subsection}{\numberline {3.4.4}Función de pérdida}{52}{subsection.3.4.4}%
-\contentsline {paragraph}{Residuos de las ecuaciones.}{52}{equation.3.39}%
-\contentsline {paragraph}{Condición de frontera.}{53}{equation.3.40}%
-\contentsline {paragraph}{Conservación integral de la masa.}{53}{equation.3.41}%
-\contentsline {paragraph}{Observaciones.}{54}{equation.3.42}%
+\contentsline {paragraph}{Residuos de las ecuaciones.}{52}{equation.3.40}%
+\contentsline {paragraph}{Condición de frontera.}{53}{equation.3.41}%
+\contentsline {paragraph}{Conservación integral de la masa.}{53}{equation.3.42}%
+\contentsline {paragraph}{Observaciones.}{54}{equation.3.43}%
 \contentsline {paragraph}{Elección de los pesos.}{55}{table.caption.23}%
-\contentsline {subsection}{\numberline {3.4.5}Entrenamiento}{55}{subsection.3.4.5}%
-\contentsline {paragraph}{Horizonte temporal creciente.}{56}{equation.3.45}%
+\contentsline {subsection}{\numberline {3.4.5}Entrenamiento}{56}{subsection.3.4.5}%
+\contentsline {paragraph}{Horizonte temporal creciente.}{56}{equation.3.46}%
 \contentsline {subsection}{\numberline {3.4.6}Métodos de robustez}{56}{subsection.3.4.6}%
 \contentsline {paragraph}{Pesos causales.}{57}{subsection.3.4.6}%
-\contentsline {paragraph}{Puntos y cuadraturas aleatorias.}{58}{equation.3.47}%
-\contentsline {paragraph}{Pesos adaptativos.}{58}{equation.3.47}%
-\contentsline {section}{\numberline {3.5}Estrategia de validación}{58}{section.3.5}%
+\contentsline {paragraph}{Puntos y cuadraturas aleatorias.}{58}{equation.3.48}%
+\contentsline {paragraph}{Pesos adaptativos.}{58}{equation.3.48}%
+\contentsline {section}{\numberline {3.5}Estrategia de validación}{59}{section.3.5}%
 \contentsline {subsection}{\numberline {3.5.1}Verificación de la implementación}{59}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Métricas de evaluación}{60}{subsection.3.5.2}%
-\contentsline {paragraph}{Comparación con el evento de 2015.}{62}{equation.3.49}%
+\contentsline {subsection}{\numberline {3.5.2}Métricas de evaluación}{61}{subsection.3.5.2}%
+\contentsline {paragraph}{Comparación con el evento de 2015.}{62}{equation.3.50}%
 \contentsline {subsection}{\numberline {3.5.3}Modelo de referencia}{62}{subsection.3.5.3}%
 \contentsline {paragraph}{Costo computacional.}{63}{subsection.3.5.3}%
 \contentsline {section}{\numberline {3.6}Entorno de implementación}{63}{section.3.6}%
 \contentsline {section}{\numberline {3.7}Resultados preliminares}{64}{section.3.7}%
-\contentsline {subsection}{\numberline {3.7.1}Entrenamiento}{64}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.1}Entrenamiento}{65}{subsection.3.7.1}%
 \contentsline {subsection}{\numberline {3.7.2}Verificación de la solución}{65}{subsection.3.7.2}%
-\contentsline {paragraph}{Conservación de la masa.}{65}{table.caption.29}%
-\contentsline {paragraph}{Apartamiento de la base.}{68}{figure.caption.30}%
-\contentsline {subsection}{\numberline {3.7.3}Comparación con el evento de 2015}{68}{subsection.3.7.3}%
-\contentsline {paragraph}{Caudal y volumen.}{68}{subsection.3.7.3}%
-\contentsline {paragraph}{Secciones de los cauces.}{70}{figure.caption.31}%
-\contentsline {paragraph}{Velocidad y duración.}{70}{figure.caption.32}%
+\contentsline {paragraph}{Conservación de la masa.}{67}{table.caption.29}%
+\contentsline {paragraph}{Apartamiento de la base.}{67}{figure.caption.30}%
+\contentsline {subsection}{\numberline {3.7.3}Comparación con el evento de 2015}{69}{subsection.3.7.3}%
+\contentsline {paragraph}{Caudal y volumen.}{69}{subsection.3.7.3}%
+\contentsline {paragraph}{Secciones de los cauces.}{69}{figure.caption.31}%
+\contentsline {paragraph}{Velocidad y duración.}{69}{figure.caption.32}%
 \contentsline {paragraph}{Alcance.}{71}{figure.caption.32}%
 \contentsline {subsection}{\numberline {3.7.4}Discusión preliminar}{71}{subsection.3.7.4}%
 \contentsline {section}{\numberline {3.8}Trabajo futuro y plan de actividades}{72}{section.3.8}%
