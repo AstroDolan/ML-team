@@ -40,8 +40,8 @@
       \strng{authornamehash}{ee938c94eeb8b0c66018c7def0d93d3b}
       \strng{authorfullhash}{ee938c94eeb8b0c66018c7def0d93d3b}
       \strng{authorfullhashraw}{ee938c94eeb8b0c66018c7def0d93d3b}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Computer vision: algorithms and applications}
@@ -72,8 +72,8 @@
       \strng{authornamehash}{418fafa7ed74b0d3e2dff25e7421ffe1}
       \strng{authorfullhash}{418fafa7ed74b0d3e2dff25e7421ffe1}
       \strng{authorfullhashraw}{418fafa7ed74b0d3e2dff25e7421ffe1}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Science}
@@ -150,8 +150,8 @@
       \strng{authornamehash}{471b984e3fd497819037c337a3913eb1}
       \strng{authorfullhash}{dda2eccae6700523c4a9e9effe9fb7ea}
       \strng{authorfullhashraw}{dda2eccae6700523c4a9e9effe9fb7ea}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Nature Machine Intelligence}
@@ -181,8 +181,8 @@
       \strng{authornamehash}{ae5924168d520748a098db1454fe265b}
       \strng{authorfullhash}{ae5924168d520748a098db1454fe265b}
       \strng{authorfullhashraw}{ae5924168d520748a098db1454fe265b}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{2022 IEEE 2nd international conference on power, electronics and computer applications (ICPECA)}
@@ -217,8 +217,8 @@
       \strng{authornamehash}{a19bd16ae98706ae8eced6dfd6ca3a14}
       \strng{authorfullhash}{ccf5ebef61998aaab5ec6eace8f4564d}
       \strng{authorfullhashraw}{ccf5ebef61998aaab5ec6eace8f4564d}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{arXiv preprint arXiv:1409.0473}
@@ -259,8 +259,8 @@
       \strng{authornamehash}{c742ac2075f483a17f76e476c42f585a}
       \strng{authorfullhash}{72237f988c4e23f3ea8892f2aea0ef76}
       \strng{authorfullhashraw}{72237f988c4e23f3ea8892f2aea0ef76}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Journal of field robotics}
@@ -297,8 +297,8 @@
       \strng{authornamehash}{a8d7f46f242b5a2ff80ecb656326c2de}
       \strng{authorfullhash}{31166c18fa8ee825c1eb4693189f9e2a}
       \strng{authorfullhashraw}{31166c18fa8ee825c1eb4693189f9e2a}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{abstract}{This paper rigorously establishes that standard multilayer feedforward networks with as few as one hidden layer using arbitrary squashing functions are capable of approximating any Borel measurable function from one finite dimensional space to another to any desired degree of accuracy, provided sufficiently many hidden units are available. In this sense, multilayer feedforward networks are a class of universal approximators.}
@@ -440,8 +440,8 @@
       \strng{editorfullhash}{3e81cb39c5be2c52cf8e8f65198d95dd}
       \strng{editorfullhashraw}{3e81cb39c5be2c52cf8e8f65198d95dd}
       \field{extraname}{1}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Global Volcanic Hazards and Risk}
@@ -491,8 +491,8 @@
       \strng{authornamehash}{b62527a7b49e7b412ba2ed2253d7fc89}
       \strng{authorfullhash}{f07cfdbdc37073932413a83bab27cfbd}
       \strng{authorfullhashraw}{f07cfdbdc37073932413a83bab27cfbd}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Environmental Research Letters}
@@ -528,8 +528,8 @@
       \strng{authornamehash}{b11e51c76e2eb459224fb9fff9e3db2f}
       \strng{authorfullhash}{b11e51c76e2eb459224fb9fff9e3db2f}
       \strng{authorfullhashraw}{b11e51c76e2eb459224fb9fff9e3db2f}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{arXiv preprint arXiv:2310.06557}
@@ -557,8 +557,8 @@
       \strng{authornamehash}{c1dc79846a9f4420dacf6a9b976c7630}
       \strng{authorfullhash}{c1dc79846a9f4420dacf6a9b976c7630}
       \strng{authorfullhashraw}{c1dc79846a9f4420dacf6a9b976c7630}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{International Journal of Modern Physics D}
@@ -1135,8 +1135,8 @@
       \strng{authornamehash}{935a19d7d94ab22b2a299e6c41111d52}
       \strng{authorfullhash}{0f9a6ffbaf596d822e6bfccc8f0dc1f2}
       \strng{authorfullhashraw}{0f9a6ffbaf596d822e6bfccc8f0dc1f2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Artificial Neural Networks: Methodological Advances and Biomedical Applications. InTech}
@@ -1164,8 +1164,8 @@
       \strng{authornamehash}{fe9466dc3b4419a67b0463ea66e0da9d}
       \strng{authorfullhash}{fe9466dc3b4419a67b0463ea66e0da9d}
       \strng{authorfullhashraw}{fe9466dc3b4419a67b0463ea66e0da9d}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Encyclopedia of Information Science and Technology, Fourth Edition}
@@ -1392,8 +1392,8 @@
       \strng{authornamehash}{e21078fa0443e36a485a115550c64cb3}
       \strng{authorfullhash}{82262550a40dbc6f066e7d2314dd824e}
       \strng{authorfullhashraw}{82262550a40dbc6f066e7d2314dd824e}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Neurocomputing}
@@ -1419,8 +1419,8 @@
       \strng{authornamehash}{c45f4a5d7a4dc8d0be4b3b63990aea9e}
       \strng{authorfullhash}{c45f4a5d7a4dc8d0be4b3b63990aea9e}
       \strng{authorfullhashraw}{c45f4a5d7a4dc8d0be4b3b63990aea9e}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{arXiv preprint arXiv:2101.09957}
@@ -1611,8 +1611,8 @@
       \strng{authornamehash}{3c6614c24b144f1599c64619f275bade}
       \strng{authorfullhash}{fd75cea68d6982b503a0cd84f7cc7b51}
       \strng{authorfullhashraw}{fd75cea68d6982b503a0cd84f7cc7b51}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{nature}
@@ -1649,8 +1649,8 @@
       \strng{authornamehash}{720c54134a8306e0e164dad615aae8e7}
       \strng{authorfullhash}{60f551ce1651a9b6ca7188bb8b5521a4}
       \strng{authorfullhashraw}{60f551ce1651a9b6ca7188bb8b5521a4}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{eprintclass}{cs.LG}
@@ -1971,8 +1971,8 @@
       \strng{editornamehash}{b599492f774f363df6182f19abe135e5}
       \strng{editorfullhash}{17be8c296de38a5a8636f3558865d6a0}
       \strng{editorfullhashraw}{17be8c296de38a5a8636f3558865d6a0}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{editor}
       \field{labeltitlesource}{title}
       \field{edition}{2nd}
@@ -2373,8 +2373,8 @@
       \strng{authornamehash}{744a5d076434f1fd7eab0fc589540d9b}
       \strng{authorfullhash}{49eb5783785a6ac1f858a8bf8a319e87}
       \strng{authorfullhashraw}{49eb5783785a6ac1f858a8bf8a319e87}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Nature}
@@ -2404,8 +2404,8 @@
       \strng{authornamehash}{6759dc7661767a5c65fcf88b2930eaee}
       \strng{authorfullhash}{6759dc7661767a5c65fcf88b2930eaee}
       \strng{authorfullhashraw}{6759dc7661767a5c65fcf88b2930eaee}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Encyclopedia of volcanoes}
@@ -2816,8 +2816,8 @@
       \strng{authornamehash}{01258c198a0198bcfa3c31c2eeb06925}
       \strng{authorfullhash}{01258c198a0198bcfa3c31c2eeb06925}
       \strng{authorfullhashraw}{01258c198a0198bcfa3c31c2eeb06925}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Red Nacional de Vigilancia Volcánica, OVDAS, Servicio Nacional de Geología y Minería}
@@ -2840,8 +2840,8 @@
       \strng{authornamehash}{f0cd49d469ad49bdaf2e3bb2cb183cb1}
       \strng{authorfullhash}{f0cd49d469ad49bdaf2e3bb2cb183cb1}
       \strng{authorfullhashraw}{f0cd49d469ad49bdaf2e3bb2cb183cb1}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{month}{10}
@@ -2879,8 +2879,8 @@
       \strng{authornamehash}{9602c77fb922d201d4973cd07314461a}
       \strng{authorfullhash}{fdcfe834241608bea041686e78a55cec}
       \strng{authorfullhashraw}{fdcfe834241608bea041686e78a55cec}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{month}{03}
@@ -3073,8 +3073,8 @@
       \strng{authornamehash}{407144f04a7bec1123f7ff60b504ceb4}
       \strng{authorfullhash}{407144f04a7bec1123f7ff60b504ceb4}
       \strng{authorfullhashraw}{407144f04a7bec1123f7ff60b504ceb4}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Inequalities in Mechanics and Physics}
@@ -3098,8 +3098,8 @@
       \strng{authornamehash}{243470ac2003b9768a1a4016f21fc3b5}
       \strng{authorfullhash}{243470ac2003b9768a1a4016f21fc3b5}
       \strng{authorfullhashraw}{243470ac2003b9768a1a4016f21fc3b5}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Journal of Volcanology and Geothermal Research}
@@ -3267,8 +3267,8 @@
       \strng{authornamehash}{474ab85ecb74a3b2064b5fc5f144209b}
       \strng{authorfullhash}{72d8bcd5e948eaaebd916867a03436a2}
       \strng{authorfullhashraw}{72d8bcd5e948eaaebd916867a03436a2}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Computers \& Geosciences}
@@ -3297,8 +3297,8 @@
       \strng{authornamehash}{9f558211f3987cd524f552a214324e4a}
       \strng{authorfullhash}{9f558211f3987cd524f552a214324e4a}
       \strng{authorfullhashraw}{9f558211f3987cd524f552a214324e4a}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Computers \& Geosciences}
@@ -3562,164 +3562,6 @@
       \range{pages}{14}
       \verb{doi}
       \verb 10.1109/72.712178
-      \endverb
-    \endentry
-    \entry{kingma2014adam}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=b6fbd171848aad4edf3925543f1f1522}{%
-           family={Kingma},
-           familyi={K\bibinitperiod},
-           given={Diederik\bibnamedelima P.},
-           giveni={D\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
-        {{hash=8aa66e8231cc2fdbe67aa4f18ca970c6}{%
-           family={Ba},
-           familyi={B\bibinitperiod},
-           given={Jimmy},
-           giveni={J\bibinitperiod}}}%
-      }
-      \strng{namehash}{a09df9f123146b8e2c7f1134c9496932}
-      \strng{fullhash}{a09df9f123146b8e2c7f1134c9496932}
-      \strng{fullhashraw}{a09df9f123146b8e2c7f1134c9496932}
-      \strng{bibnamehash}{a09df9f123146b8e2c7f1134c9496932}
-      \strng{authorbibnamehash}{a09df9f123146b8e2c7f1134c9496932}
-      \strng{authornamehash}{a09df9f123146b8e2c7f1134c9496932}
-      \strng{authorfullhash}{a09df9f123146b8e2c7f1134c9496932}
-      \strng{authorfullhashraw}{a09df9f123146b8e2c7f1134c9496932}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{arXiv preprint arXiv:1412.6980}
-      \field{title}{Adam: A Method for Stochastic Optimization}
-      \field{year}{2014}
-    \endentry
-    \entry{krishnapriyan2021characterizing}{article}{}{}
-      \name{author}{5}{}{%
-        {{hash=55962960aee21c086dfdde95d91f8cab}{%
-           family={Krishnapriyan},
-           familyi={K\bibinitperiod},
-           given={Aditi},
-           giveni={A\bibinitperiod}}}%
-        {{hash=ff99b6be6f7ad0c9f311e5ddf91c01f7}{%
-           family={Gholami},
-           familyi={G\bibinitperiod},
-           given={Amir},
-           giveni={A\bibinitperiod}}}%
-        {{hash=2b2d4c95737d2d23f0073f459c476a5b}{%
-           family={Zhe},
-           familyi={Z\bibinitperiod},
-           given={Shandian},
-           giveni={S\bibinitperiod}}}%
-        {{hash=9b6d19f4446e4560e17cd1763734578a}{%
-           family={Kirby},
-           familyi={K\bibinitperiod},
-           given={Robert},
-           giveni={R\bibinitperiod}}}%
-        {{hash=6428c5852da0dfbdd50e39418c9571bf}{%
-           family={Mahoney},
-           familyi={M\bibinitperiod},
-           given={Michael\bibnamedelima W},
-           giveni={M\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
-      }
-      \strng{namehash}{129c9accf5da3794168f152fe202d8e8}
-      \strng{fullhash}{e710fadeb02123ab8bce4fef273730eb}
-      \strng{fullhashraw}{e710fadeb02123ab8bce4fef273730eb}
-      \strng{bibnamehash}{e710fadeb02123ab8bce4fef273730eb}
-      \strng{authorbibnamehash}{e710fadeb02123ab8bce4fef273730eb}
-      \strng{authornamehash}{129c9accf5da3794168f152fe202d8e8}
-      \strng{authorfullhash}{e710fadeb02123ab8bce4fef273730eb}
-      \strng{authorfullhashraw}{e710fadeb02123ab8bce4fef273730eb}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Advances in neural information processing systems}
-      \field{title}{Characterizing possible failure modes in physics-informed neural networks}
-      \field{volume}{34}
-      \field{year}{2021}
-      \field{pages}{26548\bibrangedash 26560}
-      \range{pages}{13}
-    \endentry
-    \entry{wang2024respecting}{article}{}{}
-      \name{author}{3}{}{%
-        {{hash=15db674b3efc6848f40514aa0034717a}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Sifan},
-           giveni={S\bibinitperiod}}}%
-        {{hash=a3e2e25bd681c86b4f52eff42c3197ff}{%
-           family={Sankaran},
-           familyi={S\bibinitperiod},
-           given={Shyam},
-           giveni={S\bibinitperiod}}}%
-        {{hash=197d71332633e07aa578718628fdc405}{%
-           family={Perdikaris},
-           familyi={P\bibinitperiod},
-           given={Paris},
-           giveni={P\bibinitperiod}}}%
-      }
-      \strng{namehash}{ef1ca3afbde4b19c973486cc8a12bc89}
-      \strng{fullhash}{c8c8782e17ad24757a70990ffc7545a2}
-      \strng{fullhashraw}{c8c8782e17ad24757a70990ffc7545a2}
-      \strng{bibnamehash}{c8c8782e17ad24757a70990ffc7545a2}
-      \strng{authorbibnamehash}{c8c8782e17ad24757a70990ffc7545a2}
-      \strng{authornamehash}{ef1ca3afbde4b19c973486cc8a12bc89}
-      \strng{authorfullhash}{c8c8782e17ad24757a70990ffc7545a2}
-      \strng{authorfullhashraw}{c8c8782e17ad24757a70990ffc7545a2}
-      \field{extraname}{4}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Computer Methods in Applied Mechanics and Engineering}
-      \field{title}{Respecting causality for training physics-informed neural networks}
-      \field{volume}{421}
-      \field{year}{2024}
-      \field{pages}{116813}
-      \range{pages}{1}
-      \verb{doi}
-      \verb 10.1016/j.cma.2024.116813
-      \endverb
-    \endentry
-    \entry{wang2022when}{article}{}{}
-      \name{author}{3}{}{%
-        {{hash=15db674b3efc6848f40514aa0034717a}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Sifan},
-           giveni={S\bibinitperiod}}}%
-        {{hash=c4806f1b394b9b5bfd141eb562151ace}{%
-           family={Yu},
-           familyi={Y\bibinitperiod},
-           given={Xinling},
-           giveni={X\bibinitperiod}}}%
-        {{hash=197d71332633e07aa578718628fdc405}{%
-           family={Perdikaris},
-           familyi={P\bibinitperiod},
-           given={Paris},
-           giveni={P\bibinitperiod}}}%
-      }
-      \strng{namehash}{ef1ca3afbde4b19c973486cc8a12bc89}
-      \strng{fullhash}{05730140fcac84924809252b5c6642ea}
-      \strng{fullhashraw}{05730140fcac84924809252b5c6642ea}
-      \strng{bibnamehash}{05730140fcac84924809252b5c6642ea}
-      \strng{authorbibnamehash}{05730140fcac84924809252b5c6642ea}
-      \strng{authornamehash}{ef1ca3afbde4b19c973486cc8a12bc89}
-      \strng{authorfullhash}{05730140fcac84924809252b5c6642ea}
-      \strng{authorfullhashraw}{05730140fcac84924809252b5c6642ea}
-      \field{extraname}{5}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Computational Physics}
-      \field{title}{When and why {PINNs} fail to train: A neural tangent kernel perspective}
-      \field{volume}{449}
-      \field{year}{2022}
-      \field{pages}{110768}
-      \range{pages}{1}
-      \verb{doi}
-      \verb 10.1016/j.jcp.2021.110768
       \endverb
     \endentry
   \enddatalist
