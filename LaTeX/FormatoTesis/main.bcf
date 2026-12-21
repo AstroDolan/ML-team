@@ -2514,6 +2514,15 @@
     <bcf:citekey order="121" intorder="1">glorot2010understanding</bcf:citekey>
     <bcf:citekey order="122" intorder="1">lagaris1998artificial</bcf:citekey>
     <bcf:citekey order="123" intorder="1">wang2021understanding</bcf:citekey>
+    <bcf:citekey order="124" intorder="1">kingma2014adam</bcf:citekey>
+    <bcf:citekey order="125" intorder="1">wang2021understanding</bcf:citekey>
+    <bcf:citekey order="126" intorder="1">krishnapriyan2021characterizing</bcf:citekey>
+    <bcf:citekey order="127" intorder="1">wang2024respecting</bcf:citekey>
+    <bcf:citekey order="127" intorder="2">krishnapriyan2021characterizing</bcf:citekey>
+    <bcf:citekey order="127" intorder="3">wang2022when</bcf:citekey>
+    <bcf:citekey order="128" intorder="1">wang2024respecting</bcf:citekey>
+    <bcf:citekey order="129" intorder="1">wang2024respecting</bcf:citekey>
+    <bcf:citekey order="130" intorder="1">wang2021understanding</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

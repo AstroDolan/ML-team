@@ -44,6 +44,11 @@
 \contentsline {subsection}{\numberline {3.4.2}Construcción de la salida}{50}{subsection.3.4.2}%
 \contentsline {subsection}{\numberline {3.4.3}Escalamiento de variables y residuos}{51}{subsection.3.4.3}%
 \contentsline {subsection}{\numberline {3.4.4}Función de pérdida}{52}{subsection.3.4.4}%
-\contentsline {chapter}{Conclusiones}{53}{chapter*.23}%
-\contentsline {chapter}{Glosario}{54}{chapter*.23}%
-\contentsline {chapter}{Referencias}{55}{chapter*.24}%
+\contentsline {subsection}{\numberline {3.4.5}Entrenamiento}{55}{subsection.3.4.5}%
+\contentsline {subsection}{\numberline {3.4.6}Métodos de robustez}{56}{subsection.3.4.6}%
+\contentsline {paragraph}{Puntos y cuadraturas aleatorias.}{57}{equation.3.48}%
+\contentsline {paragraph}{Pesos adaptativos.}{58}{equation.3.48}%
+\contentsline {section}{\numberline {3.5}Estrategia de validación}{58}{section.3.5}%
+\contentsline {chapter}{Conclusiones}{60}{chapter*.25}%
+\contentsline {chapter}{Glosario}{61}{chapter*.25}%
+\contentsline {chapter}{Referencias}{62}{chapter*.26}%

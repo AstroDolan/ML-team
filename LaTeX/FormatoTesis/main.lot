@@ -10,3 +10,5 @@
 \contentsline {table}{\numberline {3.3}{\ignorespaces Datos del evento del 3 de marzo de 2015 y su función en el modelo.}}{44}{table.caption.19}%
 \contentsline {table}{\numberline {3.4}{\ignorespaces Estratos de los puntos de colocación de cada lote ($N_r = 8192$).}}{47}{table.caption.21}%
 \contentsline {table}{\numberline {3.5}{\ignorespaces Configuración de la red.}}{50}{table.caption.22}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Pesos de los términos de la función de pérdida.}}{55}{table.caption.23}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Hiperparámetros del entrenamiento.}}{56}{table.caption.24}%
