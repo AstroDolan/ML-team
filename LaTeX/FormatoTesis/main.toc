@@ -46,9 +46,6 @@
 \contentsline {subsection}{\numberline {3.4.4}Función de pérdida}{52}{subsection.3.4.4}%
 \contentsline {subsection}{\numberline {3.4.5}Entrenamiento}{55}{subsection.3.4.5}%
 \contentsline {subsection}{\numberline {3.4.6}Métodos de robustez}{56}{subsection.3.4.6}%
-\contentsline {paragraph}{Puntos y cuadraturas aleatorias.}{57}{equation.3.48}%
-\contentsline {paragraph}{Pesos adaptativos.}{58}{equation.3.48}%
-\contentsline {section}{\numberline {3.5}Estrategia de validación}{58}{section.3.5}%
-\contentsline {chapter}{Conclusiones}{60}{chapter*.25}%
-\contentsline {chapter}{Glosario}{61}{chapter*.25}%
-\contentsline {chapter}{Referencias}{62}{chapter*.26}%
+\contentsline {chapter}{Conclusiones}{58}{chapter*.25}%
+\contentsline {chapter}{Glosario}{59}{chapter*.25}%
+\contentsline {chapter}{Referencias}{60}{chapter*.26}%

@@ -1043,9 +1043,9 @@ como las características de Fourier, la construcción de la salida y el escalam
 
 % TODO: confirmar que wang2022when y krishnapriyan2021characterizing corresponden a las referencias 9 y 10 de wang2024respecting.
 
-\textit{PESOS CAUSALES.} Wang et al.~\cite{wang2024respecting} 
+\textit{PESOS CAUSALES.} 
 
-muestran que el entrenamiento usual de una PINN puede violar la causalidad del problema. La red reduce los residuos en tiempos tardíos antes de haber 
+Wang et al.~\cite{wang2024respecting} muestran que el entrenamiento usual de una PINN puede violar la causalidad del problema. La red reduce los residuos en tiempos tardíos antes de haber 
 resuelto los tiempos tempranos. La gran problemática ocurre cuando la red converge a una solución incorrecta, pero que tiene un residuo bajo, siendo esto un falso positivo. 
 Para evitarlo, el intervalo de tiempo se divide en $N_t$ ventanas y la pérdida residual se reemplaza por,
 \begin{equation}
@@ -1058,7 +1058,7 @@ donde $\mathcal{L}_r(t_i,\boldsymbol{\theta})$ es la pérdida residual de los pu
 Una ventana solo recibe peso cuando todas las ventanas anteriores ya tienen un residuo pequeño, de modo que la red resuelve el problema en orden temporal secuencial. La tolerancia $\varepsilon$ controla qué tan 
 estricta es esta condición. Se parte con un valor pequeño y se aumenta cuando todos los pesos superan un umbral $\delta$, es decir, cuando la red ya cumple la condición con la tolerancia actual.
 
-En este trabajo, $\mathcal{L}_r(t_i,\boldsymbol{\theta})$ es la suma ponderada $\sum_e \lambda_e \mathcal{L}_{r,e}$ de las cinco ecuaciones en la ventana $i$. Se usan $N_t = 32$ ventanas sobre $[0, T_{\mathrm{cur}}]$, 
+En este trabajo, $\mathcal{L}_r(t_i,\boldsymbol{\theta})$ es la suma ponderada $\sum_e \lambda_e \mathcal{L}_{r,e}$ de las cinco ecuaciones en la i-ésima ventana. Se usan $N_t = 32$ ventanas sobre $[0, T_{\mathrm{cur}}]$, 
 con $\delta = 0{,}9$ y la secuencia de tolerancias de la tabla~\ref{tab:hiperparametros}. A diferencia de las ventanas utilizadas por Wang et al. en \cite{wang2024respecting}, estas no tienen el mismo ancho. Sus límites son,
 \begin{equation}
     t_i = T_{\mathrm{cur}}\,\frac{e^{\gamma i/N_t} - 1}{e^{\gamma} - 1}, \qquad i = 0, \dots, N_t, \qquad \gamma = 5,
@@ -1066,28 +1066,30 @@ con $\delta = 0{,}9$ y la secuencia de tolerancias de la tabla~\ref{tab:hiperpar
 \end{equation}
 de modo que, con $T_{\mathrm{cur}} = T_{\max}$, la primera ventana dura cerca de \SI{10}{\second} y la última cerca de \SI{1300}{\second}. Así, las ventanas son más finas al comienzo del evento, donde los pulsos de la fuente cambian la solución en pocos segundos.
 
-\paragraph{Puntos y cuadraturas aleatorias.} Una penalización evaluada siempre en los mismos puntos puede cumplirse solo en esos puntos. Esto se observó en dos pruebas. Con una cuadratura fija para las integrales de volumen, la red aprendió a poner en los nodos un espesor 1,5 veces mayor que el promedio de su celda, de modo que la cuadratura medía el volumen completo cuando en realidad quedaba el \SI{65}{\percent}. Con estaciones fijas para la restricción de alcance, la condición se cumplía en el 88 a \SI{90}{\percent} de las estaciones, pero solo en el 24 a \SI{26}{\percent} de los puntos intermedios. Por esto, todos los puntos de la función de pérdida se sortean de nuevo en cada iteración: los de colocación, los de frontera, los de las cuadraturas, las secciones de control y las estaciones del alcance. De esta forma, cada término es un estimador sin sesgo de su valor sobre la región completa, y la red no puede aprender dónde se mide.
-
-\paragraph{Pesos adaptativos.} También se probó ajustar los pesos durante el entrenamiento con el método de \cite{wang2021understanding}, que iguala la magnitud del gradiente de cada restricción con la del gradiente de los residuos. Cada 50 iteraciones se calculaba
-\begin{equation}
-    \hat\lambda_j = \frac{\overline{\lvert\nabla_{\boldsymbol{\theta}}\mathcal{L}_r\rvert}}{\overline{\lvert\nabla_{\boldsymbol{\theta}}\mathcal{L}_j\rvert}},
-    \qquad
-    \lambda_j \leftarrow 0{,}9\,\lambda_j + 0{,}1\,\hat\lambda_j,
-    \label{eq:lra}
-\end{equation}
-donde la barra indica el promedio sobre los parámetros. El método original usa el máximo en el numerador; aquí se usó el promedio, porque con el máximo todas las restricciones pedían pesos cercanos a $10^5$ y los residuos quedaban en cerca del \SI{1}{\percent} de la pérdida. El resultado no fue bueno. Con la red recién inicializada las restricciones integrales se cumplen casi solas, su gradiente es muy pequeño y $\hat\lambda_j$ resulta enorme: los pesos de conservación llegaron al tope permitido (100 veces el valor inicial) cerca de la iteración 800 y el lahar no salió de la fuente. Por esto, la configuración final usa los pesos fijos de la Tabla~\ref{tab:pesos_perdida}.
-
-
-% ==========================================================================
-\section{Estrategia de validación}
-\label{sec:estrategia_validacion}
-
-Una PINN entrega siempre una solución, aunque el entrenamiento haya fallado: la pérdida puede bajar mientras la red encuentra una forma de cumplir las penalizaciones que no corresponde al fenómeno, como borrar la masa, dejarla quieta o trasladarla de un lugar a otro sin que fluya (Sección~\ref{subsec:consideraciones_pinn}). Un valor bajo de la pérdida, por lo tanto, no basta para decir que la solución es correcta. La validación de este trabajo se organiza en tres niveles, cada uno de los cuales responde una pregunta distinta:
-\begin{enumerate}
-    \item \textbf{Verificación de la implementación:} ¿el código calcula lo que se cree que calcula? Se responde antes de entrenar, con campos analíticos cuya respuesta se conoce (Sección~\ref{subsec:pruebas}).
-    \item \textbf{Verificación de la solución:} ¿la red cumple las ecuaciones del modelo? Se responde con métricas de conservación y de consistencia del flujo, evaluadas sobre una grilla independiente de los puntos de entrenamiento (Sección~\ref{subsec:metricas}), y con una solución numérica de referencia de las mismas ecuaciones (Sección~\ref{subsec:referencia}).
-    \item \textbf{Validación con el evento de 2015:} ¿la solución se parece a lo observado? Se responde con los datos de la Tabla~\ref{tab:datos_evento} que no intervienen en el entrenamiento (Sección~\ref{subsec:metricas}).
-\end{enumerate}
+%\textit{Puntos y cuadraturas aleatorias.} 
+%
+%Una penalización evaluada siempre en los mismos puntos puede cumplirse solo en esos puntos. Esto se observó en dos pruebas. Con una cuadratura fija para las integrales de volumen, la red aprendió a poner en los nodos un espesor 1,5 veces mayor que el promedio de su celda, de modo que la cuadratura medía el volumen completo cuando en realidad quedaba el \SI{65}{\percent}. Con estaciones fijas para la restricción de alcance, la condición se cumplía en el 88 a \SI{90}{\percent} de las estaciones, pero solo en el 24 a \SI{26}{\percent} de los puntos intermedios. Por esto, todos los puntos de la función de pérdida se sortean de nuevo en cada iteración: los de colocación, los de frontera, los de las cuadraturas, las secciones de control y las estaciones del alcance. De esta forma, cada término es un estimador sin sesgo de su valor sobre la región completa, y la red no puede aprender dónde se mide.
+%
+%\paragraph{Pesos adaptativos.} También se probó ajustar los pesos durante el entrenamiento con el método de \cite{wang2021understanding}, que iguala la magnitud del gradiente de cada restricción con la del gradiente de los residuos. Cada 50 iteraciones se calculaba
+%\begin{equation}
+%    \hat\lambda_j = \frac{\overline{\lvert\nabla_{\boldsymbol{\theta}}\mathcal{L}_r\rvert}}{\overline{\lvert\nabla_{\boldsymbol{\theta}}\mathcal{L}_j\rvert}},
+%    \qquad
+%    \lambda_j \leftarrow 0{,}9\,\lambda_j + 0{,}1\,\hat\lambda_j,
+%    \label{eq:lra}
+%\end{equation}
+%donde la barra indica el promedio sobre los parámetros. El método original usa el máximo en el numerador; aquí se usó el promedio, porque con el máximo todas las restricciones pedían pesos cercanos a $10^5$ y los residuos quedaban en cerca del \SI{1}{\percent} de la pérdida. El resultado no fue bueno. Con la red recién inicializada las restricciones integrales se cumplen casi solas, su gradiente es muy pequeño y $\hat\lambda_j$ resulta enorme: los pesos de conservación llegaron al tope permitido (100 veces el valor inicial) cerca de la iteración 800 y el lahar no salió de la fuente. Por esto, la configuración final usa los pesos fijos de la Tabla~\ref{tab:pesos_perdida}.
+%
+%
+%% ==========================================================================
+%\section{Estrategia de validación}
+%\label{sec:estrategia_validacion}
+%
+%Una PINN entrega siempre una solución, aunque el entrenamiento haya fallado: la pérdida puede bajar mientras la red encuentra una forma de cumplir las penalizaciones que no corresponde al fenómeno, como borrar la masa, dejarla quieta o trasladarla de un lugar a otro sin que fluya (Sección~\ref{subsec:consideraciones_pinn}). Un valor bajo de la pérdida, por lo tanto, no basta para decir que la solución es correcta. La validación de este trabajo se organiza en tres niveles, cada uno de los cuales responde una pregunta distinta:
+%\begin{enumerate}
+%    \item \textbf{Verificación de la implementación:} ¿el código calcula lo que se cree que calcula? Se responde antes de entrenar, con campos analíticos cuya respuesta se conoce (Sección~\ref{subsec:pruebas}).
+%    \item \textbf{Verificación de la solución:} ¿la red cumple las ecuaciones del modelo? Se responde con métricas de conservación y de consistencia del flujo, evaluadas sobre una grilla independiente de los puntos de entrenamiento (Sección~\ref{subsec:metricas}), y con una solución numérica de referencia de las mismas ecuaciones (Sección~\ref{subsec:referencia}).
+%    \item \textbf{Validación con el evento de 2015:} ¿la solución se parece a lo observado? Se responde con los datos de la Tabla~\ref{tab:datos_evento} que no intervienen en el entrenamiento (Sección~\ref{subsec:metricas}).
+%\end{enumerate}
 % TODO: el esqueleto proponía partir con casos simplificados (rotura de presa 1D con solución de Ritter y un caso 2D con
 % topografía sintética). El código actual no los tiene: la verificación se hace con campos analíticos sobre el DEM real y
 % con la referencia de volúmenes finitos. Decidir si se agregan esos casos o si se elimina esta nota.
